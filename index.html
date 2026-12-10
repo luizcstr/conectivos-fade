@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Conectivos FADE-UFPE</title>
-<meta name="claude:search" content="Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Abre com um vídeo curto que explica o que são conectivos. Tem um feed de 42 questões com etiquetas, busca e filtros, explicações por tópico, pontos por acerto, missões de progresso e um modo prova com sorteio. Lembra um site de perguntas e respostas para estudantes, com menu de matérias na lateral e cartões de questões com botão Responder.">
+<meta name="claude:search" content="Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Abre com um vídeo curto e narrado que explica o que são conectivos. Tem um feed de 42 questões com etiquetas, busca e filtros, explicações por tópico, pontos por acerto, missões de progresso e um modo prova com sorteio. Lembra um site de perguntas e respostas para estudantes, com menu de matérias na lateral e cartões de questões com botão Responder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -734,7 +734,7 @@ function home(){
   const cont = s.feitas === 0 ? 'Começar pelo tópico 1: ' + T[0].titulo : s.feitas === NQ ? 'Rever desde o tópico 1' : '+ Continuar no tópico ' + (nt + 1) + ': ' + T[nt].titulo;
   $('#main').innerHTML = chipRow('home') +
     '<section class="hero"><h1 class="ttl">Questões de conectivos</h1><p class="sub">' + NQ + ' questões inéditas no formato da FADE-UFPE, com explicação por tópico e comentário de cada alternativa.</p>' +
-    '<figure class="vid"><video src="conectivos-intro.mp4" poster="conectivos-intro.jpg" controls playsinline muted preload="metadata" aria-label="Vídeo: o que são conectivos, em 1 minuto"></video><figcaption>O que são conectivos, em 1 minuto. Vídeo sem narração.</figcaption></figure>' +
+    '<figure class="vid"><video src="conectivos-intro.mp4" poster="conectivos-intro.jpg" controls playsinline preload="metadata" aria-label="Vídeo: o que são conectivos, em 1 minuto"></video><figcaption>O que são conectivos, em 1 minuto. Vídeo com narração.</figcaption></figure>' +
     '<div class="acts"><a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a></div>' +
     '<p class="mstat">' + s.feitas + ' de ' + NQ + ' respondidas · ' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + ' · ' + s.pts + ' pts</p></section>' +
     '<div class="filters"><label class="fsel"><span hidden>Tópico</span><select id="ftopic" aria-label="Filtrar por tópico"><option value="all">Todos os tópicos</option>' + T.map(t => '<option value="' + t.id + '">' + t.titulo + '</option>').join('') + '</select></label>' +
