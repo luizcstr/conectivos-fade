@@ -1,0 +1,22 @@
+# Conectivos para a FADE-UFPE
+
+Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Funciona no celular.
+
+- 14 tópicos com explicação curta, lista de conectivos, exemplos e dicas de prova
+- 42 questões inéditas (três por tópico), com cinco alternativas, gabarito e comentário de cada alternativa
+- Cartão-resposta que mostra o progresso por tópico
+- Modo prova com 10, 20 ou 42 questões sorteadas e nota no fim
+
+As respostas ficam salvas apenas no navegador de quem usa o site.
+
+## Como publicar no GitHub Pages
+
+1. No repositório, abra **Settings → Pages**.
+2. Em **Build and deployment**, escolha **Deploy from a branch**.
+3. Selecione a branch `main` e a pasta `/ (root)` e clique em **Save**.
+
+Depois de um ou dois minutos, o site fica disponível em `https://<seu-usuario>.github.io/conectivos-fade/`.
+
+## Arquivos
+
+- `index.html`: o site inteiro (HTML, CSS e JavaScript em um só arquivo)

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conectivos FADE-UFPE</title>
+<meta name="claude:search" content="Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. São 14 tópicos com explicação curta e 42 questões de múltipla escolha com cinco alternativas, correção e comentário. Um cartão-resposta mostra o progresso, e um modo prova sorteia 10, 20 ou todas as questões e dá a nota no fim. Parecido com um caderno de questões e uma folha de respostas de concurso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, exact, encouraging
+   IDEA a concurso exam booklet and its cartão-resposta (answer sheet)
+   PICTURE the answer sheet: 14 topic rows, three marks each, filling as you answer
+   COLOUR white paper, ink, salmon-red sheet print, ballpoint blue, check green
+   TYPE Archivo for headings and controls + Source Serif 4 for exam excerpts
+   LAYOUT one column up to 720px; phone: title, sheet, actions; lesson: explanation, questions, bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17181c,#ecebe7);--mute:light-dark(#5b5d64,#a6a7ad);--line:light-dark(#e3e0db,#2d2e34);--sheet:light-dark(#fbe7e0,#2a1b18);--print:light-dark(#bf341b,#ff8c70);--pen:light-dark(#1c3faf,#97acff);--penbg:light-dark(#eaeefc,#1b2241);--ok:light-dark(#17774a,#66d498);--okbg:light-dark(#e2f3e9,#132a1e);--bad:light-dark(#bf341b,#ff8c70);--badbg:light-dark(#fce8e3,#301914);--card:light-dark(#ffffff,#1a1b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.hasbar{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--sheet);padding:28px 0 30px}
+.home h1{font-size:clamp(32px,7.5vw,48px);font-weight:800}
+.lead{margin:10px 0 0;max-width:34em;font-size:17px}
+.sheet{margin-top:22px;background:var(--card);border:1.5px solid var(--print);border-radius:14px;overflow:hidden}
+.sheet-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:12px 14px 10px}
+.sheet-h b{color:var(--print);font-size:17px}
+.sheet-h span{font-size:14px;color:var(--mute)}
+.prog{height:6px;background:color-mix(in srgb,var(--print) 16%,transparent)}
+.prog i{display:block;height:100%;width:0;background:var(--print);transition:width .4s}
+.cols{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:10px;padding:6px 14px;font-size:12px;color:var(--print);border-top:1.5px solid var(--print)}
+.row{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 14px;min-height:48px;color:inherit;text-decoration:none;border-top:1px solid color-mix(in srgb,var(--print) 28%,transparent)}
+.row:nth-child(5n+1){border-top:1.5px solid var(--print)}
+.row:hover{background:color-mix(in srgb,var(--print) 6%,transparent)}
+.row .n{color:var(--print);font-weight:700;font-variant-numeric:tabular-nums}
+.row .t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub{display:flex;gap:6px}
+.bub i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--print);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--print)}
+.bub i.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.bub i.bad{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px 12px;border-top:1.5px solid var(--print);font-size:13px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--print)}
+.key i.ok{background:var(--ok);border-color:var(--ok)}
+.key i.bad{background:var(--bad);border-color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700;text-decoration:none;color:var(--ink);cursor:pointer;text-align:center}
+.btn.pri{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.4;cursor:default}
+.about{padding:26px 0 40px}
+.about h2{font-size:20px;margin-bottom:8px}
+.about p{margin:0 0 10px;max-width:38em}
+.small{font-size:14px;color:var(--mute)}
+.link{background:none;border:0;padding:10px 0;min-height:44px;color:var(--print);text-decoration:underline;cursor:pointer;font-weight:600}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--badbg)}
+.confirm .btn{flex:0 1 auto;min-height:44px;padding:8px 16px}
+</style>
+<main id="home" class="view home" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h1>Conectivos para a FADE-UFPE</h1>
+      <p class="lead">Leia a explicação de cada tópico, responda às três questões no formato da banca e confira o comentário de cada alternativa.</p>
+      <div class="sheet" aria-label="Cartão-resposta">
+        <div class="sheet-h"><b>Cartão-resposta</b><span id="score">0 de 42 respondidas</span></div>
+        <div class="prog"><i id="progbar"></i></div>
+        <div class="cols" aria-hidden="true"><span>Nº</span><span>Tópico</span><span>Questões</span></div>
+        <div id="rows"></div>
+        <div class="key" aria-hidden="true"><span><i class="ok"></i>acertou</span><span><i class="bad"></i>errou</span><span><i></i>não respondida</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn pri" id="go" href="#topico-1">Começar pelo tópico 1</a>
+        <a class="btn" href="#prova">Modo prova</a>
+      </div>
+    </div>
+  </section>
+  <section class="about">
+    <div class="wrap">
+      <h2>Sobre as questões</h2>
+      <p>São 42 questões inéditas, três por tópico, feitas para treino. Elas seguem o formato que a FADE-UFPE usou nas provas da UFPE: cinco alternativas (A a E), comandos como “Sobre o conectivo destacado, é correto afirmar que ele” e afirmativas numeradas com “Estão corretas, apenas”. Há também questões de lacuna, reescrita, texto com parágrafos e “EXCETO”.</p>
+      <p>No <b>modo prova</b>, você escolhe 10, 20 ou todas as 42 questões. Elas são sorteadas a cada prova, sem explicação e sem correção imediata. A nota sai quando você entrega.</p>
+      <p class="small">Suas respostas ficam salvas só neste navegador.</p>
+      <button class="link" id="reset" type="button">Apagar minhas respostas</button>
+      <div id="resetbox"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.lhead{background:var(--sheet);padding:8px 0 22px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--print);font-weight:700;text-decoration:none}
+.meta{font-size:14px;color:var(--mute);margin:6px 0 4px}
+.lhead h2{font-size:clamp(28px,6.5vw,40px);font-weight:800}
+.exp{padding-top:20px}
+.exp p,.exp li{max-width:36em}
+.exp p{margin:0 0 12px}
+.exp ul,.exp ol{padding-left:1.2em;margin:0 0 12px}
+.exp li{margin:4px 0}
+.exp h3{font-size:17px;margin:22px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 12px;border-radius:999px;background:var(--penbg);color:var(--pen);font-weight:600;font-size:15px}
+.exp .ex{list-style:none;padding:0;margin:0}
+.ex li{font-family:"Source Serif 4",Georgia,serif;font-size:17px;padding:8px 0;border-bottom:1px solid var(--line);max-width:none}
+.ex li span{display:block;font-family:Archivo,system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.ex b,.trecho b,.itens b,.alt .tx b,.enun b{color:var(--pen)}
+.warn{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--sheet)}
+.warn strong{color:var(--print);display:block;margin-bottom:2px}
+.warn p{margin:0}
+.q{margin-top:32px;padding-top:18px;border-top:2px solid var(--ink);scroll-margin-top:12px}
+.qtitle{font-size:24px;font-weight:800;margin-bottom:4px}
+.qitem{padding-top:14px}
+.qitem+.qitem{margin-top:26px;border-top:1px dashed var(--print)}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.qhead h3{font-size:20px;font-weight:800}
+.tag{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.trecho{margin:14px 0 4px;padding:12px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
+.trecho .lbl{display:block;font-family:Archivo,system-ui,sans-serif;font-size:13px;color:var(--mute);margin-bottom:2px}
+.trecho p{margin:0}
+.trecho p+p{margin-top:10px;text-indent:1.4em}
+.enun{font-weight:600;margin:14px 0 8px;font-size:17px}
+.itens{list-style:none;padding:0;margin:0 0 4px}
+.itens li{display:grid;grid-template-columns:2em minmax(0,1fr);padding:9px 0;border-bottom:1px dashed var(--line);font-family:"Source Serif 4",Georgia,serif;font-size:16.5px}
+.itens li span{font-family:Archivo,system-ui,sans-serif;font-weight:700}
+.alts{display:grid;gap:8px;margin-top:10px}
+.alt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;padding:11px 14px;min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .15s,background-color .15s}
+.alt .b{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--print);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--print)}
+.alt .tx{padding-top:4px;font-size:16px}
+.alt:hover{border-color:var(--pen)}
+.alt.sel{border-color:var(--pen);background:var(--penbg)}
+.alt.sel .b{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.alt.ok{border-color:var(--ok);background:var(--okbg)}
+.alt.ok .b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.alt.bad{border-color:var(--bad);background:var(--badbg)}
+.alt.bad .b{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.alt.done{cursor:default}
+.alt.done:hover{border-color:var(--line)}
+.alt.ok:hover{border-color:var(--ok)}
+.alt.bad:hover{border-color:var(--bad)}
+.nota{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.alt.ok .nota,.alt.bad .nota{color:var(--ink)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px;animation:pop .25s ease-out}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb strong{display:block;font-size:17px}
+.fb.ok strong{color:var(--ok)}
+.fb.bad strong{color:var(--bad)}
+.fb p{margin:6px 0 0}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.pager .btn{flex:1 1 140px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar .btn{max-width:340px}
+.dots{display:flex;gap:6px;margin-top:14px;padding:4px 3px 8px;overflow-x:auto;scrollbar-width:thin}
+.dots button{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--print);background:var(--card);color:var(--print);font-weight:700;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.dots button.has{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.dots button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.sizes{display:grid;gap:10px;margin-top:20px}
+.size{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.size:hover{border-color:var(--pen)}
+.size b{grid-row:span 2;font-size:34px;font-weight:800;color:var(--pen);font-variant-numeric:tabular-nums;min-width:1.6em}
+.size strong{font-size:17px}
+.size span{font-size:14px;color:var(--mute)}
+.big{font-size:clamp(60px,17vw,92px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;color:var(--mute);font-weight:700}
+.res{list-style:none;padding:0;margin:20px 0 0}
+.res li{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.res .n{color:var(--print);font-weight:700;font-variant-numeric:tabular-nums}
+.res .who{display:block;font-size:14px;color:var(--mute)}
+.res .st{font-weight:800;white-space:nowrap}
+.res .st.ok{color:var(--ok)}
+.res .st.bad{color:var(--bad)}
+.res a{color:var(--pen);font-weight:600}
+</style>
+<main id="lesson" class="view" hidden></main>
+<main id="exam" class="view" hidden></main>
+<main id="result" class="view" hidden></main>
+<nav class="bar" id="bar" hidden></nav>
+
+<script>
+{
+const T = [
+{ id:'coesao', titulo:'Conectivos e coesão',
+  exp:'<p>Conectivos são palavras ou expressões que <b>ligam partes do texto</b> (orações, períodos e parágrafos) e mostram a <b>relação de sentido</b> entre elas: adição, oposição, causa, conclusão, condição, tempo...</p><p>Podem ser conjunções (<i>mas, embora, porque</i>), preposições e locuções (<i>apesar de, a fim de</i>), pronomes relativos (<i>que, cujo, onde</i>) ou advérbios que orientam o argumento (<i>além disso, aliás, ou seja</i>).</p><p>A banca raramente pede só o nome da conjunção. Ela quer saber <b>que relação o conectivo cria no texto</b> e se ele pode ser trocado por outro sem mudar o sentido. Um método em três passos:</p><ol><li>Ache as duas ideias que o conectivo liga.</li><li>Pergunte qual é a relação entre elas: soma, contraste, causa, conclusão?</li><li>Teste a troca por outro conectivo da mesma relação, ajustando o verbo se preciso.</li></ol>',
+  con:['e','mas','porque','portanto','embora','se','quando','além disso'],
+  ex:[['O curso é longo, <b>mas</b> vale a pena.','oposição'],['Choveu, <b>por isso</b> a aula foi cancelada.','conclusão'],['Saiu cedo <b>porque</b> tinha prova.','causa']],
+  at:'O mesmo conectivo pode mudar de sentido conforme o contexto. Classifique sempre pela relação entre as ideias, não pela palavra isolada.',
+  qs:[
+  { id:'coesao', trecho:'Muitos candidatos estudam por longas horas. <b>No entanto</b>, sem revisões periódicas, boa parte do conteúdo se perde. <b>Por isso</b>, especialistas recomendam ciclos curtos de revisão.',
+    en:'No trecho, os conectivos destacados estabelecem, respectivamente, relações de:',
+    alts:['adição e explicação.','oposição e conclusão.','concessão e finalidade.','oposição e causa.','explicação e consequência.'], c:1,
+    notas:['“No entanto” não soma ideias: ele marca contraste.','Correta: “No entanto” contrasta (= porém) e “Por isso” tira uma conclusão (= portanto).','“No entanto” é adversativo, não concessivo, e “por isso” não indica finalidade.','“Por isso” introduz a conclusão, não a causa. A causa é a perda do conteúdo.','“No entanto” não explica nada; ele marca contraste.'],
+    com:'Teste da troca: “Porém, sem revisões...” e “Portanto, especialistas recomendam...” mantêm o sentido. Isso confirma oposição e conclusão.' },
+  { id:'coesao-2', texto:['O atendimento digital avançou muito nos últimos anos. Serviços que antes exigiam filas agora podem ser solicitados pelo celular.','<b>Contudo</b>, nem todos os cidadãos têm acesso estável à internet. <b>Assim</b>, os órgãos públicos precisam manter canais presenciais, <b>a fim de que</b> ninguém fique sem atendimento.'],
+    en:'Sobre os conectivos destacados no 2º parágrafo, analise as afirmações a seguir.',
+    itens:['“Contudo” introduz uma ressalva ao que foi dito no 1º parágrafo.','“Assim” introduz uma conclusão.','“A fim de que” expressa causa.','“Contudo” poderia ser substituído por “Entretanto”, sem prejuízo do sentido.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 3.','2 e 3.','1, 2 e 4.','3 e 4.','1, 3 e 4.'], c:2,
+    notas:['A afirmação 3 está errada, e faltam a 2 e a 4.','A afirmação 3 está errada.','Correta: só a afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada, e falta a 2.'],
+    com:'1) “Contudo” faz uma ressalva ao avanço digital. 2) “Assim” conclui: se nem todos têm internet, é preciso manter o atendimento presencial. 3) Errada: “a fim de que” expressa finalidade. 4) “Entretanto” também é adversativo.' },
+  { id:'coesao-3', trecho:null,
+    en:'Assinale a alternativa que preenche corretamente a lacuna, estabelecendo relação de causa entre as orações: “_____ o edital foi retificado, o prazo de inscrição foi reaberto.”',
+    alts:['Embora','Uma vez que','Caso','À medida que','A fim de que'], c:1,
+    notas:['“Embora” é concessivo e pediria subjuntivo (“tenha sido retificado”).','Correta: “uma vez que” é causal e combina com o indicativo “foi”.','“Caso” é condicional e pediria subjuntivo (“seja retificado”).','“À medida que” indica proporção, sem sentido aqui.','“A fim de que” indica finalidade e pediria subjuntivo.'],
+    com:'A retificação do edital provocou a reabertura do prazo. “Visto que” e “já que” também caberiam.' } ] },
+
+{ id:'aditivas', titulo:'Aditivas',
+  exp:'<p>Somam ideias de mesmo peso ou acrescentam um argumento na mesma direção: <i>e, nem (= e não), não só... mas também, não apenas... como também, bem como</i>. Locuções como <i>além disso</i> e <i>ademais</i> também acrescentam argumentos.</p><p>O <b>“nem”</b> já carrega negação: “Não estudou <b>nem</b> revisou”. Por isso, “e nem” é redundante, a não ser com valor enfático (= nem sequer).</p>',
+  con:['e','nem','não só... mas também','bem como','além disso','ademais'],
+  ex:[['Leu o edital <b>e</b> organizou o cronograma.','adição'],['<b>Não só</b> estudou a teoria, <b>mas também</b> resolveu questões.','adição enfática'],['O curso é gratuito. <b>Além disso</b>, oferece certificado.','acréscimo de argumento']],
+  at:'O “e” pode ter valor adversativo quando liga ideias que se chocam: “Estudou o ano todo <b>e</b> não passou” (= mas).',
+  qs:[
+  { id:'aditivas', trecho:'O programa de monitoria aproxima veteranos e calouros. <b>Além disso</b>, reduz a evasão nos primeiros semestres.',
+    en:'Sobre o conectivo destacado, é correto afirmar que ele',
+    alts:['é explicativo e pode ser substituído por “pois”.','é conclusivo e pode ser substituído por “portanto”.','é adversativo e pode ser substituído por “contudo”.','é aditivo e pode ser substituído por “Ademais”.','é consecutivo e pode ser substituído por “de modo que”.'], c:3,
+    notas:['A segunda frase não justifica a primeira; ela acrescenta outro benefício.','Reduzir a evasão não é conclusão de aproximar alunos; é mais um benefício.','Não há contraste: as duas ideias são positivas.','Correta: “Além disso” acrescenta um novo argumento, como “Ademais”.','A redução da evasão não aparece como consequência da aproximação.'],
+    com:'As duas frases listam vantagens do programa. Quando o conectivo acrescenta um argumento na mesma direção, ele é aditivo.' },
+  { id:'aditivas-2', trecho:null,
+    en:'Assinale a alternativa em que o conectivo “e” tem valor adversativo.',
+    alts:['Leu o edital e anotou as datas.','Chegou cedo e organizou a sala.','Prometeu ajudar e não apareceu.','Estudou português e matemática.','Abriu o arquivo e salvou as alterações.'], c:2,
+    notas:['Aditivo: soma duas ações.','Aditivo: ações em sequência.','Correta: a promessa e a ausência se chocam (= mas não apareceu).','Aditivo: liga dois termos.','Aditivo: ações em sequência.'],
+    com:'Quando o “e” liga ideias que contrariam a expectativa, ele equivale a “mas”. Teste: “Prometeu ajudar, mas não apareceu”.' },
+  { id:'aditivas-3', trecho:'<b>Não só</b> reduziu os custos do setor, <b>mas também</b> melhorou o atendimento ao público.',
+    en:'A correlação destacada no trecho expressa:',
+    alts:['oposição entre as duas ideias.','conclusão a partir da primeira ideia.','condição para a segunda ideia.','adição, com realce da segunda ideia.','alternância entre as duas ideias.'], c:3,
+    notas:['As duas ações são positivas; não há contraste.','A melhora no atendimento não é conclusão da redução de custos.','Nenhuma ideia é condição da outra.','Correta: soma duas ações e dá destaque à segunda.','Não se trata de uma coisa ou outra: as duas ocorreram.'],
+    com:'“Não só... mas também” é aditiva correlativa: equivale a “reduziu os custos e, além disso, melhorou o atendimento”. Aqui o “mas” não é adversativo.' } ] },
+
+{ id:'adversativas', titulo:'Adversativas',
+  exp:'<p>Marcam <b>oposição, contraste ou quebra de expectativa</b>: <i>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</i>. A ideia que prevalece é a que vem <b>depois</b> do conectivo.</p><p>“Mas” fica sempre no início da oração. Os demais podem mudar de lugar e, deslocados, ficam entre vírgulas: “O resultado, <b>porém</b>, atrasou”.</p>',
+  con:['mas','porém','contudo','todavia','entretanto','no entanto','não obstante'],
+  ex:[['Estudou muito, <b>mas</b> não foi aprovado.','oposição'],['O prazo era curto; a equipe, <b>contudo</b>, cumpriu a meta.','conectivo deslocado'],['A proposta é boa. <b>No entanto</b>, custa caro.','quebra de expectativa']],
+  at:'Trocar adversativa por concessiva (“embora”) exige reescrever o período e usar o subjuntivo: “Embora tenha estudado muito, não foi aprovado”.',
+  qs:[
+  { id:'adversativas', trecho:'A biblioteca ampliou o horário de funcionamento; o número de usuários, <b>porém</b>, continuou baixo.',
+    en:'Assinale a alternativa em que a substituição do conectivo destacado mantém o sentido e a correção do trecho.',
+    alts:['...; o número de usuários, todavia, continuou baixo.','...; o número de usuários, portanto, continuou baixo.','...; o número de usuários, porquanto, continuou baixo.','...; o número de usuários, embora, continuou baixo.','...; o número de usuários, logo, continuou baixo.'], c:0,
+    notas:['Correta: “todavia” é adversativo, como “porém”, e pode ficar deslocado entre vírgulas.','“Portanto” é conclusivo: diria que o público baixo resulta do horário ampliado.','“Porquanto” é explicativo e não cabe nessa posição.','“Embora” é concessivo e exige outra estrutura, com verbo no subjuntivo.','“Logo” é conclusivo e muda o sentido.'],
+    com:'Esperava-se mais público com o horário maior, mas isso não aconteceu: há quebra de expectativa. Só outro adversativo mantém essa relação.' },
+  { id:'adversativas-2', trecho:'O candidato estudou durante meses, <b>mas</b> não alcançou a nota mínima.',
+    en:'Assinale a reescrita que mantém o sentido original e a correção gramatical.',
+    alts:['Embora o candidato estudou durante meses, não alcançou a nota mínima.','Porque o candidato estudou durante meses, não alcançou a nota mínima.','Embora o candidato tenha estudado durante meses, não alcançou a nota mínima.','Caso o candidato estude durante meses, não alcançará a nota mínima.','O candidato estudou durante meses, portanto não alcançou a nota mínima.'], c:2,
+    notas:['“Embora” exige subjuntivo: “tenha estudado”.','“Porque” faz do estudo a causa do fracasso.','Correta: concessiva com verbo no subjuntivo mantém o contraste.','“Caso” cria uma hipótese e muda o sentido.','“Portanto” cria uma conclusão sem lógica.'],
+    com:'A adversativa vira concessiva com “embora” + subjuntivo. O fato contrário (estudar durante meses) passa para a oração com “embora”.' },
+  { id:'adversativas-3', trecho:null,
+    en:'Os conectivos destacados expressam oposição, EXCETO em:',
+    alts:['O plano era bom; faltaram, <b>contudo</b>, recursos.','Queria viajar, <b>mas</b> não tinha férias.','O resultado agradou, <b>todavia</b> gerou dúvidas.','A prova foi longa; <b>no entanto</b>, ninguém reclamou.','A meta foi cumprida; <b>portanto</b>, a equipe será premiada.'], c:4,
+    notas:['Oposição: plano bom × falta de recursos.','Oposição: desejo × impedimento.','Oposição: agradou × gerou dúvidas.','Oposição: prova longa × nenhuma reclamação.','Correta (é a exceção): “portanto” é conclusivo.'],
+    com:'O prêmio é conclusão do cumprimento da meta, e não um contraste. Nas demais alternativas, há quebra de expectativa.' } ] },
+
+{ id:'pois', titulo:'Conclusivas e explicativas: o “pois”',
+  exp:'<p><b>Conclusivas</b> tiram uma conclusão do que foi dito: <i>logo, portanto, por isso, por conseguinte, assim, então</i>.</p><p><b>Explicativas</b> justificam o que se acabou de dizer, em geral depois de uma ordem, opinião ou suposição: <i>pois, porque, que, porquanto</i>.</p><p>O <b>“pois”</b> muda de valor pela posição. <b>Antes do verbo</b>, é explicativo. <b>Depois do verbo</b>, entre vírgulas, é conclusivo (= portanto).</p>',
+  con:['logo','portanto','por isso','por conseguinte','pois','porque','porquanto'],
+  ex:[['Estude hoje, <b>pois</b> a prova é amanhã.','explicativa: antes do verbo'],['A prova é amanhã; estude, <b>pois</b>, hoje.','conclusiva: depois do verbo'],['Ele treinou bastante; <b>logo</b>, está preparado.','conclusiva']],
+  at:'Na explicativa, o que vem depois não causa o fato; só justifica a fala. Em “Deve ter chovido, <b>pois</b> a rua está molhada”, a rua molhada não causou a chuva.',
+  qs:[
+  { id:'pois', trecho:null,
+    en:'Assinale a alternativa em que o vocábulo “pois” tem valor conclusivo.',
+    alts:['Feche a janela, pois vai chover.','Ele deve ter estudado, pois está confiante.','Não saia agora, pois o trânsito está parado.','Leve um casaco, pois a sala é fria.','O edital foi publicado; inscreva-se, pois, até sexta-feira.'], c:4,
+    notas:['Explicativo: vem antes do verbo e justifica a ordem.','Explicativo: justifica uma suposição.','Explicativo: justifica o conselho.','Explicativo: justifica a recomendação.','Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”.'],
+    com:'Em E, a inscrição até sexta é a conclusão tirada da publicação do edital. Teste: “inscreva-se, portanto, até sexta-feira”.' },
+  { id:'pois-2', trecho:'Os indicadores melhoraram em todos os setores; podemos, <b>portanto</b>, manter o planejamento.',
+    en:'O conectivo destacado pode ser substituído, sem alteração do sentido, por:',
+    alts:['porém','porque','pois','embora','conforme'], c:2,
+    notas:['“Porém” é adversativo e criaria contraste.','“Porque” é explicativo ou causal e não cabe deslocado entre vírgulas.','Correta: “pois” depois do verbo e entre vírgulas é conclusivo.','“Embora” é concessivo e exige outra estrutura.','“Conforme” indica conformidade ou proporção.'],
+    com:'“Podemos, pois, manter o planejamento” mantém a conclusão. Lembre: o “pois” conclusivo vem depois do verbo, entre vírgulas.' },
+  { id:'pois-3', trecho:null,
+    en:'Na frase “Leve o crachá, <b>que</b> a entrada é controlada”, o conectivo destacado introduz oração:',
+    alts:['explicativa.','conclusiva.','adversativa.','consecutiva.','subordinada substantiva (integrante).'], c:0,
+    notas:['Correta: justifica a ordem; equivale a “pois”.','Não há conclusão: a segunda parte justifica a primeira.','Não há contraste.','Não há intensificador (tão, tanto) antes do “que”.','O “que” integrante completa um verbo ou nome (“Espero que...”), o que não ocorre aqui.'],
+    com:'Depois de uma ordem, o “que” com valor de “pois” é explicativo: “Leve o crachá, pois a entrada é controlada”.' } ] },
+
+{ id:'causais', titulo:'Causais',
+  exp:'<p>Introduzem a <b>causa</b> do fato da oração principal: <i>porque, visto que, já que, uma vez que, como, dado que, porquanto</i>.</p><p>O <b>“como”</b> causal vem no início do período, antes da oração principal: “<b>Como</b> chovia, o jogo foi adiado”.</p><p>Locuções prepositivas também indicam causa, mas pedem substantivo ou infinitivo: <i>devido a, em virtude de, por causa de, graças a</i>.</p>',
+  con:['porque','visto que','já que','uma vez que','como','dado que','em virtude de'],
+  ex:[['O jogo foi adiado <b>porque</b> choveu.','causa'],['<b>Já que</b> o prazo acabou, o sistema foi fechado.','causa'],['<b>Em virtude da</b> greve, as aulas foram suspensas.','causa com locução prepositiva']],
+  at:'Causal × explicativa: a causa provoca o fato (“O chão está molhado porque choveu”); a explicação só justifica a fala (“Choveu, porque o chão está molhado”).',
+  qs:[
+  { id:'causais', trecho:'<b>Como</b> o sistema ficou fora do ar, a matrícula foi prorrogada por três dias.',
+    en:'O conectivo destacado pode ser substituído, sem alteração do sentido original, por:',
+    alts:['Conforme','Embora','Já que','Assim como','À medida que'], c:2,
+    notas:['“Conforme” indicaria conformidade, não causa.','“Embora” é concessivo e pediria subjuntivo (“tivesse ficado”).','Correta: “Já que” é causal, como o “como” no início do período.','“Assim como” é comparativo.','“À medida que” é proporcional.'],
+    com:'A queda do sistema provocou a prorrogação: relação de causa. “Já que”, “visto que” e “uma vez que” mantêm o sentido.' },
+  { id:'causais-2', trecho:null,
+    en:'Assinale a alternativa em que a oração destacada expressa causa.',
+    alts:['Choveu à noite, <b>porque as ruas estão molhadas</b>.','<b>Como o servidor estava de férias</b>, o processo atrasou.','Saia logo, <b>que vai escurecer</b>.','<b>Embora estivesse cansado</b>, terminou o relatório.','Ele agiu <b>como o regimento determina</b>.'], c:1,
+    notas:['Explicativa: as ruas molhadas não causaram a chuva.','Correta: as férias do servidor provocaram o atraso.','Explicativa: justifica a ordem.','Concessiva.','Conformativa (= conforme).'],
+    com:'Na causal, o fato da oração subordinada provoca o da principal. Teste: “Já que o servidor estava de férias, o processo atrasou”.' },
+  { id:'causais-3', trecho:'As aulas foram suspensas <b>em virtude da</b> falta de energia no campus.',
+    en:'A expressão destacada pode ser substituída, sem alteração do sentido, por:',
+    alts:['apesar da','em vez da','devido à','conforme a','a fim da'], c:2,
+    notas:['“Apesar de” é concessivo.','“Em vez de” indica substituição.','Correta: “devido a” é causal; com “a falta”, ocorre crase.','“Conforme” indica conformidade.','“A fim de” indica finalidade e não se combina assim com substantivo.'],
+    com:'A falta de energia foi a causa da suspensão. “Por causa da” e “devido à” mantêm o sentido.' } ] },
+
+{ id:'concessivas', titulo:'Concessivas',
+  exp:'<p>Apresentam um fato contrário que <b>não impede</b> o que se diz na oração principal: <i>embora, conquanto, ainda que, mesmo que, se bem que, posto que, por mais que, nem que</i>.</p><p>O verbo vai para o <b>subjuntivo</b>: “<b>Embora</b> estivesse cansado, continuou”. Com <i>apesar de</i>, usa-se substantivo ou infinitivo: “<b>Apesar de</b> estar cansado, continuou”.</p>',
+  con:['embora','conquanto','ainda que','mesmo que','se bem que','posto que','por mais que','apesar de'],
+  ex:[['<b>Embora</b> o prazo fosse curto, a equipe entregou tudo.','concessão'],['<b>Mesmo que</b> chova, a prova será mantida.','concessão'],['<b>Apesar do</b> cansaço, ele revisou o texto.','concessão com locução prepositiva']],
+  at:'“Posto que” é concessivo na norma-padrão (= embora), não causal. E a troca por “mas” exige reescrita: “O prazo era curto, mas a equipe entregou tudo”.',
+  qs:[
+  { id:'concessivas', trecho:'<b>Embora</b> o prazo fosse curto, a equipe entregou o relatório completo.',
+    en:'Analise as reescritas a seguir quanto à manutenção do sentido original e à correção gramatical.',
+    itens:['Apesar de o prazo ser curto, a equipe entregou o relatório completo.','Ainda que o prazo fosse curto, a equipe entregou o relatório completo.','Porque o prazo era curto, a equipe entregou o relatório completo.','O prazo era curto, mas a equipe entregou o relatório completo.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 3.','2 e 3.','3 e 4.','1, 2 e 3.','1, 2 e 4.'], c:4,
+    notas:['A reescrita 3 muda o sentido.','A reescrita 3 muda o sentido.','A reescrita 3 muda o sentido.','A reescrita 3 muda o sentido, e a 4 está correta.','Correta: 1, 2 e 4 mantêm a ideia de contraste.'],
+    com:'1) “Apesar de” + infinitivo mantém a concessão. 2) “Ainda que” é concessivo. 3) “Porque” transforma o prazo curto em causa da entrega e muda o sentido. 4) “Mas” mantém o contraste, com o período reescrito.' },
+  { id:'concessivas-2', trecho:null,
+    en:'Assinale a alternativa que preenche corretamente a lacuna: “_____ o sistema apresentasse instabilidade, todos os candidatos conseguiram enviar os documentos.”',
+    alts:['Porque','Visto que','Desde que','Ainda que','Logo que'], c:3,
+    notas:['“Porque” é causal: a instabilidade não explicaria o envio bem-sucedido.','“Visto que” é causal e também não faz sentido aqui.','“Desde que” + subjuntivo indicaria condição, sem lógica no trecho.','Correta: “ainda que” é concessivo e pede subjuntivo.','“Logo que” é temporal e pediria indicativo (“apresentou”).'],
+    com:'A instabilidade era um obstáculo que não impediu o envio: relação de concessão. “Embora” e “mesmo que” também caberiam.' },
+  { id:'concessivas-3', trecho:'<b>Posto que</b> o prazo fosse curto, a comissão analisou todos os recursos.',
+    en:'No trecho, a expressão destacada expressa:',
+    alts:['causa, equivalendo a “porque”.','concessão, equivalendo a “embora”.','condição, equivalendo a “caso”.','tempo, equivalendo a “assim que”.','conclusão, equivalendo a “portanto”.'], c:1,
+    notas:['Erro comum: na norma-padrão, “posto que” não é causal.','Correta: “posto que” é concessivo, com verbo no subjuntivo.','Não há hipótese.','Não há relação de tempo.','Não há conclusão.'],
+    com:'O prazo curto era um obstáculo, e mesmo assim a comissão analisou tudo. Teste: “Embora o prazo fosse curto...”.' } ] },
+
+{ id:'condicionais', titulo:'Condicionais',
+  exp:'<p>Expressam uma <b>hipótese ou condição</b>: <i>se, caso, desde que, contanto que, a menos que, a não ser que, salvo se</i>.</p><p>Atenção aos tempos verbais: “<b>se</b> chover” (futuro do subjuntivo) e “<b>caso</b> chova” (presente do subjuntivo). “A menos que” e “a não ser que” expressam condição negativa: “a menos que chova” = se não chover.</p>',
+  con:['se','caso','desde que','contanto que','a menos que','a não ser que','salvo se'],
+  ex:[['<b>Caso</b> chova, a prova será adiada.','condição'],['Você terá isenção <b>desde que</b> comprove a renda.','condição'],['O evento ocorrerá, <b>a menos que</b> falte energia.','condição negativa']],
+  at:'“Desde que” + subjuntivo indica condição (“desde que estude”). “Desde que” + indicativo indica tempo (“desde que chegou”).',
+  qs:[
+  { id:'condicionais', trecho:'O candidato poderá solicitar a isenção da taxa <b>desde que</b> comprove a inscrição no programa social exigido no edital.',
+    en:'No trecho, a expressão destacada introduz ideia de:',
+    alts:['tempo, equivalendo a “a partir do momento em que”.','condição, equivalendo a “contanto que”.','causa, equivalendo a “visto que”.','concessão, equivalendo a “ainda que”.','finalidade, equivalendo a “para que”.'], c:1,
+    notas:['Seria tempo com verbo no indicativo (“desde que comprovou”).','Correta: o verbo no subjuntivo (“comprove”) indica condição.','A comprovação é uma exigência, não o motivo do pedido.','Não há ideia de obstáculo que não impede o fato.','A comprovação não é o objetivo da solicitação.'],
+    com:'A isenção só ocorre se houver a comprovação. Teste: “contanto que comprove” ou “se comprovar”.' },
+  { id:'condicionais-2', trecho:'<b>Se</b> o candidato não comparecer à perícia, será eliminado do concurso.',
+    en:'Assinale a reescrita que mantém o sentido original e a correção gramatical.',
+    alts:['Caso o candidato não compareça à perícia, será eliminado do concurso.','Caso o candidato não comparecer à perícia, será eliminado do concurso.','Embora o candidato não compareça à perícia, será eliminado do concurso.','Porque o candidato não comparece à perícia, será eliminado do concurso.','Contanto que o candidato compareça à perícia, será eliminado do concurso.'], c:0,
+    notas:['Correta: “caso” + presente do subjuntivo (“compareça”).','“Caso” não se usa com o futuro do subjuntivo (“comparecer”).','“Embora” cria concessão e muda o sentido.','“Porque” transforma a hipótese em fato.','Inverte o sentido: a eliminação passaria a depender do comparecimento.'],
+    com:'Na troca de “se” por “caso”, o verbo passa do futuro do subjuntivo (“comparecer”) para o presente do subjuntivo (“compareça”).' },
+  { id:'condicionais-3', trecho:'O recurso será indeferido, <b>a menos que</b> o candidato apresente novos documentos.',
+    en:'A expressão destacada pode ser substituída, sem alteração do sentido e com os devidos ajustes no verbo, por:',
+    alts:['desde que','ainda que','visto que','para que','salvo se'], c:4,
+    notas:['“Desde que” indicaria condição positiva e inverteria o sentido.','“Ainda que” é concessivo.','“Visto que” é causal.','“Para que” é final.','Correta: “salvo se” também expressa condição negativa.'],
+    com:'“A menos que apresente” = “salvo se apresentar” = “se não apresentar”. Atenção ao ajuste do tempo verbal na troca.' } ] },
+
+{ id:'consecutivas', titulo:'Consecutivas e finais',
+  exp:'<p><b>Consecutivas</b> indicam a <b>consequência</b> de algo, muitas vezes intensificado na oração anterior: <i>tão, tal, tanto, tamanho... que; de modo que; de forma que; de sorte que</i>.</p><p><b>Finais</b> indicam o <b>objetivo</b>: <i>para que, a fim de que</i>, com verbo no subjuntivo. Com infinitivo, usa-se <i>para</i> ou <i>a fim de</i>.</p>',
+  con:['tão... que','tanto... que','de modo que','de forma que','para que','a fim de que'],
+  ex:[['Estudou <b>tanto que</b> passou em primeiro lugar.','consequência'],['Choveu muito, <b>de modo que</b> a aula foi cancelada.','consequência'],['Revisou o texto <b>a fim de que</b> não houvesse erros.','finalidade']],
+  at:'“De modo que” com subjuntivo e ideia de objetivo é final: “Fale baixo, de modo que ninguém acorde”. E “a fim de” (finalidade) é diferente de “afim” (semelhante).',
+  qs:[
+  { id:'consecutivas', trecho:null,
+    en:'Assinale a alternativa em que a oração destacada expressa finalidade.',
+    alts:['Organize o material <b>a fim de que a revisão seja rápida</b>.','Estudou tanto <b>que passou em primeiro lugar</b>.','A chuva foi forte, <b>de modo que a aula foi cancelada</b>.','<b>Como o prazo acabou</b>, o sistema foi fechado.','<b>À medida que a prova se aproximava</b>, a ansiedade aumentava.'], c:0,
+    notas:['Correta: “a fim de que” + subjuntivo indica o objetivo de organizar o material.','Consecutiva: há o intensificador “tanto”.','Consecutiva: o cancelamento é resultado da chuva.','Causal: “como” no início do período.','Proporcional.'],
+    com:'A revisão rápida é o propósito de organizar o material. Teste: “para que a revisão seja rápida”.' },
+  { id:'consecutivas-2', trecho:'A procura foi <b>tão</b> grande <b>que o site de inscrições ficou fora do ar</b>.',
+    en:'A oração destacada expressa:',
+    alts:['causa.','finalidade.','concessão.','consequência.','proporção.'], c:3,
+    notas:['A procura é a causa; a oração destacada é o efeito.','Ninguém queria derrubar o site: não é um objetivo.','Não há obstáculo vencido.','Correta: “tão... que” indica consequência.','Não há variação proporcional.'],
+    com:'O intensificador “tão” na oração anterior e o “que” na seguinte formam a estrutura consecutiva: a queda do site foi consequência da grande procura.' },
+  { id:'consecutivas-3', trecho:null,
+    en:'Analise as afirmações a seguir.',
+    itens:['Em “Choveu tanto, <b>de modo que</b> a estrada foi interditada”, a expressão indica consequência.','Em “Explique devagar, <b>de modo que</b> todos entendam”, a expressão indica finalidade.','Em “Saiu cedo <b>para que</b> não pegasse trânsito”, a expressão indica causa.','Em “Ele estava <b>tão</b> nervoso <b>que</b> esqueceu o documento”, há ideia de consequência.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 3.','1, 2 e 4.','2 e 3.','3 e 4.','1, 2 e 3.'], c:1,
+    notas:['A afirmação 3 está errada.','Correta: só a afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada, e falta a 4.'],
+    com:'1) A interdição resulta da chuva: consequência. 2) “De modo que” + subjuntivo com ideia de objetivo: finalidade. 3) Errada: “para que” indica finalidade. 4) “Tão... que”: consequência.' } ] },
+
+{ id:'temporais', titulo:'Temporais e proporcionais',
+  exp:'<p><b>Temporais</b> situam o fato no tempo: <i>quando, enquanto, assim que, logo que, mal, sempre que, até que, antes que, depois que, desde que</i> (com indicativo).</p><p><b>Proporcionais</b> mostram fatos que aumentam ou diminuem juntos: <i>à medida que, à proporção que, ao passo que, quanto mais... (mais)</i>.</p>',
+  con:['quando','enquanto','assim que','mal','à medida que','à proporção que','quanto mais... mais'],
+  ex:[['<b>Mal</b> chegou, começou a prova.','tempo (= assim que)'],['<b>À medida que</b> estudava, ganhava confiança.','proporção'],['<b>Quanto mais</b> revisa, <b>mais</b> acerta.','proporção']],
+  at:'“À medida que” indica proporção; “na medida em que” indica causa. A forma “à medida em que” não é aceita na norma-padrão.',
+  qs:[
+  { id:'temporais', trecho:'<b>À medida que</b> os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.',
+    en:'Assinale a alternativa que reescreve o trecho mantendo o sentido original e a correção gramatical.',
+    alts:['Na medida em que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.','À medida em que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.','Embora os servidores se familiarizassem com o novo sistema, o tempo de atendimento diminuía.','À proporção que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.','Desde que os servidores se familiarizassem com o novo sistema, o tempo de atendimento diminuía.'], c:3,
+    notas:['“Na medida em que” indica causa, não proporção.','“À medida em que” não é aceita na norma-padrão.','“Embora” cria concessão, sem sentido no trecho.','Correta: “à proporção que” é proporcional, como “à medida que”.','“Desde que” + subjuntivo cria condição.'],
+    com:'As duas ações variam juntas: quanto mais familiaridade, menor o tempo de atendimento. Só outro conectivo proporcional mantém o sentido.' },
+  { id:'temporais-2', trecho:'<b>Mal</b> o fiscal autorizou, os candidatos abriram o caderno de provas.',
+    en:'No trecho, o conectivo destacado tem valor:',
+    alts:['temporal, equivalendo a “assim que”.','concessivo, equivalendo a “embora”.','causal, equivalendo a “já que”.','proporcional, equivalendo a “à medida que”.','de modo, equivalendo a “de maneira ruim”.'], c:0,
+    notas:['Correta: indica que uma ação ocorreu logo após a outra.','Não há obstáculo vencido.','A autorização marca o momento, não a causa.','Não há ações que variam juntas.','Aqui “mal” não é advérbio de modo: ele introduz uma oração.'],
+    com:'Quando inicia uma oração e equivale a “assim que” ou “logo que”, “mal” é conjunção temporal.' },
+  { id:'temporais-3', trecho:'A proposta foi rejeitada <b>na medida em que</b> não apresentava estimativa de custos.',
+    en:'A expressão destacada pode ser substituída, sem alteração do sentido, por:',
+    alts:['à medida que','à proporção que','assim que','ainda que','uma vez que'], c:4,
+    notas:['“À medida que” indica proporção.','“À proporção que” indica proporção.','“Assim que” indica tempo.','“Ainda que” é concessivo e pediria subjuntivo.','Correta: “na medida em que” é causal, como “uma vez que”.'],
+    com:'A falta de estimativa de custos foi a causa da rejeição. Não confunda “na medida em que” (causa) com “à medida que” (proporção).' } ] },
+
+{ id:'comparativas', titulo:'Comparativas e conformativas',
+  exp:'<p><b>Comparativas</b> comparam seres ou ações: <i>como, mais... (do) que, menos... (do) que, tão... quanto, tal qual, assim como</i>. O verbo costuma ficar subentendido: “Ela é tão dedicada quanto o irmão [é]”.</p><p><b>Conformativas</b> indicam acordo, conformidade: <i>conforme, consoante, segundo, como</i> (= conforme).</p>',
+  con:['como','tão... quanto','mais... que','tal qual','assim como','conforme','consoante','segundo'],
+  ex:[['Ele escreve <b>como</b> um jornalista.','comparação'],['Fiz a redação <b>conforme</b> o edital pedia.','conformidade'],['O processo seguiu <b>como</b> manda a lei.','conformidade']],
+  at:'Para classificar o “como”, teste as trocas: por “já que” (causa), por “tal qual” (comparação) ou por “conforme” (conformidade).',
+  qs:[
+  { id:'comparativas', trecho:null,
+    en:'Assinale a alternativa em que o vocábulo “como” tem valor conformativo.',
+    alts:['Como estava doente, não compareceu à prova.','Ele escreve como um jornalista experiente.','Como faltavam documentos, o processo foi arquivado.','Ela é tão dedicada como o irmão.','O relatório foi elaborado como determina o regimento.'], c:4,
+    notas:['Causal: “como” no início do período (= já que).','Comparativo (= tal qual).','Causal (= visto que).','Comparativo, em correlação com “tão”.','Correta: equivale a “conforme determina o regimento”.'],
+    com:'Em E, o relatório seguiu o que o regimento determina: relação de conformidade. Teste: “conforme determina” ou “segundo determina”.' },
+  { id:'comparativas-2', trecho:'<b>Segundo</b> informou a comissão, o resultado será divulgado na sexta-feira.',
+    en:'No trecho, a palavra destacada estabelece relação de:',
+    alts:['ordem, por ser um numeral ordinal.','conformidade.','tempo.','comparação.','causa.'], c:1,
+    notas:['Aqui “segundo” não indica posição em uma série.','Correta: equivale a “conforme informou a comissão”.','Não indica quando o fato ocorreu.','Nada está sendo comparado.','A informação da comissão não causa a divulgação.'],
+    com:'“Segundo”, “conforme” e “consoante” são conformativos quando introduzem a fonte ou o modelo de algo.' },
+  { id:'comparativas-3', trecho:null,
+    en:'Assinale a alternativa que apresenta oração subordinada adverbial comparativa.',
+    alts:['Como chovia, ficamos em casa.','Fez tudo como o chefe pediu.','À medida que lia, entendia melhor.','Ele trabalha mais do que fala.','Embora fosse tarde, continuou.'], c:3,
+    notas:['Causal.','Conformativa (= conforme o chefe pediu).','Proporcional.','Correta: compara o quanto ele trabalha com o quanto fala.','Concessiva.'],
+    com:'A estrutura “mais... do que” estabelece uma comparação de superioridade entre duas ações.' } ] },
+
+{ id:'polissemicos', titulo:'Conectivos polissêmicos',
+  exp:'<p>Alguns conectivos têm <b>mais de um valor</b>, e só o contexto decide:</p><ul><li><b>como</b>: causa, comparação ou conformidade</li><li><b>desde que</b>: condição (subjuntivo) ou tempo (indicativo)</li><li><b>pois</b>: explicação (antes do verbo) ou conclusão (depois do verbo)</li><li><b>e</b>: adição ou oposição</li><li><b>que</b>: integrante, relativo, consecutivo, comparativo ou explicativo</li><li><b>enquanto</b>: tempo ou contraste</li><li><b>conforme</b>: conformidade ou proporção</li></ul>',
+  con:['como','desde que','pois','porque','e','que','enquanto','conforme'],
+  ex:[['<b>Desde que</b> estude, passará.','condição'],['<b>Desde que</b> estudou, melhorou.','tempo'],['Uns trabalham, <b>enquanto</b> outros descansam.','contraste']],
+  at:'Nunca classifique pela palavra isolada. Faça o teste da substituição dentro da frase.',
+  qs:[
+  { id:'polissemicos', trecho:null,
+    en:'Analise as afirmações sobre o valor semântico dos conectivos destacados.',
+    itens:['Em “<b>Desde que</b> assumiu o cargo, ele reorganizou o setor”, a expressão indica tempo.','Em “Uns pedem mais prazo, <b>enquanto</b> outros entregam antes”, o conectivo indica contraste.','Em “Estudou o ano inteiro <b>e</b> não foi aprovado”, o conectivo indica adição pura, sem contraste.','Em “<b>Conforme</b> os dias passavam, a obra avançava”, o conectivo indica conformidade.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 2.','2 e 3.','1, 2 e 4.','3 e 4.','1 e 4.'], c:0,
+    notas:['Correta: só as afirmações 1 e 2 estão certas.','A afirmação 3 está errada.','A afirmação 4 está errada.','As afirmações 3 e 4 estão erradas.','A afirmação 4 está errada.'],
+    com:'1) “Desde que” + indicativo (“assumiu”) indica tempo. 2) “Enquanto” opõe dois grupos: contraste. 3) Errada: o “e” liga ideias que se chocam e tem valor adversativo (= mas). 4) Errada: “conforme” acompanha o passar dos dias, com valor proporcional (= à medida que).' },
+  { id:'polissemicos-2', trecho:null,
+    en:'Em qual alternativa o “que” introduz oração consecutiva?',
+    alts:['Espero que você venha à reunião.','O livro que comprei é ótimo.','Ele é mais alto que o irmão.','Corra, que o ônibus vai sair.','Falou tanto que ficou rouco.'], c:4,
+    notas:['Integrante: a oração completa o verbo “espero” (= espero isso).','Pronome relativo: retoma “livro” (= o qual comprei).','Comparativo: forma par com “mais”.','Explicativo: justifica a ordem (= pois).','Correta: “tanto... que” indica consequência.'],
+    com:'O “que” consecutivo aparece depois de um intensificador (tão, tanto, tal, tamanho) na oração anterior.' },
+  { id:'polissemicos-3', trecho:null,
+    en:'Assinale a alternativa em que “desde que” tem valor condicional.',
+    alts:['Desde que chegou à cidade, trabalha no hospital.','Você pode sair mais cedo, desde que termine o relatório.','Não o vejo desde que se mudou.','Desde que o novo diretor assumiu, os prazos melhoraram.','Ela mudou muito desde que entrou na universidade.'], c:1,
+    notas:['Temporal: verbo no indicativo (“chegou”).','Correta: o verbo no subjuntivo (“termine”) indica condição.','Temporal.','Temporal.','Temporal.'],
+    com:'A pista é o modo verbal: subjuntivo indica condição (= contanto que); indicativo indica tempo (= a partir do momento em que).' } ] },
+
+{ id:'pontuacao', titulo:'Pontuação com conectivos',
+  exp:'<p>Conjunções como <i>porém, contudo, todavia, entretanto, no entanto, portanto</i> e <i>logo</i> podem mudar de lugar. <b>Deslocadas</b> para o meio da oração, ficam <b>entre vírgulas</b>: “Os recursos, <b>porém</b>, não chegaram”.</p><p>O <b>“mas”</b> não se desloca: vem no início da oração, com vírgula antes dele, e não depois.</p><p>A oração adverbial <b>antes</b> da principal é separada por vírgula: “<b>Embora</b> chovesse, saímos”. E nunca se separa o sujeito do verbo com vírgula.</p>',
+  con:['porém','contudo','todavia','no entanto','portanto','mas','embora'],
+  ex:[['O plano, <b>contudo</b>, foi adiado.','conectivo deslocado entre vírgulas'],['O plano foi aprovado; os recursos, <b>porém</b>, atrasaram.','ponto e vírgula + deslocamento'],['<b>Embora</b> o plano tenha sido aprovado, os recursos atrasaram.','oração adverbial antes da principal']],
+  at:'O ponto e vírgula antes de uma oração com conectivo deslocado aparece muito em provas: “Estudou muito; não conseguiu, contudo, a vaga”.',
+  qs:[
+  { id:'pontuacao', trecho:null,
+    en:'Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão.',
+    alts:['O projeto, foi aprovado porém, sem recursos.','O projeto foi aprovado; os recursos, porém, ainda não foram liberados.','O projeto foi aprovado os recursos porém, ainda não foram liberados.','O projeto foi aprovado, mas, os recursos ainda não foram liberados.','Embora o projeto tenha sido aprovado os recursos, não foram liberados.'], c:1,
+    notas:['A vírgula separa o sujeito (“O projeto”) do verbo, e “porém” não está isolado.','Correta: ponto e vírgula entre as orações e “porém” deslocado entre vírgulas.','Falta separar as orações, e o “porém” deslocado precisa de vírgula antes também.','Não se usa vírgula depois do “mas”.','Falta a vírgula depois da oração concessiva, e há vírgula entre sujeito e verbo.'],
+    com:'Conectivo deslocado fica entre vírgulas. Orações coordenadas podem ser separadas por ponto e vírgula.' },
+  { id:'pontuacao-2', trecho:null,
+    en:'Assinale a alternativa em que há ERRO de pontuação.',
+    alts:['Os candidatos, porém, não foram avisados.','Estudou bastante, mas não passou.','Se chover, a prova será adiada.','O diretor do campus, assinou a portaria.','A equipe terminou o relatório; precisa, contudo, revisá-lo.'], c:3,
+    notas:['Pontuação adequada: conectivo deslocado entre vírgulas.','Pontuação adequada: vírgula antes do “mas”.','Pontuação adequada: oração condicional antes da principal, separada por vírgula.','Correta (há erro aqui): a vírgula separa o sujeito “O diretor do campus” do verbo.','Pontuação adequada: ponto e vírgula e conectivo deslocado entre vírgulas.'],
+    com:'Não se separa o sujeito do verbo por vírgula, mesmo quando o sujeito é longo.' },
+  { id:'pontuacao-3', trecho:null,
+    en:'Assinale a alternativa corretamente pontuada em que o “pois” tem valor conclusivo.',
+    alts:['O prazo terminou; o sistema foi, pois, fechado.','O prazo terminou o sistema foi pois fechado.','O prazo terminou; o sistema foi pois, fechado.','O prazo, terminou, pois o sistema foi fechado.','Pois, o prazo terminou o sistema foi fechado.'], c:0,
+    notas:['Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”.','Faltam o sinal entre as orações e as vírgulas em torno de “pois”.','Falta a vírgula antes de “pois”.','A vírgula separa o sujeito “O prazo” do verbo, e o “pois” antes do verbo seria explicativo.','“Pois” no início e sem sinal entre as orações não forma um período correto.'],
+    com:'O “pois” conclusivo vem depois do verbo e isolado por vírgulas: “o sistema foi, pois, fechado” = “o sistema foi, portanto, fechado”.' } ] },
+
+{ id:'relativos', titulo:'Pronomes relativos',
+  exp:'<p>Ligam orações <b>retomando um termo anterior</b> (o antecedente): <i>que, o qual</i> (e flexões), <i>cujo, onde, quem, quanto</i>.</p><p>A preposição exigida pelo verbo da oração vem <b>antes do relativo</b>: “o livro <b>de que</b> preciso” (precisar de); “o cargo <b>a que</b> me candidatei” (candidatar-se a).</p><ul><li><b>Cujo</b> indica posse, concorda com a coisa possuída e não aceita artigo depois: “cujo o” é erro.</li><li><b>Onde</b> só se usa para lugar físico; para tempo ou situação, use “em que”.</li></ul>',
+  con:['que','o qual','a qual','cujo','cuja','onde','quem'],
+  ex:[['O sistema <b>de que</b> precisamos chegou.','preposição antes do relativo'],['A servidora <b>cujo</b> trabalho foi premiado é daqui.','posse'],['A cidade <b>onde</b> nasci fica no Agreste.','lugar físico']],
+  at:'“Aonde” só com verbos de movimento que pedem “a”: “a cidade aonde vou”. Em “a reunião em que decidimos”, nunca use “aonde”.',
+  qs:[
+  { id:'relativos', trecho:null,
+    en:'Assinale a alternativa em que o pronome relativo está empregado de acordo com a norma-padrão.',
+    alts:['Esta é a servidora cujo o trabalho foi premiado.','Foi uma época onde todos trabalhavam muito.','O candidato que eu me referi foi aprovado.','O sistema de que precisamos já foi instalado.','A reunião aonde decidimos o calendário durou duas horas.'], c:3,
+    notas:['“Cujo” não admite artigo depois: “cujo trabalho”.','“Onde” só para lugar: “uma época em que”.','Falta a preposição: “a que eu me referi” (referir-se a).','Correta: “precisar de” exige a preposição antes do relativo.','“Aonde” indica movimento: “a reunião em que decidimos”.'],
+    com:'Quem precisa, precisa de algo: “o sistema de que precisamos”. A preposição do verbo vem antes do pronome relativo.' },
+  { id:'relativos-2', trecho:null,
+    en:'Assinale a alternativa em que o pronome relativo “cujo” está empregado de acordo com a norma-padrão.',
+    alts:['O autor cujo o livro li ganhou um prêmio.','A empresa cujos os funcionários entraram em greve recuou.','O servidor cuja a sala foi reformada mudou de andar.','O projeto cujas metas foram cumpridas será ampliado.','O candidato cujo eu conheço o pai foi aprovado.'], c:3,
+    notas:['Não há artigo depois de “cujo”: “cujo livro”.','Não há artigo depois de “cujos”: “cujos funcionários”.','Não há artigo depois de “cuja”: “cuja sala”.','Correta: “cujas” concorda com “metas”, sem artigo depois.','O “cujo” deve vir junto do possuído: “cujo pai eu conheço”.'],
+    com:'“Cujo” liga o possuidor (projeto) ao possuído (metas), concorda com o possuído e nunca vem seguido de artigo.' },
+  { id:'relativos-3', trecho:null,
+    en:'Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “Este é o cargo _____ todos aspiram.”',
+    alts:['que','de que','em que','cujo','a que'], c:4,
+    notas:['Falta a preposição exigida por “aspirar”.','“Aspirar”, no sentido de desejar, pede “a”, não “de”.','“Aspirar” não pede “em”.','“Cujo” indica posse, o que não ocorre aqui.','Correta: “aspirar a” (desejar) exige a preposição antes do relativo.'],
+    com:'Quem aspira (deseja), aspira a algo: “o cargo a que todos aspiram” ou “o cargo ao qual todos aspiram”.' } ] },
+
+{ id:'operadores', titulo:'Operadores argumentativos',
+  exp:'<p>Advérbios e locuções também orientam o argumento do texto:</p><ul><li><b>acréscimo e reforço</b>: além disso, ademais, inclusive, até mesmo</li><li><b>reformulação</b>: isto é, ou seja, quer dizer</li><li><b>retificação</b>: aliás, ou melhor</li><li><b>conclusão</b>: em suma, enfim, em síntese</li><li><b>exemplificação</b>: por exemplo, como</li></ul><p>“Até” e “inclusive” introduzem o argumento <b>mais forte</b> de uma série.</p>',
+  con:['além disso','inclusive','até mesmo','isto é','ou seja','aliás','ou melhor','em suma'],
+  ex:[['Todos aprovaram, <b>inclusive</b> os mais críticos.','argumento mais forte'],['A decisão foi unânime, <b>ou seja</b>, todos votaram a favor.','reformulação'],['Ele foi aprovado, <b>aliás</b>, em primeiro lugar.','acréscimo que corrige para mais']],
+  at:'“Aliás” pode acrescentar uma informação ou corrigir o que foi dito. Leia a frase toda antes de classificar.',
+  qs:[
+  { id:'operadores', trecho:'A nova regra beneficia os estudantes; <b>aliás</b>, beneficia toda a comunidade acadêmica.',
+    en:'No trecho, o operador destacado tem a função de:',
+    alts:['introduzir uma conclusão do que foi dito.','apresentar uma oposição à ideia anterior.','retificar e ampliar a afirmação anterior com um argumento mais abrangente.','indicar a causa do fato mencionado.','estabelecer uma condição para a afirmação anterior.'], c:2,
+    notas:['Não há conclusão: a segunda parte amplia a primeira.','As duas ideias vão na mesma direção.','Correta: “aliás” corrige para mais (não só os estudantes, mas toda a comunidade).','A segunda parte não explica por que a regra beneficia os estudantes.','Não há hipótese nem condição.'],
+    com:'O autor reformula a afirmação e amplia seu alcance: dos estudantes para toda a comunidade. “Ou melhor” teria efeito parecido.' },
+  { id:'operadores-2', trecho:'Todos os servidores aderiram à campanha, <b>até mesmo</b> os recém-empossados.',
+    en:'Sobre a expressão destacada, é correto afirmar que ela',
+    alts:['introduz o argumento mais forte de uma série.','indica um limite de tempo.','introduz uma conclusão.','marca oposição à ideia anterior.','expressa a causa da adesão.'], c:0,
+    notas:['Correta: os recém-empossados seriam os menos esperados a aderir.','Aqui “até” não é preposição de tempo (como em “até sexta”).','Não há conclusão.','Não há contraste: reforça a ideia de adesão total.','Não explica por que houve adesão.'],
+    com:'“Até mesmo” e “inclusive” incluem o caso mais surpreendente da série e reforçam a afirmação.' },
+  { id:'operadores-3', trecho:'O prazo é improrrogável, <b>ou seja</b>, não haverá nova data para inscrição.',
+    en:'No trecho, a expressão destacada tem a função de:',
+    alts:['introduzir uma alternativa, por conter “ou”.','acrescentar um argumento contrário.','esclarecer, reformulando, o que foi dito.','expressar condição.','indicar finalidade.'], c:2,
+    notas:['Apesar do “ou”, a expressão não apresenta uma escolha.','A segunda parte confirma a primeira.','Correta: “ou seja” reformula “improrrogável” em termos mais simples.','Não há hipótese.','Não há objetivo.'],
+    com:'“Ou seja”, “isto é” e “quer dizer” introduzem uma reformulação que explica o que veio antes.' } ] }
+];
+
+const L = 'ABCDE', K = 'conectivos-fade-v1', NT = T.length;
+const Q = [], QI = {};
+T.forEach((t, ti) => t.qs.forEach((q, k) => { q.ti = ti; q.k = k; QI[q.id] = q; Q.push(q); }));
+const NQ = Q.length;
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+let st = { ans:{}, prova:null };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
+const load = () => { try { const d = JSON.parse(localStorage.getItem(K)); if (d && typeof d === 'object') return d; } catch (e) {} return null; };
+let qObs = null;
+
+function normalize(s){
+  const ans = {};
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  let p = s.prova || null;
+  if (p && Array.isArray(p.order)) {
+    if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id).filter(id => QI[id]);
+    p.order = p.order.filter(id => QI[id]);
+    if (!p.order.length) p = null;
+    else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+  } else p = null;
+  return { ans, prova:p };
+}
+
+function show(id){
+  for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== id;
+  const bar = $('#bar');
+  bar.onclick = null; bar.innerHTML = '';
+  bar.hidden = !(id === 'lesson' || id === 'exam');
+  document.body.classList.toggle('hasbar', !bar.hidden);
+  if (qObs) { qObs.disconnect(); qObs = null; }
+}
+
+function home(){
+  show('home');
+  $('#rows').innerHTML = T.map((t, i) =>
+    '<a class="row" href="#topico-' + (i + 1) + '"><span class="n">' + pad(i + 1) + '</span><span class="t">' + t.titulo + '</span><span class="bub" aria-hidden="true">' +
+    t.qs.map((q, k) => { const a = st.ans[q.id]; return '<i class="' + (a === undefined ? '' : a === q.c ? 'ok' : 'bad') + '">' + (k + 1) + '</i>'; }).join('') + '</span></a>').join('');
+  const feitas = Q.filter(q => st.ans[q.id] !== undefined);
+  const certas = feitas.filter(q => st.ans[q.id] === q.c).length;
+  $('#score').textContent = feitas.length + ' de ' + NQ + ' respondidas' + (feitas.length ? ' · ' + certas + (certas === 1 ? ' acerto' : ' acertos') : '');
+  $('#progbar').style.width = (feitas.length / NQ * 100) + '%';
+  const prox = T.findIndex(t => t.qs.some(q => st.ans[q.id] === undefined));
+  const go = $('#go');
+  if (!feitas.length) { go.textContent = 'Começar pelo tópico 1'; go.href = '#topico-1'; }
+  else if (prox >= 0) { go.textContent = 'Continuar no tópico ' + (prox + 1); go.href = '#topico-' + (prox + 1); }
+  else { go.textContent = 'Rever desde o tópico 1'; go.href = '#topico-1'; }
+  $('#resetbox').innerHTML = '';
+}
+
+function qBlock(q, label, chosen, reveal){
+  let h = '<div class="qhead"><h3>' + label + '</h3><span class="tag">Formato FADE-UFPE</span></div>';
+  if (q.texto) h += '<div class="trecho"><span class="lbl">Leia o texto:</span>' + q.texto.map(p => '<p>' + p + '</p>').join('') + '</div>';
+  else if (q.trecho) h += '<div class="trecho"><span class="lbl">Releia o trecho:</span><p>' + q.trecho + '</p></div>';
+  h += '<p class="enun">' + q.en + '</p>';
+  if (q.itens) h += '<ol class="itens">' + q.itens.map((x, i) => '<li><span>' + (i + 1) + ')</span><div>' + x + '</div></li>').join('') + '</ol><p class="enun">' + q.fecho + '</p>';
+  h += '<div class="alts" role="group" aria-label="Alternativas">' + q.alts.map((a, i) => {
+    let c = 'alt';
+    if (reveal) { c += ' done'; if (i === q.c) c += ' ok'; else if (i === chosen) c += ' bad'; }
+    else if (i === chosen) c += ' sel';
+    const nota = reveal ? '<small class="nota">' + q.notas[i] + '</small>' : '';
+    return '<button type="button" class="' + c + '" data-i="' + i + '" aria-pressed="' + (i === chosen) + '"><span class="b">' + L[i] + '</span><span class="tx">' + a + nota + '</span></button>';
+  }).join('') + '</div>';
+  if (reveal) {
+    const ok = chosen === q.c;
+    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? 'Você acertou: letra ' + L[q.c] + '.' : 'Você marcou ' + L[chosen] + '. Gabarito: letra ' + L[q.c] + '.') + '</strong><p>' + q.com + '</p></div>';
+  }
+  return h;
+}
+
+function lesson(n){
+  const i = Math.min(Math.max(n, 1), NT) - 1, t = T[i], nq = t.qs.length;
+  show('lesson');
+  const el = $('#lesson');
+  el.innerHTML =
+    '<header class="lhead"><div class="wrap"><a class="back" href="#">← Cartão-resposta</a><p class="meta">Tópico ' + pad(i + 1) + ' de ' + NT + '</p><h2>' + t.titulo + '</h2></div></header>' +
+    '<article class="wrap"><section class="exp">' + t.exp +
+    '<h3>Conectivos</h3><div class="chips">' + t.con.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+    '<h3>Exemplos</h3><ul class="ex">' + t.ex.map(e => '<li>' + e[0] + '<span>' + e[1] + '</span></li>').join('') + '</ul>' +
+    '<div class="warn"><strong>Atenção na prova</strong><p>' + t.at + '</p></div></section>' +
+    '<section class="q" id="q"><h3 class="qtitle">Questões do tópico</h3>' + t.qs.map(q => '<div class="qitem" data-id="' + q.id + '"></div>').join('') + '</section>' +
+    '<div class="pager">' + (i > 0 ? '<a class="btn" href="#topico-' + i + '">← Tópico ' + i + '</a>' : '<a class="btn" href="#">← Cartão-resposta</a>') +
+    (i < NT - 1 ? '<a class="btn" href="#topico-' + (i + 2) + '">Tópico ' + (i + 2) + ' →</a>' : '<a class="btn" href="#prova">Fazer o modo prova</a>') + '</div></article>';
+  const bar = $('#bar');
+  const allDone = () => t.qs.every(q => st.ans[q.id] !== undefined);
+  const setBar = () => {
+    const next = i < NT - 1 ? '<a class="btn pri" href="#topico-' + (i + 2) + '">Próximo tópico →</a>' : '<a class="btn pri" href="#">Ver cartão-resposta</a>';
+    bar.innerHTML = (bar.dataset.inq === '1' || allDone()) ? next : '<button type="button" class="btn pri" id="toq">Ir para as questões ↓</button>';
+  };
+  const drawItem = item => {
+    const q = QI[item.dataset.id], a = st.ans[q.id];
+    item.innerHTML = qBlock(q, 'Questão ' + (q.k + 1) + ' de ' + nq, a, a !== undefined) + (a !== undefined ? '<button type="button" class="link redo">Refazer esta questão</button>' : '');
+  };
+  el.querySelectorAll('.qitem').forEach(drawItem);
+  el.querySelector('#q').addEventListener('click', e => {
+    const item = e.target.closest('.qitem'); if (!item) return;
+    const id = item.dataset.id;
+    if (e.target.closest('.redo')) { delete st.ans[id]; save(); drawItem(item); setBar(); return; }
+    const b = e.target.closest('.alt');
+    if (!b || st.ans[id] !== undefined) return;
+    st.ans[id] = +b.dataset.i; save(); drawItem(item); setBar();
+    const fb = item.querySelector('.fb'); if (fb) fb.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+  bar.onclick = e => { if (e.target.closest('#toq')) $('#q').scrollIntoView({ behavior:'smooth', block:'start' }); };
+  bar.dataset.inq = '0';
+  setBar();
+  qObs = new IntersectionObserver(es => { bar.dataset.inq = es[0].isIntersecting ? '1' : '0'; setBar(); }, { rootMargin:'0px 0px -35% 0px' });
+  qObs.observe($('#q'));
+}
+
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function setup(){
+  show('exam');
+  $('#bar').hidden = true; document.body.classList.remove('hasbar');
+  const el = $('#exam');
+  const opts = [[10, 'Treino rápido', 'Dez questões sorteadas do banco'], [20, 'Como a prova', 'A prova de Assistente em Administração da UFPE de 2023 teve 20 questões de Português'], [NQ, 'Todas as questões', 'O banco completo, em ordem sorteada']];
+  el.innerHTML = '<header class="lhead"><div class="wrap"><a class="back" href="#">← Cartão-resposta</a><h2>Modo prova</h2><p class="meta">As questões são sorteadas a cada prova. Você só vê a correção quando entregar.</p></div></header>' +
+    '<article class="wrap"><div class="sizes">' + opts.map(o => '<button type="button" class="size" data-n="' + o[0] + '"><b>' + o[0] + '</b><strong>' + o[1] + '</strong><span>' + o[2] + '</span></button>').join('') + '</div></article>';
+  el.onclick = e => {
+    const b = e.target.closest('.size'); if (!b) return;
+    const n = +b.dataset.n;
+    st.prova = { order: shuffle(Q.map(q => q.id)).slice(0, n), resp:{}, i:0, fim:false };
+    save(); exam();
+  };
+}
+
+function exam(){
+  if (!st.prova || st.prova.fim) { setup(); return; }
+  show('exam');
+  const p = st.prova, el = $('#exam'), n = p.order.length;
+  const draw = confirming => {
+    const q = QI[p.order[p.i]], r = p.resp[q.id];
+    const feitas = p.order.filter(id => p.resp[id] !== undefined).length;
+    el.innerHTML =
+      '<header class="lhead"><div class="wrap"><a class="back" href="#">← Cartão-resposta</a><p class="meta">' + feitas + ' de ' + n + ' marcadas</p><h2>Modo prova</h2>' +
+      '<div class="dots" id="dots" aria-label="Ir para a questão">' + p.order.map((id, k) => '<button type="button" data-k="' + k + '" class="' + (p.resp[id] !== undefined ? 'has' : '') + (k === p.i ? ' cur' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>').join('') + '</div></div></header>' +
+      '<article class="wrap"><section class="q" style="border-top:0;margin-top:10px">' + qBlock(q, 'Questão ' + pad(p.i + 1) + ' de ' + n, r, false) + '</section>' +
+      (confirming ? '<div class="confirm" id="conf"><span>Faltam ' + (n - feitas) + (n - feitas === 1 ? ' questão' : ' questões') + '. Entregar mesmo assim?</span><button type="button" class="btn pri" id="deliver">Entregar</button><button type="button" class="btn" id="cancel">Continuar</button></div>' : '') +
+      '</article>';
+    const dots = $('#dots'), cur = dots.querySelector('.cur');
+    if (cur) dots.scrollLeft = cur.offsetLeft - dots.clientWidth / 2 + cur.clientWidth / 2;
+    $('#bar').innerHTML = '<button type="button" class="btn" id="prev"' + (p.i === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+      (p.i < n - 1 ? '<button type="button" class="btn pri" id="next">Próxima →</button>' : '<button type="button" class="btn pri" id="end">Entregar prova</button>');
+    if (confirming) $('#conf').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+  const finish = () => { p.fim = true; save(); location.hash = '#resultado'; };
+  const go = k => { p.i = k; save(); draw(); window.scrollTo(0, 0); };
+  el.onclick = e => {
+    const d = e.target.closest('.dots button');
+    if (d) { go(+d.dataset.k); return; }
+    if (e.target.closest('#deliver')) { finish(); return; }
+    if (e.target.closest('#cancel')) { draw(); return; }
+    const b = e.target.closest('.alt');
+    if (b) { p.resp[p.order[p.i]] = +b.dataset.i; save(); draw(); }
+  };
+  $('#bar').onclick = e => {
+    if (e.target.closest('#prev') && p.i > 0) go(p.i - 1);
+    else if (e.target.closest('#next')) go(p.i + 1);
+    else if (e.target.closest('#end')) { p.order.every(id => p.resp[id] !== undefined) ? finish() : draw(true); }
+  };
+  draw();
+}
+
+function result(){
+  const p = st.prova;
+  if (!p || !p.fim) { location.hash = ''; home(); return; }
+  show('result');
+  const n = p.order.length;
+  const certas = p.order.filter(id => p.resp[id] === QI[id].c).length;
+  const pct = Math.round(certas / n * 100);
+  const msg = pct >= 80 ? 'Ótimo desempenho. Revise só os pontos que errou.' : pct >= 60 ? 'Bom resultado. Volte às explicações dos tópicos que errou.' : 'Vale reler as explicações dos tópicos errados e fazer uma nova prova.';
+  $('#result').innerHTML =
+    '<header class="lhead"><div class="wrap"><a class="back" href="#">← Cartão-resposta</a><h2>Resultado do modo prova</h2><div class="big">' + certas + '<small>/' + n + '</small></div><p class="meta">' + pct + '% de acertos. ' + msg + '</p></div></header>' +
+    '<article class="wrap"><ul class="res">' + p.order.map((id, k) => {
+      const q = QI[id], t = T[q.ti], r = p.resp[id], ok = r === q.c;
+      return '<li><span class="n">' + pad(k + 1) + '</span><span><b>' + t.titulo + '</b><span class="who">Você: ' + (r === undefined ? 'em branco' : L[r]) + ' · Gabarito: ' + L[q.c] + (ok ? '' : ' · <a href="#topico-' + (q.ti + 1) + '">rever tópico</a>') + '</span></span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Certa' : '✗ Errada') + '</span></li>';
+    }).join('') + '</ul><div class="pager"><button type="button" class="btn pri" id="again">Nova prova</button><a class="btn" href="#">Cartão-resposta</a></div></article>';
+  $('#again').onclick = () => { st.prova = null; save(); location.hash = '#prova'; };
+}
+
+function route(){
+  const h = location.hash.slice(1), m = h.match(/^topico-(\d+)$/);
+  if (m) lesson(+m[1]);
+  else if (h === 'prova') exam();
+  else if (h === 'resultado') result();
+  else home();
+  window.scrollTo(0, 0);
+}
+
+$('#reset').addEventListener('click', () => {
+  $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="btn pri" id="rsYes">Apagar</button><button type="button" class="btn" id="rsNo">Cancelar</button></div>';
+  $('#rsYes').onclick = () => { st = { ans:{}, prova:null }; save(); home(); };
+  $('#rsNo').onclick = () => { $('#resetbox').innerHTML = ''; };
+});
+window.addEventListener('hashchange', route);
+
+const start = d => {
+  const s = (d && d.ans) ? d : load();
+  if (s) st = normalize(s);
+  window.claude?.hot?.snapshot?.(() => st);
+  route();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
