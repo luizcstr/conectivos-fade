@@ -1,10 +1,12 @@
 # Conectivos para a FADE-UFPE
 
-Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Funciona no celular.
+Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Funciona no celular e no computador.
 
+- Feed com 42 questões inéditas (três por tópico), cada uma com etiqueta de tipo: lacuna, reescrita, substituição, afirmativas, texto, exceção ou classificação
+- Busca por conectivo, tópico ou palavra, e filtros por tópico e por situação (sem resposta, acertei, errei)
+- Questões respondidas no próprio feed, com gabarito e comentário de cada alternativa
 - 14 tópicos com explicação curta, lista de conectivos, exemplos e dicas de prova
-- 42 questões inéditas (três por tópico), com cinco alternativas, gabarito e comentário de cada alternativa
-- Cartão-resposta que mostra o progresso por tópico
+- Pontos por acerto, painel de progresso e missões
 - Modo prova com 10, 20 ou 42 questões sorteadas e nota no fim
 
 As respostas ficam salvas apenas no navegador de quem usa o site.
