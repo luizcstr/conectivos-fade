@@ -2,6 +2,7 @@
 
 Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Funciona no celular e no computador.
 
+- Vídeo de 1 minuto na página inicial explicando o que são conectivos
 - Feed com 42 questões inéditas (três por tópico), cada uma com etiqueta de tipo: lacuna, reescrita, substituição, afirmativas, texto, exceção ou classificação
 - Busca por conectivo, tópico ou palavra, e filtros por tópico e por situação (sem resposta, acertei, errei)
 - Questões respondidas no próprio feed, com gabarito e comentário de cada alternativa
@@ -22,3 +23,4 @@ Depois de um ou dois minutos, o site fica disponível em `https://<seu-usuario>.
 ## Arquivos
 
 - `index.html`: o site inteiro (HTML, CSS e JavaScript em um só arquivo)
+- `conectivos-intro.mp4` e `conectivos-intro.jpg`: o vídeo de introdução e a imagem de capa dele
