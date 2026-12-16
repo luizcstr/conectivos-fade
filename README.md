@@ -10,7 +10,7 @@ Um seletor no topo (no celular) ou na lateral (no computador) leva de uma matér
 
 ## Em cada matéria
 
-- Vídeo narrado de introdução na página inicial
+- Vídeo narrado de introdução na página inicial (conectivos, motivação e liderança)
 - Feed de questões inéditas (três por tópico), cada uma com etiqueta de tipo (situação, conceito, afirmativas, exceção, lacuna, reescrita e outros)
 - Busca por palavra, autor ou tópico, e filtros por tópico e por situação (sem resposta, acertei, errei)
 - Questões respondidas no próprio feed, com gabarito e comentário de cada alternativa
@@ -31,4 +31,5 @@ Depois de um ou dois minutos, o site fica disponível em `https://<seu-usuario>.
 ## Arquivos
 
 - `index.html`, `motivacao.html` e `lideranca.html`: uma página por matéria, cada uma com HTML, CSS e JavaScript no próprio arquivo
+- `conectivos-intro.mp4`, `motivacao-intro.mp4` e `lideranca-intro.mp4`: os vídeos de introdução, com as imagens de capa `.jpg` de mesmo nome
 - `conectivos-intro.mp4` e `conectivos-intro.jpg`: o vídeo de introdução e a imagem de capa dele
