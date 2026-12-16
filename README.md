@@ -32,4 +32,3 @@ Depois de um ou dois minutos, o site fica disponível em `https://<seu-usuario>.
 
 - `index.html`, `motivacao.html` e `lideranca.html`: uma página por matéria, cada uma com HTML, CSS e JavaScript no próprio arquivo
 - `conectivos-intro.mp4`, `motivacao-intro.mp4` e `lideranca-intro.mp4`: os vídeos de introdução, com as imagens de capa `.jpg` de mesmo nome
-- `conectivos-intro.mp4` e `conectivos-intro.jpg`: o vídeo de introdução e a imagem de capa dele
