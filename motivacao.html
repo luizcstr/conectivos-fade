@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motivação FADE-UFPE</title>
+<meta name="claude:search" content="Site de estudo das teorias da motivação para concursos, no formato das questões da banca FADE-UFPE. Traz 10 tópicos, de Maslow, Herzberg e McClelland a Vroom, Adams, Locke e Skinner, com explicação curta e 30 questões de múltipla escolha com gabarito comentado. Tem busca, filtros, pontos por acerto, missões de progresso e modo prova com sorteio. Lembra um site de perguntas e respostas para estudantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: friendly, brisk, like a homework-help community
+   IDEA a Q&A study feed: subject sidebar, question cards to answer, missions column
+   PICTURE the feed of question cards with tags, points and Responder buttons, plus the missions stepper
+   COLOUR white, black pills, electric blue call to action, yellow tags, green and red results
+   TYPE Figtree 900 for headings and buttons + Figtree text + Source Serif 4 for exam excerpts
+   LAYOUT desktop: sidebar | feed | missions; phone: header with search, topic chips, feed, missions below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#66707c,#9da3ab);--line:light-dark(#e9ebee,#2a2c31);--soft:light-dark(#f1f3f6,#1d1f23);--card:light-dark(#ffffff,#16171a);--btn:light-dark(#0b0b0c,#f1f1f2);--btnink:light-dark(#ffffff,#0b0b0c);--blue:light-dark(#1d4bff,#86a2ff);--blueink:light-dark(#ffffff,#0b0b0c);--bluebg:light-dark(#ebf0ff,#1a2240);--yellow:#ffc739;--yellowbg:light-dark(#fff5d8,#2c2511);--green:light-dark(#139a63,#4fd39b);--greenbg:light-dark(#e3f6ed,#122a1f);--red:light-dark(#d93a2f,#ff7d73);--redbg:light-dark(#fdeae8,#2f1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.hasbar{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topin{max-width:1240px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"logo . pts cta" "search search search search";gap:10px 12px;align-items:center}
+.logo{grid-area:logo;display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.mk{width:34px;height:34px;border-radius:9px;background:var(--btn);color:var(--btnink);display:grid;place-items:center;flex:none}
+.search{grid-area:search;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.search input{flex:1;height:100%;border:0;background:transparent;font-size:16px;color:var(--ink);outline:0}
+.search input::placeholder{color:var(--mute)}
+.search:focus-within{outline:2px solid var(--blue)}
+.pts{grid-area:pts;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);display:inline-grid;place-items:center;font-size:12px;font-weight:900;font-style:normal;flex:none}
+.cta{grid-area:cta;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--blue);color:var(--blueink);font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.c2{display:none}
+@media(max-width:430px){.logo{font-size:17px;gap:7px}.mk{width:30px;height:30px}.pts{font-size:13px}.c1{display:none}.c2{display:inline}.cta{padding:0 16px}}
+html{scroll-padding-top:130px}
+@media(min-width:760px){html{scroll-padding-top:84px}.topin{grid-template-areas:"logo search pts cta";padding-block:12px;gap:12px 20px}.search{max-width:620px}}
+.shell{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+.side{display:none}
+#main{min-height:60vh}
+@media(min-width:860px){.shell{grid-template-columns:210px minmax(0,1fr)}.side{display:block;grid-row:span 2;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow-y:auto;padding:20px 0 30px}.aside{grid-column:2}.chiprow{display:none!important}}
+@media(min-width:1140px){.shell{grid-template-columns:210px minmax(0,1fr) 290px}.side{grid-row:auto}.aside{grid-column:3;position:sticky;top:76px;align-self:start;padding-top:24px}}
+.si{display:flex;align-items:center;gap:12px;min-height:40px;padding:6px 10px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}
+.si:hover{background:var(--soft)}
+.si.on{background:var(--soft);font-weight:800}
+.si svg{flex:none}
+.sl{font-size:13px;color:var(--mute);margin:14px 10px 4px}
+.chiprow{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.tchip{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.tchip.on{background:var(--btn);color:var(--btnink)}
+.subjrow{display:flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:999px;background:var(--soft)}
+.spill{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.spill.on{background:var(--btn);color:var(--btnink)}
+.si.cur{color:var(--blue);font-weight:800}
+.sl0{margin-top:0}
+@media(min-width:860px){.subjrow{display:none!important}}
+@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill svg{display:none}}
+</style>
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#" aria-label="Motivação, início"><span class="mk"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 9 9 9 6c1.5 1 2.5 2.2 3 4 1-2 0-4.5 0-7z"/></svg></span>Motivação</a>
+    <label class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Pesquise teoria ou autor" autocomplete="off" aria-label="Pesquisar questões"></label>
+    <span class="pts" id="pts" title="Pontos: 10 por acerto"><i class="coin">+</i><span>0 pts</span></span>
+    <a class="cta" href="#prova"><span class="c1">Modo prova</span><span class="c2">Prova</span></a>
+  </div>
+</header>
+
+<style>
+.hero{padding:26px 0 6px}
+.ttl{font-size:clamp(32px,6.4vw,50px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.sub{color:var(--mute);margin:10px 0 0;max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--btn);color:var(--btnink);font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center}
+.pill.blue{background:var(--blue);color:var(--blueink)}
+.opill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:800;font-size:12px;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.opill:hover,.pill:hover{filter:brightness(1.12)}
+.pill[disabled],.opill[disabled]{opacity:.35;cursor:default}
+.mstat{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.vid{margin:20px 0 0;max-width:460px}
+.vid video{display:block;width:100%;aspect-ratio:1/1;border-radius:18px;background:#1d4bff}
+.vid figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+@media(min-width:1140px){.mstat{display:none}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.fsel{position:relative;flex:1 1 150px;max-width:300px}
+.fsel select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 40px 0 16px;border:0;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;cursor:pointer}
+@media(max-width:430px){.fsel select{font-size:14px;padding:0 30px 0 12px}.fsel::after{right:11px}}
+.fsel::after{content:"";position:absolute;right:16px;top:50%;margin-top:-3px;border:6px solid transparent;border-top-color:var(--ink);pointer-events:none}
+.cont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:16px;padding:8px 18px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:800;font-size:12px;text-transform:uppercase;text-decoration:none;text-align:center}
+.count{font-size:14px;color:var(--mute);margin:16px 0 0}
+.empty{padding:36px 0;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.card{padding:18px 0;border-bottom:1px solid var(--line)}
+.ch{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.tg{background:var(--yellow);color:#111;font-weight:800;font-size:13px;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.cm{font-size:14px;color:var(--mute)}
+.cm b{color:var(--ink);font-weight:700}
+.st{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;white-space:nowrap}
+.st.ok{color:var(--green)}
+.st.bad{color:var(--red)}
+.cq{margin:10px 0 0 46px;font-size:16.5px;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cqt{margin:6px 0 0 46px;font-family:"Source Serif 4",Georgia,serif;color:var(--mute);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cf{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 16px;margin:12px 0 0 46px}
+.lnk{font-size:14px;font-weight:700;color:var(--blue);text-decoration:none;background:none;border:0;padding:8px 0;cursor:pointer}
+.cx{margin:6px 0 0 46px}
+@media(max-width:560px){.cq,.cqt,.cf,.cx{margin-left:0}}
+.trecho{margin:12px 0 4px;padding:12px 16px 14px;border-radius:14px;background:var(--soft);font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
+.trecho .lbl{display:block;font-family:Figtree,system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.trecho p{margin:0}
+.trecho p+p{margin-top:10px;text-indent:1.4em}
+.trecho b,.itens b,.alt .tx b,.enun b,.ex b{color:var(--blue)}
+.enun{font-weight:700;font-size:17px;margin:14px 0 8px}
+.itens{list-style:none;padding:0;margin:0 0 4px}
+.itens li{display:grid;grid-template-columns:2em minmax(0,1fr);padding:9px 0;border-bottom:1px dashed var(--line);font-family:"Source Serif 4",Georgia,serif;font-size:16.5px}
+.itens li span{font-family:Figtree,system-ui,sans-serif;font-weight:800}
+.alts{display:grid;gap:8px;margin-top:10px}
+.alt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;padding:10px 14px;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:border-color .15s,background-color .15s}
+.alt .b{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:14px}
+.alt .tx{padding-top:5px;font-size:16px}
+.alt:hover{border-color:var(--blue)}
+.alt.sel{border-color:var(--blue);background:var(--bluebg)}
+.alt.sel .b{background:var(--blue);color:var(--blueink)}
+.alt.ok{border-color:var(--green);background:var(--greenbg)}
+.alt.ok .b{background:var(--green);color:var(--bg)}
+.alt.bad{border-color:var(--red);background:var(--redbg)}
+.alt.bad .b{background:var(--red);color:var(--bg)}
+.alt.done{cursor:default}
+.alt.done:hover{border-color:var(--line)}
+.alt.ok:hover{border-color:var(--green)}
+.alt.bad:hover{border-color:var(--red)}
+.nota{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.alt.ok .nota,.alt.bad .nota{color:var(--ink)}
+.fb{margin-top:12px;padding:14px 16px;border-radius:14px;animation:pop .25s ease-out}
+.fb.ok{background:var(--greenbg)}
+.fb.bad{background:var(--redbg)}
+.fb strong{display:block;font-size:17px;font-weight:800}
+.fb.ok strong{color:var(--green)}
+.fb.bad strong{color:var(--red)}
+.fb p{margin:6px 0 0}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.crumb{font-size:14px;color:var(--mute);margin:22px 0 0}
+.crumb a{color:var(--blue);font-weight:700;text-decoration:none}
+.lt{display:flex;align-items:center;gap:14px;margin-top:10px}
+.lt .av{width:54px;height:54px}
+.exp{margin-top:22px;max-width:40em}
+.exp p{margin:0 0 12px}
+.exp ul,.exp ol{padding-left:1.2em;margin:0 0 12px}
+.exp li{margin:4px 0}
+.h3{font-size:18px;font-weight:800;margin:24px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px}
+.exp .ex{list-style:none;padding:0;margin:0}
+.ex li{font-family:"Source Serif 4",Georgia,serif;font-size:17px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ex li span{display:block;font-family:Figtree,system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.warn{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--yellowbg)}
+.warn .tg{display:inline-block;margin-bottom:6px}
+.warn p{margin:0}
+.h2{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:34px 0 4px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 36px}
+.pager>*{flex:1 1 160px}
+.dots{display:flex;gap:6px;margin-top:16px;padding:4px 3px 8px;overflow-x:auto;scrollbar-width:thin}
+.dots button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-weight:800;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.dots button.has{background:var(--btn);color:var(--btnink)}
+.dots button.cur{outline:3px solid var(--blue);outline-offset:1px}
+.exq{padding:8px 0 24px}
+.exq .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px}
+.exq .qh h2{font-size:22px;font-weight:900}
+.sizes{display:grid;gap:12px;margin:22px 0 40px}
+.size{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;align-items:center;text-align:left;padding:18px 20px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}
+.size:hover{border-color:var(--blue)}
+.size b{grid-row:span 2;font-size:38px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;min-width:1.5em;letter-spacing:-.03em}
+.size strong{font-size:17px;font-weight:800}
+.size span{font-size:14px;color:var(--mute)}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--redbg)}
+.big{font-size:clamp(64px,17vw,96px);font-weight:900;line-height:1;letter-spacing:-.04em;margin-top:14px;font-variant-numeric:tabular-nums}
+.big small{font-size:.38em;color:var(--mute)}
+.res{list-style:none;padding:0;margin:18px 0 0}
+.res li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.res .n{font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.res .who{display:block;font-size:14px;color:var(--mute)}
+.res a{color:var(--blue);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar>*{flex:1 1 0;max-width:320px}
+</style>
+<style>
+.aside{padding:22px 0 40px}
+.box{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.box+.box{margin-top:14px}
+.boxt{font-size:15px;font-weight:800;margin:0 0 12px}
+.prog{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{display:block}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.pl{margin:0;font-size:14px;color:var(--mute)}
+.pl strong{display:block;color:var(--ink);font-size:16px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding-bottom:18px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--soft);color:var(--mute)}
+.steps .done .sn{background:var(--green);color:var(--bg)}
+.steps .cur .sn{background:var(--btn);color:var(--btnink)}
+.steps b{display:block;font-size:14px;font-weight:800;padding-top:5px}
+.steps .todo b{color:var(--mute)}
+.steps .sd{display:block;font-size:13px;color:var(--mute)}
+.steps .pill{min-height:34px;padding:0 14px;font-size:11px;margin-top:8px}
+.about p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.reset{background:none;border:0;padding:8px 0;color:var(--red);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline}
+</style>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Tópicos"></nav>
+  <main id="main"></main>
+  <aside class="aside" id="aside" aria-label="Seu progresso"></aside>
+</div>
+<nav class="bar" id="bar" hidden></nav>
+
+<script>
+{
+const T = [
+{ id:'mot-conceitos', titulo:'Conceitos e classificações',
+  exp:'<p>Motivação é o processo que <b>inicia, direciona e mantém</b> o comportamento de uma pessoa em direção a um objetivo. Três elementos aparecem na maioria das definições: <b>intensidade</b> (quanto esforço), <b>direção</b> (para onde o esforço vai) e <b>persistência</b> (por quanto tempo ele se mantém).</p><p>A <b>motivação intrínseca</b> vem da própria pessoa: interesse, desafio, prazer em realizar. A <b>motivação extrínseca</b> vem de fora: salário, prêmios, elogios, punições.</p><p>As teorias costumam ser divididas em dois grupos:</p><ul><li><b>Teorias de conteúdo</b>: explicam <b>o que</b> motiva, ou seja, quais necessidades movem as pessoas. Ex.: Maslow, Alderfer, Herzberg e McClelland.</li><li><b>Teorias de processo</b>: explicam <b>como</b> a motivação acontece. Ex.: Vroom (expectativa), Adams (equidade), Locke (metas) e Skinner (reforço).</li></ul><p>As Teorias X e Y, de McGregor, tratam das premissas do gestor sobre as pessoas e costumam ser estudadas junto com as teorias de conteúdo.</p>',
+  con:['intensidade','direção','persistência','motivação intrínseca','motivação extrínseca','teorias de conteúdo','teorias de processo'],
+  ex:[['Estudar porque gosta do assunto.','motivação intrínseca'],['Estudar para ganhar uma bonificação.','motivação extrínseca'],['Maslow explica o que motiva; Vroom explica como.','conteúdo × processo']],
+  at:'Associe: conteúdo = “o quê” (necessidades); processo = “como” (escolhas, comparações, metas e consequências).',
+  qs:[
+  { id:'mot-conceitos', tipo:'Conceito', trecho:null,
+    en:'Sobre a classificação das teorias motivacionais, é correto afirmar que',
+    alts:['a teoria da expectância de Vroom é uma teoria de conteúdo, pois identifica as necessidades humanas.','a teoria dos dois fatores de Herzberg é uma teoria de processo, pois descreve as etapas da escolha.','as teorias de conteúdo buscam explicar o que motiva as pessoas, enquanto as de processo explicam como a motivação ocorre.','a teoria da equidade de Adams é uma teoria de conteúdo baseada na hierarquia de necessidades.','as teorias de processo ignoram a percepção individual e tratam apenas de necessidades fisiológicas.'], c:2,
+    notas:['Vroom é teoria de processo: explica como a pessoa escolhe quanto esforço fazer.','Herzberg é teoria de conteúdo: identifica os fatores que geram satisfação e insatisfação.','Correta: conteúdo responde “o que motiva”; processo responde “como a motivação acontece”.','Adams é teoria de processo, baseada na comparação social.','As teorias de processo dão grande peso à percepção individual.'],
+    com:'Conteúdo: Maslow, Alderfer, Herzberg e McClelland. Processo: Vroom, Adams, Locke e Skinner. Essa divisão aparece com frequência nas provas.' },
+  { id:'mot-conceitos-2', tipo:'Situação', trecho:'Ana estuda para o concurso porque sente prazer em aprender e gosta de se desafiar. Bruno estuda principalmente pelo salário e pela estabilidade do cargo.',
+    en:'A situação ilustra, respectivamente, motivação:',
+    alts:['extrínseca e intrínseca.','intrínseca e extrínseca.','intrínseca nos dois casos.','extrínseca nos dois casos.','de processo e de conteúdo.'], c:1,
+    notas:['A ordem está invertida: Ana se move por fatores internos.','Correta: Ana tem motivação intrínseca (prazer, desafio) e Bruno, extrínseca (salário, estabilidade).','Bruno se move por recompensas externas.','Ana se move pelo prazer de aprender, que é interno.','“Processo” e “conteúdo” classificam teorias, não tipos de motivação de uma pessoa.'],
+    com:'Intrínseca: vem da própria atividade (interesse, desafio, prazer). Extrínseca: vem de recompensas ou pressões externas.' },
+  { id:'mot-conceitos-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações a seguir sobre motivação.',
+    itens:['A motivação envolve intensidade, direção e persistência do esforço.','Salário e prêmios são exemplos de fontes de motivação extrínseca.','A teoria do reforço de Skinner é classificada como teoria de conteúdo.','As teorias de processo explicam como as pessoas escolhem e mantêm comportamentos.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1, 2 e 4.','1 e 3.','2 e 3.','3 e 4.','1, 3 e 4.'], c:0,
+    notas:['Correta: só a afirmação 3 está errada.','A 3 está errada, e faltam a 2 e a 4.','A 3 está errada.','A 3 está errada.','A 3 está errada, e falta a 2.'],
+    com:'1) Certo: intensidade, direção e persistência. 2) Certo: recompensas externas. 3) Errado: Skinner é teoria de processo, focada nas consequências do comportamento. 4) Certo.' } ] },
+
+{ id:'maslow', titulo:'Hierarquia de Maslow',
+  exp:'<p>Abraham Maslow organizou as necessidades humanas em uma <b>pirâmide de cinco níveis</b>, da base para o topo:</p><ol><li><b>Fisiológicas</b>: alimentação, sono, abrigo, descanso.</li><li><b>Segurança</b>: estabilidade, proteção, emprego seguro.</li><li><b>Sociais</b> (afeto, pertencimento): amizade, aceitação no grupo.</li><li><b>Estima</b>: reconhecimento, status, autoestima.</li><li><b>Autorrealização</b>: desenvolver o próprio potencial.</li></ol><p>Uma necessidade passa a motivar quando a anterior está razoavelmente atendida. <b>Necessidade satisfeita deixa de motivar</b>, e a do nível seguinte passa a agir.</p><p>As fisiológicas e de segurança são de <b>nível inferior</b>; as sociais, de estima e de autorrealização são de <b>nível superior</b>.</p>',
+  con:['fisiológicas','segurança','sociais','estima','autorrealização','pirâmide'],
+  ex:[['Plano de saúde e estabilidade no cargo.','segurança'],['Integração com a equipe e confraternizações.','sociais'],['Elogio público e promoção.','estima']],
+  at:'A banca costuma trocar a ordem dos níveis ou dizer que necessidade satisfeita continua motivando. Lembre: satisfeita, ela deixa de motivar e a próxima passa a agir.',
+  qs:[
+  { id:'maslow', tipo:'Situação', trecho:'Um servidor já tem salário compatível, estabilidade e bom relacionamento com os colegas. Agora ele busca reconhecimento e prestígio pelo trabalho que faz.',
+    en:'De acordo com a hierarquia de Maslow, a necessidade que motiva esse servidor no momento é a de:',
+    alts:['segurança.','autorrealização.','estima.','fisiológica.','afiliação.'], c:2,
+    notas:['Segurança (estabilidade) já está atendida.','Autorrealização é o desenvolvimento do potencial, não o reconhecimento dos outros.','Correta: reconhecimento e prestígio correspondem à estima.','As fisiológicas já estão atendidas pelo salário.','“Afiliação” é termo de McClelland, não um nível de Maslow.'],
+    com:'Com fisiológicas, segurança e sociais atendidas, a próxima necessidade a motivar é a de estima: reconhecimento, status e prestígio.' },
+  { id:'maslow-2', tipo:'Conceito', trecho:null,
+    en:'Sobre a teoria de Maslow, é correto afirmar que',
+    alts:['uma necessidade plenamente satisfeita continua sendo a principal fonte de motivação.','as necessidades de estima ficam na base da pirâmide.','as necessidades sociais ficam acima das de estima.','segundo o autor, todas as necessidades agem com a mesma força ao mesmo tempo.','a autorrealização se refere ao desenvolvimento do potencial da pessoa e fica no topo da pirâmide.'], c:4,
+    notas:['Necessidade satisfeita deixa de motivar.','Na base ficam as fisiológicas.','A ordem é sociais, depois estima.','Maslow propõe uma hierarquia: as necessidades atuam em sequência.','Correta: a autorrealização está no topo e envolve desenvolver o próprio potencial.'],
+    com:'Ordem da base para o topo: fisiológicas, segurança, sociais, estima e autorrealização.' },
+  { id:'maslow-3', tipo:'Ordem', trecho:null,
+    en:'Assinale a alternativa que apresenta a ordem correta da hierarquia de Maslow, da base para o topo.',
+    alts:['Fisiológicas, segurança, sociais, estima e autorrealização.','Segurança, fisiológicas, sociais, estima e autorrealização.','Fisiológicas, sociais, segurança, autorrealização e estima.','Fisiológicas, segurança, estima, sociais e autorrealização.','Sociais, fisiológicas, segurança, estima e autorrealização.'], c:0,
+    notas:['Correta: é a ordem da pirâmide, da base para o topo.','As fisiológicas vêm antes da segurança.','Segurança vem antes de sociais, e estima vem antes de autorrealização.','Sociais vêm antes de estima.','As fisiológicas estão na base.'],
+    com:'Uma forma de memorizar: primeiro o corpo (fisiológicas), depois a proteção (segurança), o grupo (sociais), o reconhecimento (estima) e, no topo, o potencial (autorrealização).' } ] },
+
+{ id:'alderfer', titulo:'Teoria ERC de Alderfer',
+  exp:'<p>Clayton Alderfer reorganizou a pirâmide de Maslow em <b>três grupos</b> de necessidades, conhecidos como ERC (ou ERG, em inglês):</p><ul><li><b>Existência</b>: necessidades materiais e de segurança física (fisiológicas e segurança de Maslow).</li><li><b>Relacionamento</b>: vínculos com outras pessoas (sociais e parte da estima).</li><li><b>Crescimento</b>: desenvolvimento pessoal (parte da estima e autorrealização).</li></ul><p>Diferenças importantes em relação a Maslow: <b>mais de uma necessidade pode agir ao mesmo tempo</b>, não há uma ordem rígida e existe o princípio da <b>frustração-regressão</b>: quando uma necessidade superior é frustrada, a pessoa tende a reforçar a busca por uma necessidade inferior.</p>',
+  con:['existência','relacionamento','crescimento','frustração-regressão','necessidades simultâneas'],
+  ex:[['Sem chance de promoção, o servidor passa a valorizar mais o convívio com a equipe.','frustração-regressão'],['Buscar salário e, ao mesmo tempo, novos desafios.','necessidades simultâneas'],['Fazer um curso de especialização.','crescimento']],
+  at:'Maslow: progressão rígida, uma necessidade por vez. Alderfer: três grupos, necessidades simultâneas e possibilidade de regressão.',
+  qs:[
+  { id:'alderfer', tipo:'Conceito', trecho:null,
+    en:'Sobre a teoria ERC de Alderfer, é correto afirmar que',
+    alts:['mantém os cinco níveis de Maslow, mas inverte a ordem.','admite que mais de uma necessidade atue ao mesmo tempo e prevê a frustração-regressão.','exige que cada nível esteja totalmente satisfeito antes de o próximo motivar.','divide os fatores em higiênicos e motivacionais.','classifica os gestores em Teoria X e Teoria Y.'], c:1,
+    notas:['Alderfer reduz para três grupos: existência, relacionamento e crescimento.','Correta: necessidades simultâneas e frustração-regressão são as marcas da teoria.','Essa rigidez é justamente o que Alderfer flexibiliza.','Fatores higiênicos e motivacionais são de Herzberg.','Teorias X e Y são de McGregor.'],
+    com:'A ERC é uma revisão de Maslow: menos níveis, sem ordem rígida e com a possibilidade de “descer” quando uma necessidade superior é frustrada.' },
+  { id:'alderfer-2', tipo:'Situação', trecho:'Depois de ter um pedido de promoção negado, uma servidora passa a dedicar mais energia às amizades no setor e às atividades de integração da equipe.',
+    en:'A situação ilustra o princípio da teoria ERC conhecido como:',
+    alts:['satisfação-progressão.','equidade percebida.','reforço negativo.','expectância.','frustração-regressão.'], c:4,
+    notas:['Satisfação-progressão é subir de nível depois de atender uma necessidade; aqui houve frustração.','Equidade é conceito de Adams.','Reforço negativo é conceito de Skinner.','Expectância é conceito de Vroom.','Correta: frustrada no crescimento, ela reforça a busca por relacionamento.'],
+    com:'A promoção (crescimento) foi frustrada, e a servidora passou a investir em relacionamento, uma necessidade de nível inferior. Isso é frustração-regressão.' },
+  { id:'alderfer-3', tipo:'Associação', trecho:null,
+    en:'Na teoria ERC, a necessidade de desenvolvimento pessoal e de realização do próprio potencial corresponde ao grupo de:',
+    alts:['existência.','relacionamento.','segurança.','crescimento.','afiliação.'], c:3,
+    notas:['Existência reúne necessidades materiais e de segurança física.','Relacionamento envolve vínculos com outras pessoas.','Segurança é um nível de Maslow, não um grupo da ERC.','Correta: crescimento corresponde à autorrealização e a parte da estima.','Afiliação é termo de McClelland.'],
+    com:'Existência ≈ fisiológicas e segurança; relacionamento ≈ sociais e parte da estima; crescimento ≈ parte da estima e autorrealização.' } ] },
+
+{ id:'herzberg', titulo:'Dois fatores de Herzberg',
+  exp:'<p>Frederick Herzberg pesquisou o que causa satisfação e insatisfação no trabalho e chegou a <b>dois grupos de fatores</b>:</p><ul><li><b>Fatores higiênicos</b> (extrínsecos, de manutenção): salário, condições físicas, políticas da organização, supervisão, relações com colegas, segurança. Quando faltam, geram <b>insatisfação</b>; quando estão presentes, apenas evitam a insatisfação, <b>sem motivar</b>.</li><li><b>Fatores motivacionais</b> (intrínsecos): o trabalho em si, responsabilidade, reconhecimento, realização, crescimento. Quando presentes, geram <b>satisfação e motivação</b>.</li></ul><p>Para Herzberg, o oposto de satisfação não é insatisfação, e sim <b>nenhuma satisfação</b>. E o oposto de insatisfação é <b>nenhuma insatisfação</b>. A aplicação prática proposta é o <b>enriquecimento do cargo</b>.</p>',
+  con:['fatores higiênicos','fatores motivacionais','contexto do cargo','conteúdo do cargo','enriquecimento do cargo'],
+  ex:[['Melhorar a climatização da sala.','higiênico: evita insatisfação'],['Dar mais autonomia e responsabilidade.','motivacional'],['Reajuste salarial.','higiênico']],
+  at:'Pegadinha clássica: salário é fator higiênico. Ele evita a insatisfação, mas sozinho não gera motivação duradoura.',
+  qs:[
+  { id:'herzberg', tipo:'Conceito', trecho:null,
+    en:'De acordo com a teoria dos dois fatores de Herzberg, é exemplo de fator motivacional:',
+    alts:['o salário.','as condições físicas do ambiente.','as políticas da organização.','o relacionamento com a chefia.','a responsabilidade pelo próprio trabalho.'], c:4,
+    notas:['Salário é fator higiênico.','Condições físicas são fator higiênico.','Políticas da organização são fator higiênico.','Relação com a chefia (supervisão) é fator higiênico.','Correta: responsabilidade está ligada ao conteúdo do cargo, um fator motivacional.'],
+    com:'Fatores motivacionais estão no conteúdo do trabalho: responsabilidade, reconhecimento, realização e crescimento. Os higiênicos estão no contexto.' },
+  { id:'herzberg-2', tipo:'Situação', trecho:'Uma diretoria trocou o mobiliário, climatizou as salas e reajustou os salários. A insatisfação da equipe diminuiu, mas o engajamento continuou o mesmo.',
+    en:'À luz da teoria de Herzberg, o resultado se explica porque as medidas atuaram sobre fatores:',
+    alts:['motivacionais, que geram satisfação apenas a longo prazo.','higiênicos, que evitam a insatisfação, mas não geram motivação.','higiênicos, que são a principal fonte de motivação duradoura.','de crescimento, segundo a teoria ERC.','de reforço positivo, segundo Skinner.'], c:1,
+    notas:['Mobiliário, clima e salário não são fatores motivacionais.','Correta: os fatores higiênicos reduzem a insatisfação, sem gerar motivação.','Para Herzberg, fatores higiênicos não geram motivação duradoura.','A situação trata dos dois fatores, não da ERC.','A situação trata dos dois fatores, não da teoria do reforço.'],
+    com:'Para aumentar o engajamento, a diretoria precisaria atuar nos fatores motivacionais, como responsabilidade, reconhecimento e desafios.' },
+  { id:'herzberg-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações sobre a teoria dos dois fatores.',
+    itens:['Fatores higiênicos estão ligados ao contexto do trabalho.','O salário, para Herzberg, é o principal fator motivacional.','Para Herzberg, o oposto da satisfação é a ausência de satisfação.','O enriquecimento do cargo atua sobre os fatores motivacionais.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1, 3 e 4.','1 e 2.','2 e 3.','2 e 4.','1, 2 e 3.'], c:0,
+    notas:['Correta: só a afirmação 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada, e falta a 4.'],
+    com:'1) Certo. 2) Errado: salário é fator higiênico. 3) Certo: o oposto da satisfação é “nenhuma satisfação”. 4) Certo: enriquecer o cargo aumenta responsabilidade e desafio.' } ] },
+
+{ id:'mcgregor', titulo:'Teorias X e Y de McGregor',
+  exp:'<p>Douglas McGregor descreveu <b>duas visões opostas</b> que os gestores podem ter sobre as pessoas:</p><ul><li><b>Teoria X</b> (visão tradicional, pessimista): as pessoas evitam o trabalho, não gostam de responsabilidade, precisam ser controladas, dirigidas e ameaçadas com punições. Leva a uma gestão autocrática.</li><li><b>Teoria Y</b> (visão moderna, otimista): o trabalho pode ser tão natural quanto o lazer, as pessoas buscam responsabilidade e exercem autocontrole e criatividade quando estão comprometidas com os objetivos. Leva a uma gestão participativa.</li></ul><p>As premissas do gestor tendem a se confirmar: quem trata a equipe pela Teoria X costuma gerar comportamentos da Teoria X.</p>',
+  con:['Teoria X','Teoria Y','controle','autocontrole','participação','delegação'],
+  ex:[['Ponto rígido e supervisão constante.','Teoria X'],['Metas combinadas e autonomia para decidir.','Teoria Y'],['Confiar que a equipe busca responsabilidade.','Teoria Y']],
+  at:'X e Y não são tipos de funcionários: são pressupostos do gestor sobre a natureza humana. A Teoria Y é a base de práticas como delegação e administração participativa.',
+  qs:[
+  { id:'mcgregor', tipo:'Conceito', trecho:null,
+    en:'Sobre as Teorias X e Y de McGregor, é correto afirmar que',
+    alts:['descrevem dois grupos de funcionários que existem em toda organização.','a Teoria X pressupõe que as pessoas buscam responsabilidade e têm autocontrole.','a Teoria Y pressupõe que as pessoas evitam o trabalho e precisam ser coagidas.','representam pressupostos dos gestores sobre a natureza humana, que influenciam seu estilo de gestão.','foram criadas para classificar necessidades em higiênicas e motivacionais.'], c:3,
+    notas:['X e Y são premissas do gestor, não tipos de empregado.','Essa é a visão da Teoria Y.','Essa é a visão da Teoria X.','Correta: são duas visões do gestor sobre as pessoas, que moldam a forma de gerir.','Fatores higiênicos e motivacionais são de Herzberg.'],
+    com:'Teoria X: pessimista, controle e punição. Teoria Y: otimista, autonomia e participação.' },
+  { id:'mcgregor-2', tipo:'Situação', trecho:'A nova chefe de um setor passou a definir metas junto com a equipe, delegar decisões e confiar que cada servidor organizaria o próprio trabalho.',
+    en:'O comportamento da chefe está alinhado à:',
+    alts:['Teoria X, de McGregor.','teoria dos traços.','liderança autocrática.','teoria do reforço.','Teoria Y, de McGregor.'], c:4,
+    notas:['A Teoria X levaria a controle rígido e pouca autonomia.','A teoria dos traços trata de características inatas do líder.','A autocracia centraliza decisões, o oposto do que ela faz.','A teoria do reforço trata de consequências do comportamento.','Correta: confiar, delegar e envolver a equipe são práticas da Teoria Y.'],
+    com:'Metas compartilhadas, delegação e confiança no autocontrole dos servidores refletem os pressupostos da Teoria Y.' },
+  { id:'mcgregor-3', tipo:'Exceção', trecho:null,
+    en:'São pressupostos da Teoria X, EXCETO:',
+    alts:['O ser humano, em geral, não gosta de trabalhar.','As pessoas precisam ser controladas e dirigidas.','A maioria prefere ser dirigida e evita responsabilidades.','As pessoas podem exercer autocontrole quando comprometidas com os objetivos.','A ameaça de punição é necessária para obter esforço.'], c:3,
+    notas:['Pressuposto da Teoria X.','Pressuposto da Teoria X.','Pressuposto da Teoria X.','Correta (é a exceção): autocontrole e comprometimento são pressupostos da Teoria Y.','Pressuposto da Teoria X.'],
+    com:'A ideia de autocontrole quando há comprometimento com os objetivos é da Teoria Y.' } ] },
+
+{ id:'mcclelland', titulo:'Necessidades de McClelland',
+  exp:'<p>David McClelland defendeu que as necessidades são <b>adquiridas ao longo da vida</b>, aprendidas com a cultura e a experiência, e não inatas. Ele destacou três:</p><ul><li><b>Realização</b>: desejo de fazer melhor, superar padrões e assumir desafios com risco moderado, com retorno rápido sobre o desempenho.</li><li><b>Poder</b>: desejo de influenciar e controlar o comportamento de outras pessoas.</li><li><b>Afiliação</b>: desejo de relações próximas e amigáveis, de ser aceito.</li></ul><p>Todas as pessoas têm as três, em intensidades diferentes, e <b>não há hierarquia</b> entre elas.</p>',
+  con:['realização','poder','afiliação','necessidades adquiridas'],
+  ex:[['Pede metas desafiadoras e retorno rápido sobre o resultado.','realização'],['Quer coordenar a equipe e influenciar decisões.','poder'],['Valoriza o bom clima e evita conflitos.','afiliação']],
+  at:'Não confunda: “afiliação” é de McClelland, “sociais” é de Maslow e “relacionamento” é de Alderfer. As necessidades de McClelland são aprendidas e não seguem uma hierarquia.',
+  qs:[
+  { id:'mcclelland', tipo:'Conceito', trecho:null,
+    en:'A teoria das necessidades adquiridas, de McClelland, destaca as necessidades de:',
+    alts:['existência, relacionamento e crescimento.','realização, poder e afiliação.','segurança, estima e autorrealização.','expectativa, instrumentalidade e valência.','higiene, motivação e manutenção.'], c:1,
+    notas:['Esses são os grupos da teoria ERC, de Alderfer.','Correta: realização, poder e afiliação.','São níveis da pirâmide de Maslow.','São os componentes da teoria de Vroom.','Lembra a teoria de Herzberg, não a de McClelland.'],
+    com:'Para McClelland, as três necessidades são aprendidas ao longo da vida e aparecem em intensidades diferentes em cada pessoa.' },
+  { id:'mcclelland-2', tipo:'Situação', trecho:'Carla prefere tarefas desafiadoras, mas viáveis, gosta de assumir responsabilidade pessoal pelos resultados e pede retorno frequente sobre o seu desempenho.',
+    en:'Segundo McClelland, Carla demonstra elevada necessidade de:',
+    alts:['poder.','afiliação.','realização.','segurança.','estima.'], c:2,
+    notas:['Poder envolve influenciar outras pessoas, o que não aparece no caso.','Afiliação envolve relações amigáveis e aceitação.','Correta: desafio moderado, responsabilidade pessoal e feedback são marcas da realização.','Segurança é um nível de Maslow.','Estima é um nível de Maslow.'],
+    com:'Pessoas com alta necessidade de realização buscam metas desafiadoras, mas possíveis, e querem saber como estão indo.' },
+  { id:'mcclelland-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações sobre a teoria de McClelland.',
+    itens:['Para McClelland, as necessidades são aprendidas ao longo da vida.','A necessidade de poder está ligada ao desejo de influenciar outras pessoas.','As três necessidades seguem uma hierarquia rígida, como em Maslow.','Pessoas com alta necessidade de realização preferem tarefas de risco muito alto, com baixa chance de sucesso.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 3.','2 e 3.','3 e 4.','1 e 2.','1, 2 e 3.'], c:3,
+    notas:['A 3 está errada, e falta a 2.','A 3 está errada.','As duas estão erradas.','Correta: só as afirmações 1 e 2 estão certas.','A 3 está errada.'],
+    com:'1) Certo. 2) Certo. 3) Errado: não há hierarquia entre as necessidades. 4) Errado: quem tem alta realização prefere risco moderado.' } ] },
+
+{ id:'vroom', titulo:'Expectância de Vroom',
+  exp:'<p>Para Victor Vroom, a pessoa decide quanto esforço vai fazer com base em <b>três percepções</b>:</p><ul><li><b>Expectativa</b> (esforço → desempenho): “se eu me esforçar, vou conseguir atingir o resultado?”</li><li><b>Instrumentalidade</b> (desempenho → recompensa): “se eu atingir o resultado, vou receber a recompensa?”</li><li><b>Valência</b> (valor da recompensa): “essa recompensa é importante para mim?”</li></ul><p>A motivação é o <b>produto</b> dos três fatores: <b>M = E × I × V</b>. Se qualquer um deles for zero, a motivação tende a zero. É uma teoria de processo, centrada na escolha da pessoa.</p>',
+  con:['expectativa','instrumentalidade','valência','M = E × I × V','teoria de processo'],
+  ex:[['“Com estudo diário, eu consigo passar.”','expectativa alta'],['“A aprovação garante a nomeação.”','instrumentalidade'],['“Esse cargo é o que eu quero.”','valência alta']],
+  at:'Como o modelo é multiplicativo, um fator nulo zera a motivação, mesmo que os outros sejam altos.',
+  qs:[
+  { id:'vroom', tipo:'Situação', trecho:'Um servidor sabe que consegue bater a meta e gostaria muito do bônus prometido. Porém, ele não acredita que a chefia vá realmente pagar o bônus a quem atingir a meta.',
+    en:'Segundo Vroom, o componente da motivação que está comprometido é a:',
+    alts:['expectativa.','valência.','equidade.','instrumentalidade.','autoeficácia.'], c:3,
+    notas:['Ele acredita que consegue bater a meta: a expectativa está alta.','Ele valoriza o bônus: a valência está alta.','Equidade é conceito de Adams.','Correta: falta confiança de que o desempenho levará à recompensa.','Autoeficácia não é um dos três componentes de Vroom.'],
+    com:'Instrumentalidade é a ligação entre desempenho e recompensa. Sem ela, mesmo com expectativa e valência altas, a motivação cai.' },
+  { id:'vroom-2', tipo:'Conceito', trecho:null,
+    en:'Na teoria da expectância de Vroom, a valência corresponde:',
+    alts:['à crença de que o esforço levará ao desempenho desejado.','ao valor ou à importância que a pessoa atribui à recompensa.','à comparação entre os próprios resultados e os dos colegas.','à frequência com que um comportamento é reforçado.','à dificuldade e à especificidade das metas.'], c:1,
+    notas:['Essa é a expectativa.','Correta: valência é o quanto a recompensa vale para a pessoa.','Comparação com colegas é a teoria da equidade.','Frequência de reforço é tema da teoria do reforço.','Dificuldade e especificidade das metas são temas de Locke.'],
+    com:'Expectativa: esforço → desempenho. Instrumentalidade: desempenho → recompensa. Valência: valor da recompensa.' },
+  { id:'vroom-3', tipo:'Conceito', trecho:null,
+    en:'Sobre a teoria da expectância, é correto afirmar que',
+    alts:['é uma teoria de conteúdo, centrada nas necessidades inatas.','a motivação é a soma dos fatores, de modo que um valor alto compensa outro nulo.','propõe cinco níveis hierárquicos de necessidades.','a motivação resulta do produto entre expectativa, instrumentalidade e valência.','considera que todas as pessoas valorizam igualmente as mesmas recompensas.'], c:3,
+    notas:['É uma teoria de processo.','O modelo é multiplicativo: um fator nulo zera a motivação.','Cinco níveis é a pirâmide de Maslow.','Correta: M = E × I × V.','A valência varia de pessoa para pessoa.'],
+    com:'Por ser um produto, basta um componente perto de zero para a motivação cair, mesmo com os outros altos.' } ] },
+
+{ id:'adams', titulo:'Equidade de Adams',
+  exp:'<p>J. Stacy Adams propôs que as pessoas <b>comparam</b> o que dão e o que recebem com o que outras pessoas (o <b>referencial</b>) dão e recebem:</p><p><b>meus resultados ÷ minhas contribuições</b> comparado com <b>resultados do outro ÷ contribuições do outro</b></p><ul><li><b>Contribuições</b> (entradas): esforço, tempo, experiência, formação.</li><li><b>Resultados</b> (saídas): salário, reconhecimento, promoções, benefícios.</li></ul><p>Se as razões forem iguais, há <b>equidade</b>. Se a pessoa se sentir em desvantagem, ou em vantagem, percebe <b>inequidade</b> e tende a agir para reduzi-la: diminuir o esforço, pedir aumento, distorcer a percepção, trocar o referencial ou até sair da organização.</p>',
+  con:['equidade','inequidade','contribuições','resultados','referencial','comparação social'],
+  ex:[['Ganhar o mesmo que um colega que trabalha bem menos.','inequidade percebida'],['Reduzir o esforço depois de perceber a diferença.','reação à inequidade'],['Comparar-se com servidores de outro órgão.','escolha do referencial']],
+  at:'O que importa é a percepção da pessoa, e não a justiça objetiva. E a comparação é sempre com um referencial.',
+  qs:[
+  { id:'adams', tipo:'Situação', trecho:'Um técnico descobre que um colega, com a mesma função e menos tempo de casa, recebe uma gratificação maior. A partir daí, ele passa a se esforçar menos.',
+    en:'A teoria que melhor explica o comportamento do técnico é a:',
+    alts:['hierarquia das necessidades, de Maslow.','teoria do reforço, de Skinner.','teoria da equidade, de Adams.','teoria dos dois fatores, de Herzberg.','teoria do estabelecimento de metas, de Locke.'], c:2,
+    notas:['Não há progressão de necessidades no caso.','O caso não trata de consequências de um comportamento.','Correta: ele se compara com o colega, percebe inequidade e reduz o esforço.','O foco é a comparação com o colega, não a presença de fatores higiênicos.','Não há definição de metas no caso.'],
+    com:'Comparação com um referencial, percepção de injustiça e ajuste do próprio esforço são a essência da teoria da equidade.' },
+  { id:'adams-2', tipo:'Conceito', trecho:null,
+    en:'Segundo a teoria da equidade, é correto afirmar que',
+    alts:['a pessoa compara a razão entre seus resultados e contribuições com a de um referencial.','a motivação depende apenas do valor absoluto do salário.','a percepção de inequidade só ocorre quando a pessoa recebe menos que os colegas.','a pessoa compara apenas o salário atual com o que recebia antes.','a justiça objetiva é mais importante do que a percepção individual.'], c:0,
+    notas:['Correta: a comparação é entre razões de resultados e contribuições.','O que importa é a relação com o referencial, não o valor absoluto.','Também há inequidade quando a pessoa se percebe em vantagem.','O referencial pode ser um colega, outro grupo ou outra organização.','A teoria se baseia na percepção individual.'],
+    com:'Equidade é uma questão de proporção percebida: quanto eu dou e recebo em relação a quanto o outro dá e recebe.' },
+  { id:'adams-3', tipo:'Exceção', trecho:null,
+    en:'Diante de uma inequidade percebida, a pessoa pode, segundo Adams, adotar as seguintes reações, EXCETO:',
+    alts:['reduzir o próprio esforço.','pedir aumento de salário.','mudar o referencial de comparação.','distorcer a percepção sobre si ou sobre o outro.','passar a buscar apenas necessidades fisiológicas, como prevê a hierarquia de Maslow.'], c:4,
+    notas:['Reação prevista: ajustar as contribuições.','Reação prevista: ajustar os resultados.','Reação prevista: trocar o referencial.','Reação prevista: distorcer percepções.','Correta (é a exceção): isso mistura a teoria de Maslow e não é uma reação prevista por Adams.'],
+    com:'As reações à inequidade mexem nas contribuições, nos resultados, nas percepções ou no referencial. Sair da organização também é uma possibilidade.' } ] },
+
+{ id:'locke', titulo:'Metas de Locke',
+  exp:'<p>Edwin Locke mostrou que <b>metas</b> são uma fonte importante de motivação. Segundo a teoria do estabelecimento de metas:</p><ul><li><b>Metas específicas</b> levam a desempenho melhor que metas vagas, como “faça o seu melhor”.</li><li><b>Metas difíceis, mas aceitas</b>, geram mais desempenho que metas fáceis.</li><li><b>Feedback</b> sobre o progresso melhora os resultados.</li><li>O <b>comprometimento</b> com a meta é essencial, e participar da definição pode aumentar a aceitação.</li></ul><p>Essas ideias inspiram práticas como a administração por objetivos.</p>',
+  con:['metas específicas','metas desafiadoras','feedback','comprometimento','administração por objetivos'],
+  ex:[['“Resolver 30 questões por dia” em vez de “estudar bastante”.','meta específica'],['Meta desafiadora, mas possível.','meta difícil e aceita'],['Relatório semanal de acertos.','feedback']],
+  at:'Meta difícil não é meta impossível: ela precisa ser aceita. E metas vagas, como “faça o seu melhor”, motivam menos que metas específicas.',
+  qs:[
+  { id:'locke', tipo:'Conceito', trecho:null,
+    en:'Segundo a teoria do estabelecimento de metas, de Locke, tende a gerar melhor desempenho a meta:',
+    alts:['vaga, como “faça o seu melhor”.','fácil, para garantir que todos a atinjam.','específica e desafiadora, desde que aceita pela pessoa.','definida sem retorno sobre o progresso.','impossível de atingir, para estimular o máximo esforço.'], c:2,
+    notas:['Metas vagas tendem a gerar desempenho menor.','Metas fáceis geram menos desempenho que as desafiadoras.','Correta: específica, desafiadora e aceita.','O feedback sobre o progresso melhora o desempenho.','Meta impossível tende a não ser aceita e desmotiva.'],
+    com:'A combinação que mais funciona: meta clara, desafiadora, aceita e acompanhada de feedback.' },
+  { id:'locke-2', tipo:'Situação', trecho:'Uma coordenadora trocou a orientação “melhorem o atendimento” por “reduzir o tempo médio de resposta para 48 horas até março”, combinou a meta com a equipe e passou a divulgar o resultado toda semana.',
+    en:'As medidas adotadas estão mais alinhadas à teoria:',
+    alts:['do estabelecimento de metas, de Locke.','dos dois fatores, de Herzberg.','X, de McGregor.','da equidade, de Adams.','ERC, de Alderfer.'], c:0,
+    notas:['Correta: meta específica, combinada com a equipe e com feedback semanal.','Não há foco em fatores higiênicos ou motivacionais.','A Teoria X levaria a controle e punição.','Não há comparação entre colegas.','Não há foco em grupos de necessidades.'],
+    com:'Especificar a meta, buscar o comprometimento da equipe e dar retorno sobre o progresso são os pilares da teoria de Locke.' },
+  { id:'locke-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações sobre a teoria do estabelecimento de metas.',
+    itens:['Quanto mais fácil a meta, maior o desempenho.','Metas específicas tendem a produzir desempenho superior ao de metas genéricas.','O feedback sobre o progresso contribui para o desempenho.','O comprometimento com a meta influencia seus efeitos.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 2.','1 e 3.','1, 2 e 4.','3 e 4.','2, 3 e 4.'], c:4,
+    notas:['A 1 está errada.','A 1 está errada.','A 1 está errada, e falta a 3.','Faltou a 2, que também está certa.','Correta: só a afirmação 1 está errada.'],
+    com:'1) Errado: metas desafiadoras e aceitas geram mais desempenho que as fáceis. 2) Certo. 3) Certo. 4) Certo.' } ] },
+
+{ id:'skinner', titulo:'Teoria do reforço (Skinner)',
+  exp:'<p>Baseada no behaviorismo de B. F. Skinner, essa teoria diz que o comportamento é moldado por suas <b>consequências</b>. Comportamentos seguidos de consequências agradáveis tendem a se repetir.</p><ul><li><b>Reforço positivo</b>: oferecer algo agradável após o comportamento desejado (elogio, prêmio).</li><li><b>Reforço negativo</b>: retirar algo desagradável quando o comportamento desejado ocorre.</li><li><b>Punição</b>: aplicar algo desagradável, ou retirar algo agradável, para reduzir um comportamento.</li><li><b>Extinção</b>: deixar de reforçar um comportamento para que ele desapareça.</li></ul><p>A teoria não trata de necessidades nem de sentimentos internos: foca no <b>comportamento observável</b> e no ambiente.</p>',
+  con:['reforço positivo','reforço negativo','punição','extinção','consequências'],
+  ex:[['Elogiar quem entregou o relatório no prazo.','reforço positivo'],['Liberar do plantão extra quem bateu a meta.','reforço negativo'],['Parar de dar atenção a brincadeiras fora de hora.','extinção']],
+  at:'Reforço negativo não é punição! Os dois reforços, positivo e negativo, aumentam o comportamento; punição e extinção reduzem.',
+  qs:[
+  { id:'skinner', tipo:'Situação', trecho:'Os servidores que zeram a fila de processos até quinta-feira ficam dispensados do plantão de sexta, uma tarefa que todos consideram cansativa.',
+    en:'Segundo a teoria do reforço, a dispensa do plantão é um exemplo de:',
+    alts:['reforço positivo.','reforço negativo.','punição.','extinção.','fator higiênico.'], c:1,
+    notas:['Reforço positivo acrescentaria algo agradável.','Correta: retira-se algo desagradável (o plantão) para aumentar o comportamento desejado.','A punição busca reduzir um comportamento.','Extinção é deixar de reforçar um comportamento.','Fator higiênico é conceito de Herzberg.'],
+    com:'Reforço negativo aumenta o comportamento pela retirada de algo desagradável. Não confunda com punição.' },
+  { id:'skinner-2', tipo:'Conceito', trecho:null,
+    en:'Sobre a teoria do reforço, é correto afirmar que',
+    alts:['o reforço negativo é uma forma de punição, pois reduz o comportamento.','a extinção consiste em premiar o comportamento desejado.','o comportamento é influenciado por suas consequências.','a teoria se baseia em necessidades internas, como a autorrealização.','a punição aumenta a frequência do comportamento punido.'], c:2,
+    notas:['O reforço negativo aumenta o comportamento.','Extinção é deixar de reforçar.','Correta: é a ideia central da teoria.','A teoria foca no comportamento observável, não em necessidades internas.','A punição busca reduzir o comportamento.'],
+    com:'Consequências agradáveis tendem a manter um comportamento; consequências desagradáveis, ou a falta de reforço, tendem a reduzi-lo.' },
+  { id:'skinner-3', tipo:'Associação', trecho:null,
+    en:'Associe as situações às técnicas da teoria do reforço.',
+    itens:['Elogio público a quem cumpriu o prazo.','Advertência por atraso recorrente.','Deixar de comentar brincadeiras inadequadas para que elas cessem.'],
+    fecho:'A associação correta é:',
+    alts:['1 – reforço positivo; 2 – punição; 3 – extinção.','1 – reforço negativo; 2 – punição; 3 – extinção.','1 – reforço positivo; 2 – extinção; 3 – punição.','1 – punição; 2 – reforço negativo; 3 – extinção.','1 – reforço positivo; 2 – reforço negativo; 3 – punição.'], c:0,
+    notas:['Correta: elogio é reforço positivo, advertência é punição e ignorar é extinção.','O elogio acrescenta algo agradável: é reforço positivo.','A advertência é punição, e deixar de dar atenção é extinção.','O elogio não é punição.','A advertência é punição, e deixar de dar atenção é extinção.'],
+    com:'Reforço positivo: acrescenta algo bom. Punição: aplica algo ruim. Extinção: retira o reforço para o comportamento sumir.' } ] }
+];
+
+const CFG = {"id": "motivacao", "name": "Motivação", "key": "motivacao-fade-v1", "h1": "Teorias da motivação", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": null, "about": "São 30 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Motivação faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
+const SUBJ = [{ id:'conectivos', href:'index.html', name:'Conectivos', icon:'coesao' }, { id:'motivacao', href:'motivacao.html', name:'Motivação', icon:'motivacao' }, { id:'lideranca', href:'lideranca.html', name:'Liderança', icon:'lideranca' }];
+const ICONS = {
+  home:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  prova:'<path d="M9 4h6v3H9z"/><path d="M8 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/>',
+  coesao:'<path d="M10 14a4 4 0 0 1 0-5.6l2.8-2.8a4 4 0 0 1 5.6 5.6L17 12.6"/><path d="M14 10a4 4 0 0 1 0 5.6l-2.8 2.8a4 4 0 0 1-5.6-5.6L7 11.4"/>',
+  aditivas:'<path d="M12 5v14M5 12h14"/>',
+  adversativas:'<path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/>',
+  pois:'<circle cx="12" cy="7" r="1.8" fill="currentColor" stroke="none"/><circle cx="7" cy="16" r="1.8" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="1.8" fill="currentColor" stroke="none"/>',
+  causais:'<circle cx="6" cy="12" r="2.5"/><path d="M10 12h9.5M16 8.5l3.5 3.5-3.5 3.5"/>',
+  concessivas:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 1-4 0"/>',
+  condicionais:'<path d="M12 21v-7M12 14 6 5M12 14l6-9"/><circle cx="6" cy="5" r="1.2"/><circle cx="18" cy="5" r="1.2"/>',
+  consecutivas:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  temporais:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  comparativas:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  polissemicos:'<path d="m12 4-9 5 9 5 9-5z"/><path d="m3 14 9 5 9-5"/>',
+  pontuacao:'<circle cx="12" cy="9.5" r="2.5" fill="currentColor"/><path d="M14.4 10c0 4.5-2 7-5 8"/>',
+  relativos:'<path d="M9 13 4 8l5-5"/><path d="M4 8h10a6 6 0 0 1 0 12h-3"/>',
+  operadores:'<path d="M5 20v-4M10 20v-8M15 20v-11M20 20V5"/>',
+  'motivacao':'<path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 9 9 9 6c1.5 1 2.5 2.2 3 4 1-2 0-4.5 0-7z"/>',
+  'lideranca':'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  'mot-conceitos':'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  'maslow':'<path d="M12 3 2.5 20h19z"/><path d="M6.4 13h11.2M9 8.5h6"/>',
+  'alderfer':'<circle cx="12" cy="6.5" r="3"/><circle cx="6.5" cy="16" r="3"/><circle cx="17.5" cy="16" r="3"/>',
+  'herzberg':'<path d="M7 20V9M17 20V4M4 20h16"/><path d="M5 9h4M15 4h4"/>',
+  'mcgregor':'<path d="m3 6 6 8M9 6l-6 8"/><path d="m14 6 3.5 4.5L21 6M17.5 10.5V18"/>',
+  'mcclelland':'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>',
+  'vroom':'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',
+  'adams':'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  'locke':'<circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="3"/><path d="m11 13 8-8M16 5h3v3"/>',
+  'skinner':'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+  'lid-conceitos':'<path d="m3 8 4 4 5-7 5 7 4-4-2 11H5z"/>',
+  'tracos':'<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+  'estilos':'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/>',
+  'ohio':'<path d="M4 4v16h16"/><path d="m8 15 4-4 3 3 4-6"/>',
+  'grid':'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
+  'continuum':'<path d="M3 12h18M3 8v8M21 8v8"/><circle cx="14" cy="12" r="3"/>',
+  'fiedler':'<path d="M4 7h10M18 7h2M4 17h6M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/>',
+  'situacional':'<path d="M4 20h4v-4h4v-4h4V8h4"/>',
+  'caminho':'<path d="M4 20c5 0 3-8 8-8s3-8 8-8"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/>',
+  'transformacional':'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'
+};
+const ico = (k, s = 20) => '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>';
+
+const L = 'ABCDE', K = CFG.key, NT = T.length, PTS = 10;
+const Q = [], QI = {};
+T.forEach((t, ti) => t.qs.forEach((q, k) => { q.ti = ti; q.k = k; QI[q.id] = q; Q.push(q); }));
+const NQ = Q.length;
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const strip = h => String(h || '').replace(/<[^>]+>/g, '');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+Q.forEach(q => {
+  const t = T[q.ti];
+  q.hay = norm([t.titulo, t.con.join(' '), q.en, q.trecho, (q.texto || []).join(' '), (q.itens || []).join(' '), q.alts.join(' ')].map(strip).join(' '));
+  const en = norm(strip(q.en));
+  q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
+});
+
+let st = { ans:{}, prova:null, provas:0 };
+const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'' };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
+const load = () => { try { const d = JSON.parse(localStorage.getItem(K)); if (d && typeof d === 'object') return d; } catch (e) {} return null; };
+let qObs = null, viewClick = null;
+
+function normalize(s){
+  const ans = {};
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  let p = s.prova || null;
+  if (p && Array.isArray(p.order)) {
+    if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id);
+    p.order = p.order.filter(id => QI[id]);
+    if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+  } else p = null;
+  const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
+  return { ans, prova:p, provas };
+}
+
+const stats = () => {
+  const feitas = Q.filter(q => st.ans[q.id] !== undefined).length;
+  const certas = Q.filter(q => st.ans[q.id] === q.c).length;
+  return { feitas, certas, pts:certas * PTS };
+};
+const nextTopic = () => { const i = T.findIndex(t => t.qs.some(q => st.ans[q.id] === undefined)); return i < 0 ? 0 : i; };
+
+/* ---------- moldura: topo, lateral, coluna de progresso ---------- */
+function drawTop(){ $('#pts span').textContent = stats().pts + ' pts'; }
+
+function drawSide(active){
+  $('#side').innerHTML = '<p class="sl sl0">Matérias</p>' + SUBJ.map(s => '<a class="si' + (s.id === CFG.id ? ' cur' : '') + '" href="' + s.href + '">' + ico(s.icon) + '<span>' + s.name + '</span></a>').join('') + '<p class="sl">' + CFG.name + '</p>' +
+    '<a class="si' + (active === 'home' ? ' on' : '') + '" href="#">' + ico('home') + '<span>Todas as questões</span></a>' +
+    '<a class="si' + (active === 'prova' ? ' on' : '') + '" href="#prova">' + ico('prova') + '<span>Modo prova</span></a>' +
+    '<p class="sl">Tópicos</p>' +
+    T.map((t, i) => '<a class="si' + (active === t.id ? ' on' : '') + '" href="#topico-' + (i + 1) + '">' + ico(t.id) + '<span>' + t.titulo + '</span></a>').join('');
+}
+
+function subjRow(){
+  return '<nav class="subjrow" aria-label="Matérias">' + SUBJ.map(s => '<a class="spill' + (s.id === CFG.id ? ' on' : '') + '" href="' + s.href + '">' + ico(s.icon, 16) + s.name + '</a>').join('') + '</nav>';
+}
+
+function chipRow(active){
+  return subjRow() + '<div class="chiprow" aria-label="Tópicos">' +
+    '<a class="tchip' + (active === 'home' ? ' on' : '') + '" href="#">' + ico('home', 17) + 'Todas</a>' +
+    T.map((t, i) => '<a class="tchip' + (active === t.id ? ' on' : '') + '" href="#topico-' + (i + 1) + '">' + ico(t.id, 17) + t.titulo + '</a>').join('') + '</div>';
+}
+
+const MISSOES = [
+  { t:'Primeira questão', d:() => 'Responda a qualquer questão do banco.', ok:s => s.feitas >= 1, a:['Responder agora', () => '#topico-1'] },
+  { t:'Tópico completo', d:() => 'Responda as três questões de um tópico.', ok:() => T.some(t => t.qs.every(q => st.ans[q.id] !== undefined)), a:['Continuar', () => '#topico-' + (nextTopic() + 1)] },
+  { t:'Dez acertos', d:s => 'Acerte 10 questões. Você tem ' + s.certas + '.', ok:s => s.certas >= 10, a:['Ver questões sem resposta', () => '#', 'none'] },
+  { t:'Modo prova', d:() => 'Entregue uma prova completa.', ok:() => st.provas >= 1, a:['Fazer prova', () => '#prova'] }
+];
+
+function drawAside(){
+  const s = stats(), pct = Math.round(s.feitas / NQ * 100), acc = s.feitas ? Math.round(s.certas / s.feitas * 100) : 0;
+  const R = 36, C = 2 * Math.PI * R;
+  let cur = MISSOES.findIndex(m => !m.ok(s));
+  $('#aside').innerHTML =
+    '<div class="box"><p class="boxt">Seu progresso</p><div class="prog"><div class="ring"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - s.feitas / NQ)).toFixed(1) + '" transform="rotate(-90 42 42)"/></svg><b>' + pct + '%</b></div>' +
+    '<p class="pl"><strong>' + s.feitas + ' de ' + NQ + ' respondidas</strong>' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + (s.feitas ? ' (' + acc + '%)' : '') + ' · ' + s.pts + ' pts</p></div></div>' +
+    '<div class="box"><p class="boxt">Missões</p><ol class="steps">' + MISSOES.map((m, i) => {
+      const done = m.ok(s), c = done ? 'done' : i === cur ? 'cur' : 'todo';
+      const act = c === 'cur' ? '<a class="pill" href="' + m.a[1]() + '"' + (m.a[2] ? ' data-f="' + m.a[2] + '"' : '') + '>' + m.a[0] + '</a>' : '';
+      return '<li class="' + c + '"><span class="sn">' + (done ? '✓' : i + 1) + '</span><div><b>' + m.t + '</b><span class="sd">' + m.d(s) + '</span>' + act + '</div></li>';
+    }).join('') + '</ol></div>' +
+    '<div class="box about"><p class="boxt">Sobre as questões</p><p>' + CFG.about + '</p><p>Cada acerto vale ' + PTS + ' pontos. Suas respostas ficam salvas só neste navegador.</p><button type="button" class="reset" id="reset">Apagar minhas respostas</button><div id="resetbox"></div></div>';
+}
+$('#aside').addEventListener('click', e => {
+  const f = e.target.closest('[data-f]');
+  if (f) { e.preventDefault(); ui.status = f.dataset.f; ui.topic = 'all'; if (location.hash.length > 1) location.hash = ''; else home(); return; }
+  if (e.target.closest('#reset')) { $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="pill" id="rsYes">Apagar</button><button type="button" class="opill" id="rsNo">Cancelar</button></div>'; return; }
+  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0 }; ui.open.clear(); save(); route(); return; }
+  if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
+});
+
+function refresh(){ drawTop(); drawAside(); }
+
+/* ---------- questões ---------- */
+function qBlock(q, chosen, reveal){
+  let h = '';
+  if (q.texto) h += '<div class="trecho"><span class="lbl">Leia o texto:</span>' + q.texto.map(p => '<p>' + p + '</p>').join('') + '</div>';
+  else if (q.trecho) h += '<div class="trecho"><span class="lbl">Releia o trecho:</span><p>' + q.trecho + '</p></div>';
+  h += '<p class="enun">' + q.en + '</p>';
+  if (q.itens) h += '<ol class="itens">' + q.itens.map((x, i) => '<li><span>' + (i + 1) + ')</span><div>' + x + '</div></li>').join('') + '</ol><p class="enun">' + q.fecho + '</p>';
+  h += '<div class="alts" role="group" aria-label="Alternativas">' + q.alts.map((a, i) => {
+    let c = 'alt';
+    if (reveal) { c += ' done'; if (i === q.c) c += ' ok'; else if (i === chosen) c += ' bad'; }
+    else if (i === chosen) c += ' sel';
+    return '<button type="button" class="' + c + '" data-i="' + i + '" aria-pressed="' + (i === chosen) + '"><span class="b">' + L[i] + '</span><span class="tx">' + a + (reveal ? '<small class="nota">' + q.notas[i] + '</small>' : '') + '</span></button>';
+  }).join('') + '</div>';
+  if (reveal) {
+    const ok = chosen === q.c;
+    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? 'Você acertou: letra ' + L[q.c] + '. +' + PTS + ' pts' : 'Você marcou ' + L[chosen] + '. Gabarito: letra ' + L[q.c] + '.') + '</strong><p>' + q.com + '</p></div>';
+  }
+  return h;
+}
+
+function cardHTML(q, lessonMode){
+  const t = T[q.ti], a = st.ans[q.id], done = a !== undefined, open = lessonMode || ui.open.has(q.id);
+  const status = done ? (a === q.c ? '<span class="st ok">✓ Acertou</span>' : '<span class="st bad">✗ Errou</span>') : '<span class="st"><i class="coin">+</i>' + PTS + ' pts</span>';
+  let h = '<article class="card" data-id="' + q.id + '"' + (lessonMode ? ' data-lesson="1"' : '') + '><div class="ch"><span class="av">' + ico(t.id, 18) + '</span><span class="tg">' + q.tipo + '</span><span class="cm"><b>' + t.titulo + '</b> · Questão ' + (q.k + 1) + '</span>' + status + '</div>';
+  if (open) {
+    h += '<div class="cx">' + qBlock(q, a, done) + '</div><div class="cf">' +
+      (lessonMode ? '' : '<a class="lnk" href="#topico-' + (q.ti + 1) + '">Ler a explicação do tópico</a>') +
+      (done ? '<button type="button" class="opill redo">Refazer</button>' : '') +
+      (lessonMode ? '' : '<button type="button" class="opill resp" aria-expanded="true">Fechar</button>') + '</div>';
+  } else {
+    h += '<p class="cq">' + strip(q.en) + '</p>' + (q.trecho ? '<p class="cqt">“' + strip(q.trecho) + '”</p>' : q.texto ? '<p class="cqt">“' + strip(q.texto[0]) + '”</p>' : '') +
+      '<div class="cf"><a class="lnk" href="#topico-' + (q.ti + 1) + '">Ler explicação</a><button type="button" class="opill resp" aria-expanded="false">' + (done ? 'Ver correção' : 'Responder') + '</button></div>';
+  }
+  return h + '</article>';
+}
+
+function redraw(id){
+  const old = document.querySelector('.card[data-id="' + id + '"]');
+  if (!old) return null;
+  old.outerHTML = cardHTML(QI[id], old.dataset.lesson === '1');
+  return document.querySelector('.card[data-id="' + id + '"]');
+}
+
+$('#main').addEventListener('click', e => {
+  const card = e.target.closest('.card[data-id]');
+  if (card) {
+    const id = card.dataset.id;
+    if (e.target.closest('.resp')) {
+      const opening = !ui.open.has(id);
+      opening ? ui.open.add(id) : ui.open.delete(id);
+      const n = redraw(id);
+      if (!opening && n && n.getBoundingClientRect().top < 70) n.scrollIntoView({ block:'start' });
+      return;
+    }
+    if (e.target.closest('.redo')) { delete st.ans[id]; save(); redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar(); return; }
+    const b = e.target.closest('.alt');
+    if (b && st.ans[id] === undefined) {
+      st.ans[id] = +b.dataset.i; save();
+      const n = redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar();
+      const fb = n && n.querySelector('.fb'); if (fb) fb.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+    return;
+  }
+  if (viewClick) viewClick(e);
+});
+$('#main').addEventListener('change', e => {
+  if (e.target.id === 'ftopic') { ui.topic = e.target.value; drawFeed(); }
+  if (e.target.id === 'fstatus') { ui.status = e.target.value; drawFeed(); }
+});
+
+function setView(v, side){
+  ui.view = v; viewClick = null;
+  const bar = $('#bar');
+  bar.onclick = null; bar.innerHTML = ''; bar.hidden = !(v === 'lesson' || v === 'exam');
+  document.body.classList.toggle('hasbar', !bar.hidden);
+  if (qObs) { qObs.disconnect(); qObs = null; }
+  drawSide(side); refresh();
+}
+
+/* ---------- feed (início) ---------- */
+function home(){
+  setView('home', 'home');
+  const s = stats(), nt = nextTopic();
+  const cont = s.feitas === 0 ? 'Começar pelo tópico 1: ' + T[0].titulo : s.feitas === NQ ? 'Rever desde o tópico 1' : '+ Continuar no tópico ' + (nt + 1) + ': ' + T[nt].titulo;
+  $('#main').innerHTML = chipRow('home') +
+    '<section class="hero"><h1 class="ttl">' + CFG.h1 + '</h1><p class="sub">' + NQ + ' questões inéditas no formato da FADE-UFPE, com explicação por tópico e comentário de cada alternativa.</p>' +
+    (CFG.video ? '<figure class="vid"><video src="' + CFG.video.src + '" poster="' + CFG.video.poster + '" controls playsinline preload="metadata" aria-label="' + CFG.video.label + '"></video><figcaption>' + CFG.video.cap + '</figcaption></figure>' : '') +
+    '<div class="acts"><a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a></div>' +
+    '<p class="mstat">' + s.feitas + ' de ' + NQ + ' respondidas · ' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + ' · ' + s.pts + ' pts</p></section>' +
+    '<div class="filters"><label class="fsel"><span hidden>Tópico</span><select id="ftopic" aria-label="Filtrar por tópico"><option value="all">Todos os tópicos</option>' + T.map(t => '<option value="' + t.id + '">' + t.titulo + '</option>').join('') + '</select></label>' +
+    '<label class="fsel"><span hidden>Situação</span><select id="fstatus" aria-label="Filtrar por situação"><option value="all">Todas as questões</option><option value="none">Sem resposta</option><option value="ok">Acertei</option><option value="bad">Errei</option></select></label></div>' +
+    '<a class="cont" href="#topico-' + (s.feitas === NQ ? 1 : nt + 1) + '">' + cont + '</a>' +
+    '<div id="feed"></div>';
+  $('#ftopic').value = ui.topic; $('#fstatus').value = ui.status;
+  drawFeed();
+}
+
+function drawFeed(){
+  const feed = $('#feed'); if (!feed) return;
+  const words = norm(ui.query.trim()).split(/\s+/).filter(Boolean);
+  const list = Q.filter(q => {
+    if (ui.topic !== 'all' && T[q.ti].id !== ui.topic) return false;
+    const a = st.ans[q.id];
+    if (ui.status === 'none' && a !== undefined) return false;
+    if (ui.status === 'ok' && a !== q.c) return false;
+    if (ui.status === 'bad' && (a === undefined || a === q.c)) return false;
+    return words.every(w => q.hay.includes(w));
+  });
+  const filtered = ui.topic !== 'all' || ui.status !== 'all' || words.length;
+  feed.innerHTML = '<p class="count">' + (filtered ? list.length + (list.length === 1 ? ' questão encontrada' : ' questões encontradas') : NQ + ' questões') + (ui.query.trim() ? ' para “' + ui.query.trim().replace(/[&<>"']/g, '') + '”' : '') + '</p>' +
+    (list.length ? list.map(q => cardHTML(q, false)).join('') : '<div class="empty"><b>Nenhuma questão encontrada</b>Tente outra palavra ou limpe os filtros.<br><button type="button" class="opill" id="clear" style="margin-top:14px">Limpar filtros</button></div>');
+  viewClick = e => { if (e.target.closest('#clear')) { ui.topic = 'all'; ui.status = 'all'; ui.query = ''; $('#q').value = ''; home(); } };
+}
+
+/* ---------- tópico ---------- */
+let setLessonBar = () => {};
+function lesson(n){
+  const i = Math.min(Math.max(n, 1), NT) - 1, t = T[i];
+  setView('lesson', t.id);
+  const feitas = t.qs.filter(q => st.ans[q.id] !== undefined).length;
+  $('#main').innerHTML = chipRow(t.id) +
+    '<p class="crumb"><a href="#">Questões</a> / Tópico ' + (i + 1) + ' de ' + NT + '</p>' +
+    '<div class="lt"><span class="av">' + ico(t.id, 26) + '</span><h1 class="ttl">' + t.titulo + '</h1></div>' +
+    '<p class="mstat" style="display:block">' + t.qs.length + ' questões · ' + feitas + ' respondidas</p>' +
+    '<section class="exp">' + t.exp +
+    '<h2 class="h3">' + CFG.chips + '</h2><div class="chips">' + t.con.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+    '<h2 class="h3">Exemplos</h2><ul class="ex">' + t.ex.map(e => '<li>' + e[0] + '<span>' + e[1] + '</span></li>').join('') + '</ul>' +
+    '<div class="warn"><span class="tg">Atenção na prova</span><p>' + t.at + '</p></div></section>' +
+    '<section id="qs"><h2 class="h2">Questões do tópico</h2>' + t.qs.map(q => cardHTML(q, true)).join('') + '</section>' +
+    '<div class="pager">' + (i > 0 ? '<a class="opill" href="#topico-' + i + '">← Tópico ' + i + '</a>' : '<a class="opill" href="#">← Todas as questões</a>') +
+    (i < NT - 1 ? '<a class="opill" href="#topico-' + (i + 2) + '">Tópico ' + (i + 2) + ' →</a>' : '<a class="opill" href="#prova">Fazer o modo prova</a>') + '</div>';
+  const bar = $('#bar');
+  setLessonBar = () => {
+    if (ui.view !== 'lesson') return;
+    const all = t.qs.every(q => st.ans[q.id] !== undefined);
+    const next = i < NT - 1 ? '<a class="pill blue" href="#topico-' + (i + 2) + '">Próximo tópico →</a>' : '<a class="pill blue" href="#prova">Fazer o modo prova</a>';
+    bar.innerHTML = (bar.dataset.inq === '1' || all) ? next : '<button type="button" class="pill blue" id="toq">Ir para as questões ↓</button>';
+  };
+  bar.onclick = e => { if (e.target.closest('#toq')) $('#qs').scrollIntoView({ behavior:'smooth', block:'start' }); };
+  bar.dataset.inq = '0';
+  setLessonBar();
+  qObs = new IntersectionObserver(es => { bar.dataset.inq = es[0].isIntersecting ? '1' : '0'; setLessonBar(); }, { rootMargin:'0px 0px -35% 0px' });
+  qObs.observe($('#qs'));
+}
+
+/* ---------- modo prova ---------- */
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function setup(){
+  setView('setup', 'prova');
+  const opts = [[10, 'Treino rápido', 'Dez questões sorteadas do banco'], [20, CFG.t20, CFG.note20], [NQ, 'Todas as questões', 'O banco completo, em ordem sorteada']];
+  $('#main').innerHTML = chipRow('') + '<section class="hero"><h1 class="ttl">Modo prova</h1><p class="sub">As questões são sorteadas a cada prova. Você só vê a correção quando entregar.</p></section>' +
+    '<div class="sizes">' + opts.map(o => '<button type="button" class="size" data-n="' + o[0] + '"><b>' + o[0] + '</b><strong>' + o[1] + '</strong><span>' + o[2] + '</span></button>').join('') + '</div>';
+  viewClick = e => {
+    const b = e.target.closest('.size'); if (!b) return;
+    st.prova = { order: shuffle(Q.map(q => q.id)).slice(0, +b.dataset.n), resp:{}, i:0, fim:false };
+    save(); exam();
+  };
+}
+
+function exam(){
+  if (!st.prova || st.prova.fim) { setup(); return; }
+  setView('exam', 'prova');
+  const p = st.prova, n = p.order.length;
+  const draw = confirming => {
+    const q = QI[p.order[p.i]], r = p.resp[q.id];
+    const feitas = p.order.filter(id => p.resp[id] !== undefined).length;
+    $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Modo prova</h1><p class="sub">' + feitas + ' de ' + n + ' marcadas. A correção aparece quando você entregar.</p>' +
+      '<div class="dots" id="dots" aria-label="Ir para a questão">' + p.order.map((id, k) => '<button type="button" data-k="' + k + '" class="' + (p.resp[id] !== undefined ? 'has' : '') + (k === p.i ? ' cur' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>').join('') + '</div></section>' +
+      '<section class="exq"><div class="qh"><h2>Questão ' + pad(p.i + 1) + ' de ' + n + '</h2><span class="tg">' + q.tipo + '</span></div>' + qBlock(q, r, false) +
+      (confirming ? '<div class="confirm" id="conf"><span>Faltam ' + (n - feitas) + (n - feitas === 1 ? ' questão' : ' questões') + '. Entregar mesmo assim?</span><button type="button" class="pill" id="deliver">Entregar</button><button type="button" class="opill" id="cancel">Continuar</button></div>' : '') + '</section>';
+    const dots = $('#dots'), cur = dots.querySelector('.cur');
+    if (cur) dots.scrollLeft = cur.offsetLeft - dots.clientWidth / 2 + cur.clientWidth / 2;
+    $('#bar').innerHTML = '<button type="button" class="opill" id="prev"' + (p.i === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+      (p.i < n - 1 ? '<button type="button" class="pill blue" id="next">Próxima →</button>' : '<button type="button" class="pill blue" id="end">Entregar prova</button>');
+    if (confirming) $('#conf').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+  const finish = () => { p.fim = true; st.provas = (st.provas || 0) + 1; save(); location.hash = '#resultado'; };
+  const go = k => { p.i = k; save(); draw(); window.scrollTo(0, 0); };
+  viewClick = e => {
+    const d = e.target.closest('.dots button'); if (d) { go(+d.dataset.k); return; }
+    if (e.target.closest('#deliver')) { finish(); return; }
+    if (e.target.closest('#cancel')) { draw(); return; }
+    const b = e.target.closest('.alt'); if (b) { p.resp[p.order[p.i]] = +b.dataset.i; save(); draw(); }
+  };
+  $('#bar').onclick = e => {
+    if (e.target.closest('#prev') && p.i > 0) go(p.i - 1);
+    else if (e.target.closest('#next')) go(p.i + 1);
+    else if (e.target.closest('#end')) { p.order.every(id => p.resp[id] !== undefined) ? finish() : draw(true); }
+  };
+  draw();
+}
+
+function result(){
+  const p = st.prova;
+  if (!p || !p.fim) { location.hash = ''; return; }
+  setView('result', 'prova');
+  const n = p.order.length, certas = p.order.filter(id => p.resp[id] === QI[id].c).length, pct = Math.round(certas / n * 100);
+  const msg = pct >= 80 ? 'Ótimo desempenho. Revise só os pontos que errou.' : pct >= 60 ? 'Bom resultado. Volte às explicações dos tópicos que errou.' : 'Vale reler as explicações dos tópicos errados e fazer uma nova prova.';
+  $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Resultado do modo prova</h1><div class="big">' + certas + '<small>/' + n + '</small></div><p class="sub">' + pct + '% de acertos. ' + msg + '</p></section>' +
+    '<ul class="res">' + p.order.map((id, k) => {
+      const q = QI[id], t = T[q.ti], r = p.resp[id], ok = r === q.c;
+      return '<li><span class="n">' + pad(k + 1) + '</span><span><b>' + t.titulo + '</b><span class="who">Você: ' + (r === undefined ? 'em branco' : L[r]) + ' · Gabarito: ' + L[q.c] + (ok ? '' : ' · <a href="#topico-' + (q.ti + 1) + '">rever tópico</a>') + '</span></span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Certa' : '✗ Errada') + '</span></li>';
+    }).join('') + '</ul><div class="pager"><button type="button" class="pill" id="again">Nova prova</button><a class="opill" href="#">Todas as questões</a></div>';
+  viewClick = e => { if (e.target.closest('#again')) { st.prova = null; save(); location.hash = '#prova'; } };
+}
+
+/* ---------- rotas ---------- */
+function route(){
+  const h = location.hash.slice(1), m = h.match(/^topico-(\d+)$/);
+  if (m) lesson(+m[1]);
+  else if (h === 'prova') exam();
+  else if (h === 'resultado') result();
+  else home();
+  window.scrollTo(0, 0);
+}
+
+$('#q').addEventListener('input', e => {
+  ui.query = e.target.value;
+  if (ui.view !== 'home') { if (location.hash.length > 1) location.hash = ''; else home(); }
+  else drawFeed();
+});
+window.addEventListener('hashchange', route);
+
+const start = d => {
+  const s = (d && d.ans) ? d : load();
+  if (s) st = normalize(s);
+  window.claude?.hot?.snapshot?.(() => st);
+  route();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>

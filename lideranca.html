@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liderança FADE-UFPE</title>
+<meta name="claude:search" content="Site de estudo das teorias da liderança para concursos, no formato das questões da banca FADE-UFPE. Traz 10 tópicos, das bases de poder e da teoria dos traços ao grid gerencial, Fiedler, Hersey e Blanchard, caminho-meta e liderança transformacional, com explicação curta e 30 questões de múltipla escolha com gabarito comentado. Tem busca, filtros, pontos, missões e modo prova com sorteio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: friendly, brisk, like a homework-help community
+   IDEA a Q&A study feed: subject sidebar, question cards to answer, missions column
+   PICTURE the feed of question cards with tags, points and Responder buttons, plus the missions stepper
+   COLOUR white, black pills, electric blue call to action, yellow tags, green and red results
+   TYPE Figtree 900 for headings and buttons + Figtree text + Source Serif 4 for exam excerpts
+   LAYOUT desktop: sidebar | feed | missions; phone: header with search, topic chips, feed, missions below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#66707c,#9da3ab);--line:light-dark(#e9ebee,#2a2c31);--soft:light-dark(#f1f3f6,#1d1f23);--card:light-dark(#ffffff,#16171a);--btn:light-dark(#0b0b0c,#f1f1f2);--btnink:light-dark(#ffffff,#0b0b0c);--blue:light-dark(#1d4bff,#86a2ff);--blueink:light-dark(#ffffff,#0b0b0c);--bluebg:light-dark(#ebf0ff,#1a2240);--yellow:#ffc739;--yellowbg:light-dark(#fff5d8,#2c2511);--green:light-dark(#139a63,#4fd39b);--greenbg:light-dark(#e3f6ed,#122a1f);--red:light-dark(#d93a2f,#ff7d73);--redbg:light-dark(#fdeae8,#2f1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.hasbar{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topin{max-width:1240px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"logo . pts cta" "search search search search";gap:10px 12px;align-items:center}
+.logo{grid-area:logo;display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.mk{width:34px;height:34px;border-radius:9px;background:var(--btn);color:var(--btnink);display:grid;place-items:center;flex:none}
+.search{grid-area:search;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.search input{flex:1;height:100%;border:0;background:transparent;font-size:16px;color:var(--ink);outline:0}
+.search input::placeholder{color:var(--mute)}
+.search:focus-within{outline:2px solid var(--blue)}
+.pts{grid-area:pts;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);display:inline-grid;place-items:center;font-size:12px;font-weight:900;font-style:normal;flex:none}
+.cta{grid-area:cta;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--blue);color:var(--blueink);font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.c2{display:none}
+@media(max-width:430px){.logo{font-size:17px;gap:7px}.mk{width:30px;height:30px}.pts{font-size:13px}.c1{display:none}.c2{display:inline}.cta{padding:0 16px}}
+html{scroll-padding-top:130px}
+@media(min-width:760px){html{scroll-padding-top:84px}.topin{grid-template-areas:"logo search pts cta";padding-block:12px;gap:12px 20px}.search{max-width:620px}}
+.shell{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+.side{display:none}
+#main{min-height:60vh}
+@media(min-width:860px){.shell{grid-template-columns:210px minmax(0,1fr)}.side{display:block;grid-row:span 2;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow-y:auto;padding:20px 0 30px}.aside{grid-column:2}.chiprow{display:none!important}}
+@media(min-width:1140px){.shell{grid-template-columns:210px minmax(0,1fr) 290px}.side{grid-row:auto}.aside{grid-column:3;position:sticky;top:76px;align-self:start;padding-top:24px}}
+.si{display:flex;align-items:center;gap:12px;min-height:40px;padding:6px 10px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}
+.si:hover{background:var(--soft)}
+.si.on{background:var(--soft);font-weight:800}
+.si svg{flex:none}
+.sl{font-size:13px;color:var(--mute);margin:14px 10px 4px}
+.chiprow{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.tchip{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.tchip.on{background:var(--btn);color:var(--btnink)}
+.subjrow{display:flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:999px;background:var(--soft)}
+.spill{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.spill.on{background:var(--btn);color:var(--btnink)}
+.si.cur{color:var(--blue);font-weight:800}
+.sl0{margin-top:0}
+@media(min-width:860px){.subjrow{display:none!important}}
+@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill svg{display:none}}
+</style>
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#" aria-label="Liderança, início"><span class="mk"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span>Liderança</a>
+    <label class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Pesquise teoria ou autor" autocomplete="off" aria-label="Pesquisar questões"></label>
+    <span class="pts" id="pts" title="Pontos: 10 por acerto"><i class="coin">+</i><span>0 pts</span></span>
+    <a class="cta" href="#prova"><span class="c1">Modo prova</span><span class="c2">Prova</span></a>
+  </div>
+</header>
+
+<style>
+.hero{padding:26px 0 6px}
+.ttl{font-size:clamp(32px,6.4vw,50px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.sub{color:var(--mute);margin:10px 0 0;max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--btn);color:var(--btnink);font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center}
+.pill.blue{background:var(--blue);color:var(--blueink)}
+.opill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:800;font-size:12px;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.opill:hover,.pill:hover{filter:brightness(1.12)}
+.pill[disabled],.opill[disabled]{opacity:.35;cursor:default}
+.mstat{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.vid{margin:20px 0 0;max-width:460px}
+.vid video{display:block;width:100%;aspect-ratio:1/1;border-radius:18px;background:#1d4bff}
+.vid figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+@media(min-width:1140px){.mstat{display:none}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.fsel{position:relative;flex:1 1 150px;max-width:300px}
+.fsel select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 40px 0 16px;border:0;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;cursor:pointer}
+@media(max-width:430px){.fsel select{font-size:14px;padding:0 30px 0 12px}.fsel::after{right:11px}}
+.fsel::after{content:"";position:absolute;right:16px;top:50%;margin-top:-3px;border:6px solid transparent;border-top-color:var(--ink);pointer-events:none}
+.cont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:16px;padding:8px 18px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:800;font-size:12px;text-transform:uppercase;text-decoration:none;text-align:center}
+.count{font-size:14px;color:var(--mute);margin:16px 0 0}
+.empty{padding:36px 0;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.card{padding:18px 0;border-bottom:1px solid var(--line)}
+.ch{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.tg{background:var(--yellow);color:#111;font-weight:800;font-size:13px;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.cm{font-size:14px;color:var(--mute)}
+.cm b{color:var(--ink);font-weight:700}
+.st{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;white-space:nowrap}
+.st.ok{color:var(--green)}
+.st.bad{color:var(--red)}
+.cq{margin:10px 0 0 46px;font-size:16.5px;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cqt{margin:6px 0 0 46px;font-family:"Source Serif 4",Georgia,serif;color:var(--mute);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cf{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 16px;margin:12px 0 0 46px}
+.lnk{font-size:14px;font-weight:700;color:var(--blue);text-decoration:none;background:none;border:0;padding:8px 0;cursor:pointer}
+.cx{margin:6px 0 0 46px}
+@media(max-width:560px){.cq,.cqt,.cf,.cx{margin-left:0}}
+.trecho{margin:12px 0 4px;padding:12px 16px 14px;border-radius:14px;background:var(--soft);font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
+.trecho .lbl{display:block;font-family:Figtree,system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.trecho p{margin:0}
+.trecho p+p{margin-top:10px;text-indent:1.4em}
+.trecho b,.itens b,.alt .tx b,.enun b,.ex b{color:var(--blue)}
+.enun{font-weight:700;font-size:17px;margin:14px 0 8px}
+.itens{list-style:none;padding:0;margin:0 0 4px}
+.itens li{display:grid;grid-template-columns:2em minmax(0,1fr);padding:9px 0;border-bottom:1px dashed var(--line);font-family:"Source Serif 4",Georgia,serif;font-size:16.5px}
+.itens li span{font-family:Figtree,system-ui,sans-serif;font-weight:800}
+.alts{display:grid;gap:8px;margin-top:10px}
+.alt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;padding:10px 14px;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:border-color .15s,background-color .15s}
+.alt .b{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:14px}
+.alt .tx{padding-top:5px;font-size:16px}
+.alt:hover{border-color:var(--blue)}
+.alt.sel{border-color:var(--blue);background:var(--bluebg)}
+.alt.sel .b{background:var(--blue);color:var(--blueink)}
+.alt.ok{border-color:var(--green);background:var(--greenbg)}
+.alt.ok .b{background:var(--green);color:var(--bg)}
+.alt.bad{border-color:var(--red);background:var(--redbg)}
+.alt.bad .b{background:var(--red);color:var(--bg)}
+.alt.done{cursor:default}
+.alt.done:hover{border-color:var(--line)}
+.alt.ok:hover{border-color:var(--green)}
+.alt.bad:hover{border-color:var(--red)}
+.nota{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.alt.ok .nota,.alt.bad .nota{color:var(--ink)}
+.fb{margin-top:12px;padding:14px 16px;border-radius:14px;animation:pop .25s ease-out}
+.fb.ok{background:var(--greenbg)}
+.fb.bad{background:var(--redbg)}
+.fb strong{display:block;font-size:17px;font-weight:800}
+.fb.ok strong{color:var(--green)}
+.fb.bad strong{color:var(--red)}
+.fb p{margin:6px 0 0}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.crumb{font-size:14px;color:var(--mute);margin:22px 0 0}
+.crumb a{color:var(--blue);font-weight:700;text-decoration:none}
+.lt{display:flex;align-items:center;gap:14px;margin-top:10px}
+.lt .av{width:54px;height:54px}
+.exp{margin-top:22px;max-width:40em}
+.exp p{margin:0 0 12px}
+.exp ul,.exp ol{padding-left:1.2em;margin:0 0 12px}
+.exp li{margin:4px 0}
+.h3{font-size:18px;font-weight:800;margin:24px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px}
+.exp .ex{list-style:none;padding:0;margin:0}
+.ex li{font-family:"Source Serif 4",Georgia,serif;font-size:17px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ex li span{display:block;font-family:Figtree,system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.warn{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--yellowbg)}
+.warn .tg{display:inline-block;margin-bottom:6px}
+.warn p{margin:0}
+.h2{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:34px 0 4px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 36px}
+.pager>*{flex:1 1 160px}
+.dots{display:flex;gap:6px;margin-top:16px;padding:4px 3px 8px;overflow-x:auto;scrollbar-width:thin}
+.dots button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-weight:800;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+.dots button.has{background:var(--btn);color:var(--btnink)}
+.dots button.cur{outline:3px solid var(--blue);outline-offset:1px}
+.exq{padding:8px 0 24px}
+.exq .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px}
+.exq .qh h2{font-size:22px;font-weight:900}
+.sizes{display:grid;gap:12px;margin:22px 0 40px}
+.size{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;align-items:center;text-align:left;padding:18px 20px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}
+.size:hover{border-color:var(--blue)}
+.size b{grid-row:span 2;font-size:38px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;min-width:1.5em;letter-spacing:-.03em}
+.size strong{font-size:17px;font-weight:800}
+.size span{font-size:14px;color:var(--mute)}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--redbg)}
+.big{font-size:clamp(64px,17vw,96px);font-weight:900;line-height:1;letter-spacing:-.04em;margin-top:14px;font-variant-numeric:tabular-nums}
+.big small{font-size:.38em;color:var(--mute)}
+.res{list-style:none;padding:0;margin:18px 0 0}
+.res li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.res .n{font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.res .who{display:block;font-size:14px;color:var(--mute)}
+.res a{color:var(--blue);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar>*{flex:1 1 0;max-width:320px}
+</style>
+<style>
+.aside{padding:22px 0 40px}
+.box{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.box+.box{margin-top:14px}
+.boxt{font-size:15px;font-weight:800;margin:0 0 12px}
+.prog{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{display:block}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.pl{margin:0;font-size:14px;color:var(--mute)}
+.pl strong{display:block;color:var(--ink);font-size:16px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding-bottom:18px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--soft);color:var(--mute)}
+.steps .done .sn{background:var(--green);color:var(--bg)}
+.steps .cur .sn{background:var(--btn);color:var(--btnink)}
+.steps b{display:block;font-size:14px;font-weight:800;padding-top:5px}
+.steps .todo b{color:var(--mute)}
+.steps .sd{display:block;font-size:13px;color:var(--mute)}
+.steps .pill{min-height:34px;padding:0 14px;font-size:11px;margin-top:8px}
+.about p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.reset{background:none;border:0;padding:8px 0;color:var(--red);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline}
+</style>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Tópicos"></nav>
+  <main id="main"></main>
+  <aside class="aside" id="aside" aria-label="Seu progresso"></aside>
+</div>
+<nav class="bar" id="bar" hidden></nav>
+
+<script>
+{
+const T = [
+{ id:'lid-conceitos', titulo:'Liderança e poder',
+  exp:'<p>Liderança é a <b>capacidade de influenciar</b> pessoas para que alcancem objetivos. Ela não depende do cargo: há chefes que não lideram e líderes sem cargo formal, a chamada <b>liderança informal</b>.</p><p>John French e Bertram Raven identificaram cinco <b>bases de poder</b>:</p><ul><li><b>Legítimo</b>: vem do cargo ou da posição na hierarquia.</li><li><b>De recompensa</b>: capacidade de conceder benefícios.</li><li><b>Coercitivo</b>: capacidade de punir.</li><li><b>De competência</b> (ou de perícia): vem do conhecimento técnico.</li><li><b>De referência</b>: vem da admiração e da identificação com a pessoa.</li></ul><p>Os três primeiros são <b>poderes formais</b>, ligados à posição; competência e referência são <b>poderes pessoais</b>.</p>',
+  con:['influência','liderança formal','liderança informal','poder legítimo','coercitivo','de recompensa','de competência','de referência'],
+  ex:[['O colega mais experiente, que todos consultam.','poder de competência'],['Chefe que pode conceder folgas.','poder de recompensa'],['Servidor admirado que inspira a equipe.','poder de referência']],
+  at:'Autoridade (poder legítimo) vem do cargo; liderança vem da influência. A banca gosta de cobrar que a liderança pode existir sem cargo formal.',
+  qs:[
+  { id:'lid-conceitos', tipo:'Situação', trecho:'Em um setor, todos procuram João para resolver problemas no sistema, pois ele é quem mais domina o assunto, embora não ocupe cargo de chefia.',
+    en:'Segundo French e Raven, a influência de João se baseia no poder:',
+    alts:['legítimo.','coercitivo.','de recompensa.','de competência.','de posição.'], c:3,
+    notas:['Poder legítimo vem do cargo, e João não tem cargo de chefia.','João não tem capacidade de punir.','João não concede benefícios.','Correta: a influência vem do conhecimento técnico.','“Poder de posição” se refere ao cargo, que João não ocupa.'],
+    com:'Conhecimento técnico gera poder de competência (ou de perícia), um poder pessoal que independe do cargo.' },
+  { id:'lid-conceitos-2', tipo:'Conceito', trecho:null,
+    en:'Sobre liderança e poder, é correto afirmar que',
+    alts:['só exerce liderança quem ocupa cargo formal de chefia.','o poder de referência decorre da admiração e da identificação dos liderados com o líder.','o poder coercitivo se baseia no conhecimento técnico.','poder legítimo e poder de competência são sinônimos.','liderança e autoridade formal são exatamente o mesmo conceito.'], c:1,
+    notas:['Existe liderança informal, sem cargo.','Correta: é a definição de poder de referência.','O coercitivo se baseia na capacidade de punir.','O legítimo vem do cargo; o de competência, do conhecimento.','A autoridade vem do cargo; a liderança, da influência.'],
+    com:'Poderes de posição: legítimo, de recompensa e coercitivo. Poderes pessoais: de competência e de referência.' },
+  { id:'lid-conceitos-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações sobre liderança e bases de poder.',
+    itens:['Os poderes legítimo, de recompensa e coercitivo estão ligados à posição.','O poder de competência decorre exclusivamente do cargo ocupado.','A liderança pode ser exercida por quem não ocupa cargo de chefia.','O poder de recompensa consiste na capacidade de conceder benefícios.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1, 3 e 4.','1 e 2.','2 e 3.','2 e 4.','1, 2 e 3.'], c:0,
+    notas:['Correta: só a afirmação 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada, e falta a 4.'],
+    com:'1) Certo. 2) Errado: o poder de competência vem do conhecimento, não do cargo. 3) Certo: é a liderança informal. 4) Certo.' } ] },
+
+{ id:'tracos', titulo:'Teoria dos traços',
+  exp:'<p>É a abordagem mais antiga. Parte da ideia de que os líderes <b>nascem com características pessoais</b> que os diferenciam: inteligência, autoconfiança, iniciativa, energia, sociabilidade, entre outras.</p><p>A teoria recebeu críticas porque:</p><ul><li>não há uma lista de traços que funcione em todas as situações;</li><li>ela ignora a <b>situação</b> e os <b>liderados</b>;</li><li>não explica como formar líderes, já que supõe que o líder “nasce pronto”.</li></ul><p>As críticas abriram caminho para as teorias comportamentais, que olham o que o líder <b>faz</b>, e depois para as situacionais.</p>',
+  con:['traços de personalidade','características inatas','“o líder nasce feito”'],
+  ex:[['“Ele tem perfil de líder: é confiante e carismático.”','visão de traços'],['Escolher chefes só pela personalidade.','aplicação da teoria'],['A mesma pessoa lidera bem um setor e mal outro.','limite da teoria']],
+  at:'Traços = quem o líder é. Comportamentais = o que o líder faz. Situacionais = depende do contexto.',
+  qs:[
+  { id:'tracos', tipo:'Conceito', trecho:null,
+    en:'A teoria dos traços de liderança sustenta que',
+    alts:['o estilo ideal de liderança depende da maturidade dos liderados.','o líder deve escolher entre os estilos autocrático, democrático e liberal.','a eficácia do líder depende da favorabilidade da situação.','os líderes possuem características pessoais, em geral inatas, que os distinguem dos demais.','a liderança se baseia na troca de recompensas por desempenho.'], c:3,
+    notas:['Essa é a ideia da liderança situacional, de Hersey e Blanchard.','Esses estilos são dos estudos de Lewin.','Favorabilidade da situação é conceito de Fiedler.','Correta: a teoria dos traços busca características que diferenciam os líderes.','Essa é a liderança transacional.'],
+    com:'A teoria dos traços olha para “quem o líder é”: características de personalidade, muitas vezes vistas como inatas.' },
+  { id:'tracos-2', tipo:'Conceito', trecho:null,
+    en:'É uma crítica comumente feita à teoria dos traços:',
+    alts:['considerar demais a situação e os liderados.','defender que qualquer pessoa pode ser treinada para liderar.','desconsiderar a influência da situação na eficácia do líder.','focar apenas no comportamento observável do líder.','propor uma grade com cinco estilos de liderança.'], c:2,
+    notas:['É o contrário: a teoria ignora a situação e os liderados.','A teoria supõe que o líder nasce pronto, e não que pode ser formado.','Correta: ela não considera que o contexto muda a eficácia do líder.','O foco no comportamento é das teorias comportamentais.','A grade com estilos é o grid gerencial.'],
+    com:'O mesmo líder pode ir bem em uma situação e mal em outra. É por isso que vieram as abordagens comportamentais e situacionais.' },
+  { id:'tracos-3', tipo:'Associação', trecho:null,
+    en:'Assinale a alternativa que associa corretamente a abordagem de liderança ao seu foco principal.',
+    alts:['Traços: o que o líder faz; comportamental: quem o líder é.','Traços: quem o líder é; comportamental: o que o líder faz; situacional: o contexto.','Situacional: características inatas do líder.','Comportamental: maturidade dos liderados.','Traços: troca de recompensas entre líder e liderado.'], c:1,
+    notas:['A ordem está invertida.','Correta: é a evolução clássica das abordagens.','Características inatas são o foco da teoria dos traços.','Maturidade dos liderados é tema da liderança situacional.','Troca de recompensas é a liderança transacional.'],
+    com:'Traços → comportamentais → situacionais (contingenciais): essa é a sequência histórica mais cobrada.' } ] },
+
+{ id:'estilos', titulo:'Autocrático, democrático e liberal',
+  exp:'<p>Os estudos de Kurt Lewin, com White e Lippitt, descreveram três estilos de liderança:</p><ul><li><b>Autocrático</b>: o líder decide sozinho, define tarefas e métodos e fiscaliza. Tende a gerar volume de produção com o líder presente, mas também tensão e dependência.</li><li><b>Democrático</b> (participativo): o grupo debate e decide com a orientação do líder. Tende a gerar comprometimento e trabalho de boa qualidade.</li><li><b>Liberal</b> (<i>laissez-faire</i>): o líder participa pouco e o grupo tem total liberdade. Tende a gerar desorganização e baixa produtividade.</li></ul><p>Na prática, um líder pode usar os três estilos, conforme a tarefa, a situação e as pessoas.</p>',
+  con:['autocrático','democrático','liberal','laissez-faire','participação'],
+  ex:[['“Eu decidi a escala, e vocês cumprem.”','autocrático'],['Reunião para a equipe escolher o fluxo de trabalho.','democrático'],['“Façam como acharem melhor.”','liberal']],
+  at:'Liberal não é o mesmo que democrático: no liberal, o líder praticamente não participa das decisões. Em emergências, o estilo autocrático pode ser o mais adequado.',
+  qs:[
+  { id:'estilos', tipo:'Situação', trecho:'Diante de uma mudança no fluxo de atendimento, o chefe reuniu a equipe, apresentou as opções, ouviu sugestões e conduziu a decisão em conjunto.',
+    en:'O estilo de liderança adotado foi o:',
+    alts:['autocrático.','liberal.','democrático.','laissez-faire.','coercitivo.'], c:2,
+    notas:['No autocrático, o chefe decidiria sozinho.','No liberal, o chefe deixaria o grupo decidir sem participar.','Correta: o grupo participa da decisão com a orientação do líder.','Laissez-faire é o mesmo que liberal.','“Coercitivo” é uma base de poder, não um dos três estilos.'],
+    com:'Ouvir a equipe e decidir junto, com o líder conduzindo o processo, é a marca do estilo democrático.' },
+  { id:'estilos-2', tipo:'Conceito', trecho:null,
+    en:'Sobre a liderança liberal (laissez-faire), é correto afirmar que',
+    alts:['o líder centraliza as decisões e fiscaliza de perto.','o grupo debate e decide com a orientação ativa do líder.','foi o estilo que, nos estudos de Lewin, gerou o melhor desempenho.','o líder participa minimamente, e o grupo tem total liberdade para decidir.','é sinônimo de liderança democrática.'], c:3,
+    notas:['Isso descreve o estilo autocrático.','Isso descreve o estilo democrático.','O liberal teve os piores resultados nos estudos.','Correta: é a definição do estilo liberal.','No democrático, o líder orienta ativamente.'],
+    com:'No estilo liberal, a liberdade é total e a participação do líder é mínima. Isso costuma gerar desorganização.' },
+  { id:'estilos-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações sobre os estilos de liderança.',
+    itens:['No estilo autocrático, o líder fixa as diretrizes sem participação do grupo.','No estilo democrático, as decisões são debatidas pelo grupo.','O estilo liberal é sempre o mais indicado, por estimular a autonomia.','Um mesmo líder pode usar estilos diferentes conforme a situação.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1 e 3.','2 e 3.','3 e 4.','1, 3 e 4.','1, 2 e 4.'], c:4,
+    notas:['A 3 está errada, e faltam a 2 e a 4.','A 3 está errada.','A 3 está errada.','A 3 está errada, e falta a 2.','Correta: só a afirmação 3 está errada.'],
+    com:'1) Certo. 2) Certo. 3) Errado: nenhum estilo é sempre o melhor, e o liberal teve os piores resultados nos estudos. 4) Certo.' } ] },
+
+{ id:'ohio', titulo:'Estudos de Ohio e Michigan',
+  exp:'<p>As teorias comportamentais procuraram identificar o que os líderes eficazes <b>fazem</b>. Dois estudos se destacaram:</p><ul><li><b>Universidade Estadual de Ohio</b>: duas dimensões independentes. <b>Estrutura de iniciação</b>: definir tarefas, papéis e prazos. <b>Consideração</b>: confiança, respeito e atenção aos sentimentos da equipe. Um líder pode ser alto nas duas.</li><li><b>Universidade de Michigan</b>: líderes <b>orientados para a produção</b> (ênfase na tarefa) e <b>orientados para as pessoas</b> (ênfase nas relações). Os resultados favoreceram os orientados para as pessoas.</li></ul><p>Essas duas dimensões, tarefa e pessoas, inspiraram o grid gerencial de Blake e Mouton.</p>',
+  con:['estrutura de iniciação','consideração','orientação para a produção','orientação para as pessoas','teorias comportamentais'],
+  ex:[['Define prazos e distribui tarefas com clareza.','estrutura de iniciação'],['Ouve a equipe e se preocupa com o bem-estar.','consideração'],['Foco total em metas e produção.','orientado para a produção']],
+  at:'Em Ohio, as dimensões são independentes: o líder pode ser alto ou baixo em cada uma. Michigan comparou duas orientações e associou melhores resultados à orientação para as pessoas.',
+  qs:[
+  { id:'ohio', tipo:'Conceito', trecho:null,
+    en:'Nos estudos da Universidade Estadual de Ohio, as duas dimensões do comportamento do líder foram denominadas:',
+    alts:['realização e afiliação.','estrutura de iniciação e consideração.','tarefa e maturidade.','transação e transformação.','autocracia e democracia.'], c:1,
+    notas:['Realização e afiliação são necessidades de McClelland.','Correta: são as dimensões de Ohio.','Maturidade é tema da liderança situacional.','Transacional e transformacional são abordagens mais recentes.','Autocracia e democracia vêm dos estudos de Lewin.'],
+    com:'Estrutura de iniciação = foco na tarefa. Consideração = foco nas relações. As duas são independentes.' },
+  { id:'ohio-2', tipo:'Situação', trecho:'A coordenadora define com clareza as tarefas e os prazos de cada servidor e, ao mesmo tempo, demonstra confiança, respeito e atenção ao bem-estar da equipe.',
+    en:'Segundo os estudos de Ohio, essa coordenadora apresenta:',
+    alts:['alta estrutura de iniciação e baixa consideração.','baixa estrutura de iniciação e alta consideração.','alta estrutura de iniciação e alta consideração.','baixa estrutura de iniciação e baixa consideração.','estilo liberal.'], c:2,
+    notas:['Ela também demonstra alta consideração.','Ela também define tarefas e prazos com clareza.','Correta: ela é alta nas duas dimensões.','Ela é alta nas duas dimensões.','Ela participa ativamente, o oposto do estilo liberal.'],
+    com:'Como as dimensões são independentes, um líder pode ser alto nas duas ao mesmo tempo, que é o caso da coordenadora.' },
+  { id:'ohio-3', tipo:'Conceito', trecho:null,
+    en:'Sobre os estudos da Universidade de Michigan, é correto afirmar que',
+    alts:['identificaram líderes orientados para a produção e líderes orientados para as pessoas.','concluíram que a liderança depende apenas de traços inatos.','propuseram cinco estilos dispostos em uma grade 9 × 9.','relacionaram o estilo à maturidade dos liderados.','defendem que o líder deve se basear em recompensas e punições.'], c:0,
+    notas:['Correta: são as duas orientações descritas em Michigan.','É um estudo comportamental, não de traços.','A grade 9 × 9 é o grid de Blake e Mouton.','Maturidade é tema de Hersey e Blanchard.','Recompensas por desempenho lembram a liderança transacional.'],
+    com:'Michigan comparou a orientação para a produção com a orientação para as pessoas e encontrou melhores resultados nesta última.' } ] },
+
+{ id:'grid', titulo:'Grid gerencial (Blake e Mouton)',
+  exp:'<p>Robert Blake e Jane Mouton cruzaram duas dimensões em uma grade de 9 × 9: <b>preocupação com a produção</b> (eixo horizontal) e <b>preocupação com as pessoas</b> (eixo vertical). Cinco estilos se destacam:</p><ul><li><b>1.1 – Empobrecido</b>: pouca preocupação com ambos.</li><li><b>9.1 – Tarefa</b> (autoridade-obediência): máxima produção, pouca atenção às pessoas.</li><li><b>1.9 – Clube de campo</b>: máxima atenção às pessoas, pouca à produção.</li><li><b>5.5 – Meio-termo</b>: equilíbrio moderado entre os dois.</li><li><b>9.9 – Equipe</b>: alta preocupação com a produção e com as pessoas, considerado o estilo ideal pelos autores.</li></ul>',
+  con:['preocupação com a produção','preocupação com as pessoas','1.1','9.1','1.9','5.5','9.9'],
+  ex:[['Cobra resultados e ignora o clima da equipe.','9.1'],['Prioriza o bom ambiente, mesmo com atrasos.','1.9'],['Busca resultados altos com a equipe engajada.','9.9']],
+  at:'O primeiro número é a produção e o segundo, as pessoas. 9.1 é tarefa; 1.9 é clube de campo. Inverter os números é a pegadinha mais comum.',
+  qs:[
+  { id:'grid', tipo:'Conceito', trecho:null,
+    en:'No grid gerencial de Blake e Mouton, o estilo 9.9 corresponde à liderança:',
+    alts:['empobrecida.','de clube de campo.','de meio-termo.','orientada apenas para a tarefa.','de equipe, com alta preocupação com a produção e com as pessoas.'], c:4,
+    notas:['Empobrecido é o 1.1.','Clube de campo é o 1.9.','Meio-termo é o 5.5.','Orientado para a tarefa é o 9.1.','Correta: 9.9 é o estilo de equipe, considerado ideal pelos autores.'],
+    com:'Os cinco estilos principais: 1.1 empobrecido, 9.1 tarefa, 1.9 clube de campo, 5.5 meio-termo e 9.9 equipe.' },
+  { id:'grid-2', tipo:'Situação', trecho:'Um gerente se preocupa em manter um clima agradável e evita qualquer conflito, mesmo que isso faça os prazos atrasarem e os resultados caírem.',
+    en:'No grid gerencial, esse estilo corresponde à posição:',
+    alts:['9.1.','1.9.','5.5.','9.9.','1.1.'], c:1,
+    notas:['9.1 é o oposto: muita produção e pouca atenção às pessoas.','Correta: muita preocupação com as pessoas e pouca com a produção.','5.5 é equilíbrio moderado.','9.9 é alto nos dois.','1.1 é baixo nos dois.'],
+    com:'Primeiro número: produção (baixa, 1). Segundo número: pessoas (alta, 9). Resultado: 1.9, o clube de campo.' },
+  { id:'grid-3', tipo:'Conceito', trecho:null,
+    en:'Sobre o grid gerencial, é correto afirmar que',
+    alts:['combina a preocupação com a produção e a preocupação com as pessoas em uma grade 9 × 9.','classifica os liderados conforme sua maturidade.','considera o estilo 5.5 o mais eficaz em qualquer situação.','se baseia nos traços inatos do líder.','descreve o estilo 1.1 como o ideal, por evitar conflitos.'], c:0,
+    notas:['Correta: são as duas dimensões do grid.','Maturidade é tema de Hersey e Blanchard.','Para os autores, o ideal é o 9.9.','O grid é comportamental, não de traços.','O 1.1 é o estilo empobrecido.'],
+    com:'O grid é uma abordagem comportamental que posiciona o estilo do líder em duas dimensões e aponta o 9.9 como ideal.' } ] },
+
+{ id:'continuum', titulo:'Continuum de Tannenbaum e Schmidt',
+  exp:'<p>Robert Tannenbaum e Warren Schmidt representaram a liderança como uma <b>linha contínua</b>, o continuum. Em uma ponta está a <b>liderança centrada no chefe</b>, com uso intenso da autoridade; na outra, a <b>liderança centrada nos subordinados</b>, com ampla liberdade.</p><p>Ao longo da linha, o líder vai de “toma a decisão e comunica” até “permite que o grupo decida dentro de limites”. A escolha do ponto depende de <b>três forças</b>:</p><ul><li>forças no <b>gerente</b>: valores, confiança na equipe;</li><li>forças nos <b>subordinados</b>: experiência, interesse, preparo;</li><li>forças na <b>situação</b>: tipo de organização, problema, pressão do tempo.</li></ul>',
+  con:['centrado no chefe','centrado nos subordinados','forças no gerente','forças nos subordinados','forças na situação'],
+  ex:[['“Eu decido e informo a equipe.”','extremo centrado no chefe'],['“Apresento o problema e decidimos juntos.”','ponto intermediário'],['“Vocês decidem dentro destes limites.”','centrado nos subordinados']],
+  at:'Não são apenas três estilos fixos: é uma escala contínua. E a escolha depende de forças no gerente, nos subordinados e na situação.',
+  qs:[
+  { id:'continuum', tipo:'Conceito', trecho:null,
+    en:'O modelo de Tannenbaum e Schmidt representa a liderança como',
+    alts:['uma grade 9 × 9 entre tarefa e pessoas.','um conjunto de traços inatos.','uma troca de recompensas por desempenho.','uma escala de maturidade dos liderados.','um continuum que vai da liderança centrada no chefe à centrada nos subordinados.'], c:4,
+    notas:['Essa é a grade de Blake e Mouton.','Essa é a teoria dos traços.','Essa é a liderança transacional.','Maturidade é tema de Hersey e Blanchard.','Correta: é a ideia central do continuum.'],
+    com:'Quanto mais perto do chefe, maior o uso da autoridade; quanto mais perto dos subordinados, maior a liberdade da equipe.' },
+  { id:'continuum-2', tipo:'Conceito', trecho:null,
+    en:'Segundo Tannenbaum e Schmidt, a escolha do padrão de liderança depende de forças:',
+    alts:['higiênicas e motivacionais.','de existência, relacionamento e crescimento.','de expectativa, instrumentalidade e valência.','no gerente, nos subordinados e na situação.','legítimas, coercitivas e de recompensa.'], c:3,
+    notas:['São fatores de Herzberg.','São necessidades da teoria ERC.','São componentes da teoria de Vroom.','Correta: são as três forças do modelo.','São bases de poder de French e Raven.'],
+    com:'O líder escolhe o ponto do continuum olhando para si mesmo, para a equipe e para o contexto.' },
+  { id:'continuum-3', tipo:'Situação', trecho:'Diante de um problema urgente, uma diretora decide sozinha a solução e apenas comunica a decisão à equipe.',
+    en:'No continuum de Tannenbaum e Schmidt, a conduta da diretora se aproxima da:',
+    alts:['liderança centrada no chefe.','liderança centrada nos subordinados.','liderança liberal.','posição 1.9 do grid gerencial.','liderança transformacional.'], c:0,
+    notas:['Correta: decidir sozinho e comunicar fica no extremo centrado no chefe.','A equipe não participou da decisão.','No estilo liberal, o grupo decidiria.','O 1.9 é o clube de campo, focado em pessoas.','A transformacional envolve inspiração e visão, não aparece no caso.'],
+    com:'A pressão do tempo (força na situação) pode levar o líder para o extremo centrado no chefe.' } ] },
+
+{ id:'fiedler', titulo:'Modelo contingencial de Fiedler',
+  exp:'<p>Fred Fiedler foi um dos primeiros a defender que <b>não existe um estilo único</b>: a eficácia depende do ajuste entre o estilo do líder e a situação. Para ele, o estilo é <b>relativamente fixo</b> e é medido pelo questionário do <b>colega de trabalho menos preferido</b> (LPC):</p><ul><li>LPC baixo: líder <b>orientado para a tarefa</b>.</li><li>LPC alto: líder <b>orientado para o relacionamento</b>.</li></ul><p>A <b>favorabilidade da situação</b> depende de três fatores: <b>relação líder-membros</b>, <b>estrutura da tarefa</b> e <b>poder da posição</b>. Os líderes orientados para a tarefa vão melhor em situações muito favoráveis ou muito desfavoráveis; os orientados para o relacionamento, em situações intermediárias.</p><p>Como o estilo não muda com facilidade, Fiedler sugere <b>mudar a situação ou trocar o líder</b>.</p>',
+  con:['LPC','orientação para a tarefa','orientação para o relacionamento','relação líder-membros','estrutura da tarefa','poder da posição'],
+  ex:[['Equipe unida, tarefa clara e chefe com poder formal.','situação muito favorável'],['Tarefa mal definida e grupo dividido.','situação desfavorável'],['Trocar o líder do setor para ajustar o estilo.','proposta de Fiedler']],
+  at:'Diferença central para Hersey e Blanchard: em Fiedler, o estilo do líder é fixo; na liderança situacional, o líder adapta o estilo.',
+  qs:[
+  { id:'fiedler', tipo:'Conceito', trecho:null,
+    en:'No modelo contingencial de Fiedler, a favorabilidade da situação é determinada por:',
+    alts:['maturidade, competência e motivação dos liderados.','expectativa, instrumentalidade e valência.','preocupação com a produção e com as pessoas.','estrutura de iniciação e consideração.','relação líder-membros, estrutura da tarefa e poder da posição.'], c:4,
+    notas:['Maturidade é tema de Hersey e Blanchard.','São componentes da teoria de Vroom.','São as dimensões do grid gerencial.','São as dimensões dos estudos de Ohio.','Correta: são os três fatores de Fiedler.'],
+    com:'Quanto melhor a relação com a equipe, mais estruturada a tarefa e maior o poder da posição, mais favorável é a situação.' },
+  { id:'fiedler-2', tipo:'Conceito', trecho:null,
+    en:'Sobre o modelo de Fiedler, é correto afirmar que',
+    alts:['o líder deve adaptar facilmente seu estilo a cada situação.','o estilo do líder é considerado relativamente fixo, e por isso se recomenda ajustar a situação ou trocar o líder.','existe um estilo ideal, válido para todas as situações.','o estilo é definido pela maturidade dos liderados.','é uma teoria de traços, pois ignora a situação.'], c:1,
+    notas:['Para Fiedler, o estilo não muda com facilidade.','Correta: é a consequência prática do modelo.','O modelo é contingencial: depende da situação.','Maturidade é tema de Hersey e Blanchard.','O modelo considera a situação; é contingencial.'],
+    com:'Fiedler é contingencial, mas com estilo fixo. Por isso a solução é encaixar o líder certo na situação certa.' },
+  { id:'fiedler-3', tipo:'Afirmativas', trecho:null,
+    en:'Analise as afirmações sobre o modelo de Fiedler.',
+    itens:['O questionário LPC é usado para identificar o estilo do líder.','Líderes orientados para a tarefa tendem a ir melhor em situações muito favoráveis ou muito desfavoráveis.','Para Fiedler, o líder deve variar o estilo conforme a maturidade da equipe.','O poder da posição é um dos fatores da favorabilidade da situação.'],
+    fecho:'Estão corretas, apenas:',
+    alts:['1, 2 e 4.','1 e 3.','2 e 3.','2, 3 e 4.','3 e 4.'], c:0,
+    notas:['Correta: só a afirmação 3 está errada.','A 3 está errada, e faltam a 2 e a 4.','A 3 está errada.','A 3 está errada, e falta a 1.','A 3 está errada.'],
+    com:'1) Certo. 2) Certo. 3) Errado: variar o estilo conforme a maturidade é ideia de Hersey e Blanchard. 4) Certo.' } ] },
+
+{ id:'situacional', titulo:'Liderança situacional (Hersey e Blanchard)',
+  exp:'<p>Paul Hersey e Ken Blanchard propuseram que o líder deve <b>adaptar o estilo</b> à <b>maturidade</b> (prontidão) dos liderados para uma tarefa específica. A maturidade combina <b>capacidade</b> (competência) e <b>disposição</b> (motivação e confiança).</p><ul><li><b>M1</b>: não tem capacidade e não tem disposição ou está inseguro → <b>Determinar</b> (E1): muita orientação para a tarefa, pouco relacionamento.</li><li><b>M2</b>: não tem capacidade, mas tem disposição → <b>Persuadir</b> (E2): muita tarefa e muito relacionamento.</li><li><b>M3</b>: tem capacidade, mas pouca disposição ou insegurança → <b>Compartilhar</b> (E3): pouca tarefa e muito relacionamento.</li><li><b>M4</b>: tem capacidade e disposição → <b>Delegar</b> (E4): pouca tarefa e pouco relacionamento.</li></ul>',
+  con:['maturidade','prontidão','determinar','persuadir','compartilhar','delegar'],
+  ex:[['Servidor novo e inseguro na função.','determinar (E1)'],['Servidor motivado, ainda aprendendo.','persuadir (E2)'],['Servidor experiente e comprometido.','delegar (E4)']],
+  at:'Quanto maior a maturidade, menor a necessidade de direção na tarefa. Na M3 (capaz, mas pouco disposto), o foco é o apoio e a participação, e não mais instruções.',
+  qs:[
+  { id:'situacional', tipo:'Situação', trecho:'Uma servidora recém-empossada está muito motivada, mas ainda não domina os procedimentos do setor.',
+    en:'Segundo a liderança situacional de Hersey e Blanchard, o estilo mais indicado para a chefia é:',
+    alts:['delegar.','compartilhar.','persuadir (orientar e apoiar).','liberal.','empobrecido.'], c:2,
+    notas:['Delegar é para quem tem capacidade e disposição.','Compartilhar é para quem tem capacidade, mas pouca disposição.','Correta: ela tem disposição, mas não capacidade (M2).','Liberal é um estilo dos estudos de Lewin.','Empobrecido é o 1.1 do grid gerencial.'],
+    com:'M2 (quer, mas ainda não sabe): o líder orienta a tarefa e também dá apoio, explicando o porquê das decisões.' },
+  { id:'situacional-2', tipo:'Conceito', trecho:null,
+    en:'Na liderança situacional, o estilo “delegar” é indicado para liderados com:',
+    alts:['baixa capacidade e baixa disposição.','baixa capacidade e alta disposição.','alta capacidade e baixa disposição.','qualquer nível de maturidade.','alta capacidade e alta disposição.'], c:4,
+    notas:['Para esse caso, o estilo é determinar.','Para esse caso, o estilo é persuadir.','Para esse caso, o estilo é compartilhar.','O estilo depende da maturidade.','Correta: maturidade alta (M4) pede delegação.'],
+    com:'Com capacidade e disposição altas, o liderado precisa de pouca orientação e pouco apoio: o líder delega.' },
+  { id:'situacional-3', tipo:'Conceito', trecho:null,
+    en:'Sobre o modelo de Hersey e Blanchard, é correto afirmar que',
+    alts:['o estilo do líder é fixo, e a situação é que deve mudar.','o líder deve ajustar o comportamento de tarefa e de relacionamento à maturidade dos liderados.','a maturidade é uma característica permanente do liderado, independente da tarefa.','propõe que o líder use sempre o estilo 9.9.','baseia-se na troca de recompensas, como a liderança transacional.'], c:1,
+    notas:['Essa é a visão de Fiedler.','Correta: é a essência da liderança situacional.','A maturidade é avaliada em relação a cada tarefa.','O 9.9 é do grid gerencial.','O modelo não trata de troca de recompensas.'],
+    com:'A mesma pessoa pode estar em M4 em uma tarefa e em M1 em outra. O líder ajusta o estilo para cada caso.' } ] },
+
+{ id:'caminho', titulo:'Caminho-meta (House)',
+  exp:'<p>Robert House propôs que o papel do líder é <b>ajudar os liderados a alcançar suas metas</b>: esclarecer o caminho, remover obstáculos e tornar as recompensas mais atraentes. A teoria se baseia na <b>teoria da expectância</b>, de Vroom.</p><p>House descreveu quatro comportamentos de liderança:</p><ul><li><b>Diretivo</b>: diz o que fazer e como fazer.</li><li><b>Apoiador</b>: é amigável e se preocupa com o bem-estar da equipe.</li><li><b>Participativo</b>: consulta a equipe antes de decidir.</li><li><b>Orientado para a realização</b>: define metas desafiadoras e confia na capacidade da equipe.</li></ul><p>O comportamento adequado depende das características dos liderados e do ambiente: tarefa, autoridade formal e grupo de trabalho.</p>',
+  con:['caminho','meta','diretivo','apoiador','participativo','orientado para a realização','expectância'],
+  ex:[['Explicar passo a passo uma tarefa nova e confusa.','diretivo'],['Apoiar a equipe em uma rotina estressante.','apoiador'],['Propor metas ousadas a uma equipe experiente.','orientado para a realização']],
+  at:'A teoria caminho-meta é contingencial e o líder pode variar o estilo, ao contrário de Fiedler. Sua base é a teoria da expectância.',
+  qs:[
+  { id:'caminho', tipo:'Conceito', trecho:null,
+    en:'A teoria do caminho-meta, de House, baseia-se principalmente na:',
+    alts:['hierarquia das necessidades, de Maslow.','teoria dos dois fatores, de Herzberg.','teoria da equidade, de Adams.','teoria da expectância, de Vroom.','teoria dos traços.'], c:3,
+    notas:['A base não é a hierarquia de necessidades.','A base não são os dois fatores.','A base não é a comparação social.','Correta: o líder atua sobre expectativas e recompensas, como em Vroom.','A teoria é contingencial, não de traços.'],
+    com:'Ao esclarecer o caminho e tornar as recompensas atraentes, o líder aumenta a expectativa, a instrumentalidade e a valência dos liderados.' },
+  { id:'caminho-2', tipo:'Situação', trecho:'Uma equipe recebeu uma tarefa nova, complexa e pouco estruturada. A chefe passou a explicar em detalhes o que fazer, como fazer e em que prazo.',
+    en:'Na teoria do caminho-meta, esse comportamento é classificado como:',
+    alts:['apoiador.','participativo.','diretivo.','orientado para a realização.','liberal.'], c:2,
+    notas:['O apoiador foca no bem-estar, não em instruções.','O participativo consulta a equipe antes de decidir.','Correta: dizer o que, como e quando fazer é o comportamento diretivo.','O orientado para a realização define metas desafiadoras e dá autonomia.','“Liberal” é um estilo de Lewin, não um comportamento de House.'],
+    com:'Em tarefas ambíguas e pouco estruturadas, o comportamento diretivo ajuda a esclarecer o caminho até a meta.' },
+  { id:'caminho-3', tipo:'Conceito', trecho:null,
+    en:'Sobre a teoria do caminho-meta, é correto afirmar que',
+    alts:['o líder deve esclarecer o caminho e remover obstáculos para que os liderados alcancem suas metas.','o estilo do líder é fixo e medido pelo questionário LPC.','propõe apenas dois estilos: autocrático e democrático.','considera que a eficácia do líder independe das características dos liderados.','classifica os líderes em uma grade 9 × 9.'], c:0,
+    notas:['Correta: é a ideia central da teoria.','LPC e estilo fixo são de Fiedler.','House descreve quatro comportamentos.','As características dos liderados influenciam o comportamento adequado.','A grade 9 × 9 é o grid gerencial.'],
+    com:'House vê o líder como facilitador: ele abre o caminho até a meta e ajusta o comportamento conforme a equipe e o ambiente.' } ] },
+
+{ id:'transformacional', titulo:'Transacional e transformacional',
+  exp:'<p>As abordagens mais recentes, a partir de James MacGregor Burns e Bernard Bass, distinguem dois tipos de liderança:</p><ul><li><b>Transacional</b>: baseada em <b>trocas</b>. O líder define metas e papéis e oferece recompensas pelo desempenho, ou corrige desvios. Funciona bem para manter a rotina e os resultados combinados.</li><li><b>Transformacional</b>: o líder <b>inspira</b> os liderados a ir além dos próprios interesses em favor do grupo. Seus componentes são a <b>influência idealizada</b> (carisma), a <b>motivação inspiradora</b>, o <b>estímulo intelectual</b> e a <b>consideração individualizada</b>.</li></ul><p>As duas se complementam: a transformacional amplia os efeitos da transacional. Outra abordagem cobrada é a <b>liderança servidora</b>, de Robert Greenleaf, em que o líder coloca as necessidades da equipe em primeiro lugar.</p>',
+  con:['transacional','transformacional','carisma','motivação inspiradora','estímulo intelectual','consideração individualizada','liderança servidora'],
+  ex:[['Bônus para quem atingir a meta do mês.','transacional'],['Inspirar a equipe com uma visão de futuro do órgão.','transformacional'],['Incentivar novas ideias e questionar o jeito antigo de fazer.','estímulo intelectual']],
+  at:'Transacional = troca (recompensa por desempenho). Transformacional = inspiração e mudança. Elas não são opostas: a transformacional amplia os efeitos da transacional.',
+  qs:[
+  { id:'transformacional', tipo:'Conceito', trecho:null,
+    en:'A liderança transacional caracteriza-se por',
+    alts:['inspirar os liderados a superar os próprios interesses em nome de uma visão.','estimular o questionamento de práticas e a criatividade.','basear a relação com os liderados na troca de recompensas por desempenho.','colocar as necessidades da equipe acima das do líder, como na liderança servidora.','depender exclusivamente de traços inatos de carisma.'], c:2,
+    notas:['Isso descreve a liderança transformacional.','Estímulo intelectual é componente da transformacional.','Correta: a transacional se baseia em trocas.','Isso descreve a liderança servidora.','A transacional não depende de carisma.'],
+    com:'Na transacional, o acordo é claro: desempenho em troca de recompensa, com correção quando há desvios.' },
+  { id:'transformacional-2', tipo:'Situação', trecho:'Um novo diretor apresentou uma visão inspiradora para o futuro do órgão, incentivou a equipe a propor soluções criativas e passou a acompanhar o desenvolvimento de cada servidor.',
+    en:'As características descritas são típicas da liderança:',
+    alts:['transacional.','liberal.','empobrecida (1.1).','transformacional.','autocrática.'], c:3,
+    notas:['Não há troca de recompensas no caso.','O diretor participa ativamente.','O 1.1 tem pouca preocupação com produção e com pessoas.','Correta: visão inspiradora, estímulo intelectual e consideração individualizada.','Ele envolve a equipe em vez de centralizar.'],
+    com:'Visão inspiradora (motivação inspiradora), novas ideias (estímulo intelectual) e atenção a cada servidor (consideração individualizada) são componentes da liderança transformacional.' },
+  { id:'transformacional-3', tipo:'Exceção', trecho:null,
+    en:'São componentes da liderança transformacional, EXCETO:',
+    alts:['influência idealizada.','motivação inspiradora.','estímulo intelectual.','consideração individualizada.','recompensa contingente ao desempenho.'], c:4,
+    notas:['Componente da transformacional (carisma).','Componente da transformacional.','Componente da transformacional.','Componente da transformacional.','Correta (é a exceção): recompensa contingente é típica da liderança transacional.'],
+    com:'Os quatro componentes da transformacional: influência idealizada, motivação inspiradora, estímulo intelectual e consideração individualizada.' } ] }
+];
+
+const CFG = {"id": "lideranca", "name": "Liderança", "key": "lideranca-fade-v1", "h1": "Teorias da liderança", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": null, "about": "São 30 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Liderança faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
+const SUBJ = [{ id:'conectivos', href:'index.html', name:'Conectivos', icon:'coesao' }, { id:'motivacao', href:'motivacao.html', name:'Motivação', icon:'motivacao' }, { id:'lideranca', href:'lideranca.html', name:'Liderança', icon:'lideranca' }];
+const ICONS = {
+  home:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  prova:'<path d="M9 4h6v3H9z"/><path d="M8 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/>',
+  coesao:'<path d="M10 14a4 4 0 0 1 0-5.6l2.8-2.8a4 4 0 0 1 5.6 5.6L17 12.6"/><path d="M14 10a4 4 0 0 1 0 5.6l-2.8 2.8a4 4 0 0 1-5.6-5.6L7 11.4"/>',
+  aditivas:'<path d="M12 5v14M5 12h14"/>',
+  adversativas:'<path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/>',
+  pois:'<circle cx="12" cy="7" r="1.8" fill="currentColor" stroke="none"/><circle cx="7" cy="16" r="1.8" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="1.8" fill="currentColor" stroke="none"/>',
+  causais:'<circle cx="6" cy="12" r="2.5"/><path d="M10 12h9.5M16 8.5l3.5 3.5-3.5 3.5"/>',
+  concessivas:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 1-4 0"/>',
+  condicionais:'<path d="M12 21v-7M12 14 6 5M12 14l6-9"/><circle cx="6" cy="5" r="1.2"/><circle cx="18" cy="5" r="1.2"/>',
+  consecutivas:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  temporais:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  comparativas:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  polissemicos:'<path d="m12 4-9 5 9 5 9-5z"/><path d="m3 14 9 5 9-5"/>',
+  pontuacao:'<circle cx="12" cy="9.5" r="2.5" fill="currentColor"/><path d="M14.4 10c0 4.5-2 7-5 8"/>',
+  relativos:'<path d="M9 13 4 8l5-5"/><path d="M4 8h10a6 6 0 0 1 0 12h-3"/>',
+  operadores:'<path d="M5 20v-4M10 20v-8M15 20v-11M20 20V5"/>',
+  'motivacao':'<path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 9 9 9 6c1.5 1 2.5 2.2 3 4 1-2 0-4.5 0-7z"/>',
+  'lideranca':'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  'mot-conceitos':'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  'maslow':'<path d="M12 3 2.5 20h19z"/><path d="M6.4 13h11.2M9 8.5h6"/>',
+  'alderfer':'<circle cx="12" cy="6.5" r="3"/><circle cx="6.5" cy="16" r="3"/><circle cx="17.5" cy="16" r="3"/>',
+  'herzberg':'<path d="M7 20V9M17 20V4M4 20h16"/><path d="M5 9h4M15 4h4"/>',
+  'mcgregor':'<path d="m3 6 6 8M9 6l-6 8"/><path d="m14 6 3.5 4.5L21 6M17.5 10.5V18"/>',
+  'mcclelland':'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>',
+  'vroom':'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',
+  'adams':'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  'locke':'<circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="3"/><path d="m11 13 8-8M16 5h3v3"/>',
+  'skinner':'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+  'lid-conceitos':'<path d="m3 8 4 4 5-7 5 7 4-4-2 11H5z"/>',
+  'tracos':'<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+  'estilos':'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/>',
+  'ohio':'<path d="M4 4v16h16"/><path d="m8 15 4-4 3 3 4-6"/>',
+  'grid':'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
+  'continuum':'<path d="M3 12h18M3 8v8M21 8v8"/><circle cx="14" cy="12" r="3"/>',
+  'fiedler':'<path d="M4 7h10M18 7h2M4 17h6M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/>',
+  'situacional':'<path d="M4 20h4v-4h4v-4h4V8h4"/>',
+  'caminho':'<path d="M4 20c5 0 3-8 8-8s3-8 8-8"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/>',
+  'transformacional':'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'
+};
+const ico = (k, s = 20) => '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>';
+
+const L = 'ABCDE', K = CFG.key, NT = T.length, PTS = 10;
+const Q = [], QI = {};
+T.forEach((t, ti) => t.qs.forEach((q, k) => { q.ti = ti; q.k = k; QI[q.id] = q; Q.push(q); }));
+const NQ = Q.length;
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const strip = h => String(h || '').replace(/<[^>]+>/g, '');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+Q.forEach(q => {
+  const t = T[q.ti];
+  q.hay = norm([t.titulo, t.con.join(' '), q.en, q.trecho, (q.texto || []).join(' '), (q.itens || []).join(' '), q.alts.join(' ')].map(strip).join(' '));
+  const en = norm(strip(q.en));
+  q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
+});
+
+let st = { ans:{}, prova:null, provas:0 };
+const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'' };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
+const load = () => { try { const d = JSON.parse(localStorage.getItem(K)); if (d && typeof d === 'object') return d; } catch (e) {} return null; };
+let qObs = null, viewClick = null;
+
+function normalize(s){
+  const ans = {};
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  let p = s.prova || null;
+  if (p && Array.isArray(p.order)) {
+    if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id);
+    p.order = p.order.filter(id => QI[id]);
+    if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+  } else p = null;
+  const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
+  return { ans, prova:p, provas };
+}
+
+const stats = () => {
+  const feitas = Q.filter(q => st.ans[q.id] !== undefined).length;
+  const certas = Q.filter(q => st.ans[q.id] === q.c).length;
+  return { feitas, certas, pts:certas * PTS };
+};
+const nextTopic = () => { const i = T.findIndex(t => t.qs.some(q => st.ans[q.id] === undefined)); return i < 0 ? 0 : i; };
+
+/* ---------- moldura: topo, lateral, coluna de progresso ---------- */
+function drawTop(){ $('#pts span').textContent = stats().pts + ' pts'; }
+
+function drawSide(active){
+  $('#side').innerHTML = '<p class="sl sl0">Matérias</p>' + SUBJ.map(s => '<a class="si' + (s.id === CFG.id ? ' cur' : '') + '" href="' + s.href + '">' + ico(s.icon) + '<span>' + s.name + '</span></a>').join('') + '<p class="sl">' + CFG.name + '</p>' +
+    '<a class="si' + (active === 'home' ? ' on' : '') + '" href="#">' + ico('home') + '<span>Todas as questões</span></a>' +
+    '<a class="si' + (active === 'prova' ? ' on' : '') + '" href="#prova">' + ico('prova') + '<span>Modo prova</span></a>' +
+    '<p class="sl">Tópicos</p>' +
+    T.map((t, i) => '<a class="si' + (active === t.id ? ' on' : '') + '" href="#topico-' + (i + 1) + '">' + ico(t.id) + '<span>' + t.titulo + '</span></a>').join('');
+}
+
+function subjRow(){
+  return '<nav class="subjrow" aria-label="Matérias">' + SUBJ.map(s => '<a class="spill' + (s.id === CFG.id ? ' on' : '') + '" href="' + s.href + '">' + ico(s.icon, 16) + s.name + '</a>').join('') + '</nav>';
+}
+
+function chipRow(active){
+  return subjRow() + '<div class="chiprow" aria-label="Tópicos">' +
+    '<a class="tchip' + (active === 'home' ? ' on' : '') + '" href="#">' + ico('home', 17) + 'Todas</a>' +
+    T.map((t, i) => '<a class="tchip' + (active === t.id ? ' on' : '') + '" href="#topico-' + (i + 1) + '">' + ico(t.id, 17) + t.titulo + '</a>').join('') + '</div>';
+}
+
+const MISSOES = [
+  { t:'Primeira questão', d:() => 'Responda a qualquer questão do banco.', ok:s => s.feitas >= 1, a:['Responder agora', () => '#topico-1'] },
+  { t:'Tópico completo', d:() => 'Responda as três questões de um tópico.', ok:() => T.some(t => t.qs.every(q => st.ans[q.id] !== undefined)), a:['Continuar', () => '#topico-' + (nextTopic() + 1)] },
+  { t:'Dez acertos', d:s => 'Acerte 10 questões. Você tem ' + s.certas + '.', ok:s => s.certas >= 10, a:['Ver questões sem resposta', () => '#', 'none'] },
+  { t:'Modo prova', d:() => 'Entregue uma prova completa.', ok:() => st.provas >= 1, a:['Fazer prova', () => '#prova'] }
+];
+
+function drawAside(){
+  const s = stats(), pct = Math.round(s.feitas / NQ * 100), acc = s.feitas ? Math.round(s.certas / s.feitas * 100) : 0;
+  const R = 36, C = 2 * Math.PI * R;
+  let cur = MISSOES.findIndex(m => !m.ok(s));
+  $('#aside').innerHTML =
+    '<div class="box"><p class="boxt">Seu progresso</p><div class="prog"><div class="ring"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - s.feitas / NQ)).toFixed(1) + '" transform="rotate(-90 42 42)"/></svg><b>' + pct + '%</b></div>' +
+    '<p class="pl"><strong>' + s.feitas + ' de ' + NQ + ' respondidas</strong>' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + (s.feitas ? ' (' + acc + '%)' : '') + ' · ' + s.pts + ' pts</p></div></div>' +
+    '<div class="box"><p class="boxt">Missões</p><ol class="steps">' + MISSOES.map((m, i) => {
+      const done = m.ok(s), c = done ? 'done' : i === cur ? 'cur' : 'todo';
+      const act = c === 'cur' ? '<a class="pill" href="' + m.a[1]() + '"' + (m.a[2] ? ' data-f="' + m.a[2] + '"' : '') + '>' + m.a[0] + '</a>' : '';
+      return '<li class="' + c + '"><span class="sn">' + (done ? '✓' : i + 1) + '</span><div><b>' + m.t + '</b><span class="sd">' + m.d(s) + '</span>' + act + '</div></li>';
+    }).join('') + '</ol></div>' +
+    '<div class="box about"><p class="boxt">Sobre as questões</p><p>' + CFG.about + '</p><p>Cada acerto vale ' + PTS + ' pontos. Suas respostas ficam salvas só neste navegador.</p><button type="button" class="reset" id="reset">Apagar minhas respostas</button><div id="resetbox"></div></div>';
+}
+$('#aside').addEventListener('click', e => {
+  const f = e.target.closest('[data-f]');
+  if (f) { e.preventDefault(); ui.status = f.dataset.f; ui.topic = 'all'; if (location.hash.length > 1) location.hash = ''; else home(); return; }
+  if (e.target.closest('#reset')) { $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="pill" id="rsYes">Apagar</button><button type="button" class="opill" id="rsNo">Cancelar</button></div>'; return; }
+  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0 }; ui.open.clear(); save(); route(); return; }
+  if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
+});
+
+function refresh(){ drawTop(); drawAside(); }
+
+/* ---------- questões ---------- */
+function qBlock(q, chosen, reveal){
+  let h = '';
+  if (q.texto) h += '<div class="trecho"><span class="lbl">Leia o texto:</span>' + q.texto.map(p => '<p>' + p + '</p>').join('') + '</div>';
+  else if (q.trecho) h += '<div class="trecho"><span class="lbl">Releia o trecho:</span><p>' + q.trecho + '</p></div>';
+  h += '<p class="enun">' + q.en + '</p>';
+  if (q.itens) h += '<ol class="itens">' + q.itens.map((x, i) => '<li><span>' + (i + 1) + ')</span><div>' + x + '</div></li>').join('') + '</ol><p class="enun">' + q.fecho + '</p>';
+  h += '<div class="alts" role="group" aria-label="Alternativas">' + q.alts.map((a, i) => {
+    let c = 'alt';
+    if (reveal) { c += ' done'; if (i === q.c) c += ' ok'; else if (i === chosen) c += ' bad'; }
+    else if (i === chosen) c += ' sel';
+    return '<button type="button" class="' + c + '" data-i="' + i + '" aria-pressed="' + (i === chosen) + '"><span class="b">' + L[i] + '</span><span class="tx">' + a + (reveal ? '<small class="nota">' + q.notas[i] + '</small>' : '') + '</span></button>';
+  }).join('') + '</div>';
+  if (reveal) {
+    const ok = chosen === q.c;
+    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? 'Você acertou: letra ' + L[q.c] + '. +' + PTS + ' pts' : 'Você marcou ' + L[chosen] + '. Gabarito: letra ' + L[q.c] + '.') + '</strong><p>' + q.com + '</p></div>';
+  }
+  return h;
+}
+
+function cardHTML(q, lessonMode){
+  const t = T[q.ti], a = st.ans[q.id], done = a !== undefined, open = lessonMode || ui.open.has(q.id);
+  const status = done ? (a === q.c ? '<span class="st ok">✓ Acertou</span>' : '<span class="st bad">✗ Errou</span>') : '<span class="st"><i class="coin">+</i>' + PTS + ' pts</span>';
+  let h = '<article class="card" data-id="' + q.id + '"' + (lessonMode ? ' data-lesson="1"' : '') + '><div class="ch"><span class="av">' + ico(t.id, 18) + '</span><span class="tg">' + q.tipo + '</span><span class="cm"><b>' + t.titulo + '</b> · Questão ' + (q.k + 1) + '</span>' + status + '</div>';
+  if (open) {
+    h += '<div class="cx">' + qBlock(q, a, done) + '</div><div class="cf">' +
+      (lessonMode ? '' : '<a class="lnk" href="#topico-' + (q.ti + 1) + '">Ler a explicação do tópico</a>') +
+      (done ? '<button type="button" class="opill redo">Refazer</button>' : '') +
+      (lessonMode ? '' : '<button type="button" class="opill resp" aria-expanded="true">Fechar</button>') + '</div>';
+  } else {
+    h += '<p class="cq">' + strip(q.en) + '</p>' + (q.trecho ? '<p class="cqt">“' + strip(q.trecho) + '”</p>' : q.texto ? '<p class="cqt">“' + strip(q.texto[0]) + '”</p>' : '') +
+      '<div class="cf"><a class="lnk" href="#topico-' + (q.ti + 1) + '">Ler explicação</a><button type="button" class="opill resp" aria-expanded="false">' + (done ? 'Ver correção' : 'Responder') + '</button></div>';
+  }
+  return h + '</article>';
+}
+
+function redraw(id){
+  const old = document.querySelector('.card[data-id="' + id + '"]');
+  if (!old) return null;
+  old.outerHTML = cardHTML(QI[id], old.dataset.lesson === '1');
+  return document.querySelector('.card[data-id="' + id + '"]');
+}
+
+$('#main').addEventListener('click', e => {
+  const card = e.target.closest('.card[data-id]');
+  if (card) {
+    const id = card.dataset.id;
+    if (e.target.closest('.resp')) {
+      const opening = !ui.open.has(id);
+      opening ? ui.open.add(id) : ui.open.delete(id);
+      const n = redraw(id);
+      if (!opening && n && n.getBoundingClientRect().top < 70) n.scrollIntoView({ block:'start' });
+      return;
+    }
+    if (e.target.closest('.redo')) { delete st.ans[id]; save(); redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar(); return; }
+    const b = e.target.closest('.alt');
+    if (b && st.ans[id] === undefined) {
+      st.ans[id] = +b.dataset.i; save();
+      const n = redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar();
+      const fb = n && n.querySelector('.fb'); if (fb) fb.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+    return;
+  }
+  if (viewClick) viewClick(e);
+});
+$('#main').addEventListener('change', e => {
+  if (e.target.id === 'ftopic') { ui.topic = e.target.value; drawFeed(); }
+  if (e.target.id === 'fstatus') { ui.status = e.target.value; drawFeed(); }
+});
+
+function setView(v, side){
+  ui.view = v; viewClick = null;
+  const bar = $('#bar');
+  bar.onclick = null; bar.innerHTML = ''; bar.hidden = !(v === 'lesson' || v === 'exam');
+  document.body.classList.toggle('hasbar', !bar.hidden);
+  if (qObs) { qObs.disconnect(); qObs = null; }
+  drawSide(side); refresh();
+}
+
+/* ---------- feed (início) ---------- */
+function home(){
+  setView('home', 'home');
+  const s = stats(), nt = nextTopic();
+  const cont = s.feitas === 0 ? 'Começar pelo tópico 1: ' + T[0].titulo : s.feitas === NQ ? 'Rever desde o tópico 1' : '+ Continuar no tópico ' + (nt + 1) + ': ' + T[nt].titulo;
+  $('#main').innerHTML = chipRow('home') +
+    '<section class="hero"><h1 class="ttl">' + CFG.h1 + '</h1><p class="sub">' + NQ + ' questões inéditas no formato da FADE-UFPE, com explicação por tópico e comentário de cada alternativa.</p>' +
+    (CFG.video ? '<figure class="vid"><video src="' + CFG.video.src + '" poster="' + CFG.video.poster + '" controls playsinline preload="metadata" aria-label="' + CFG.video.label + '"></video><figcaption>' + CFG.video.cap + '</figcaption></figure>' : '') +
+    '<div class="acts"><a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a></div>' +
+    '<p class="mstat">' + s.feitas + ' de ' + NQ + ' respondidas · ' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + ' · ' + s.pts + ' pts</p></section>' +
+    '<div class="filters"><label class="fsel"><span hidden>Tópico</span><select id="ftopic" aria-label="Filtrar por tópico"><option value="all">Todos os tópicos</option>' + T.map(t => '<option value="' + t.id + '">' + t.titulo + '</option>').join('') + '</select></label>' +
+    '<label class="fsel"><span hidden>Situação</span><select id="fstatus" aria-label="Filtrar por situação"><option value="all">Todas as questões</option><option value="none">Sem resposta</option><option value="ok">Acertei</option><option value="bad">Errei</option></select></label></div>' +
+    '<a class="cont" href="#topico-' + (s.feitas === NQ ? 1 : nt + 1) + '">' + cont + '</a>' +
+    '<div id="feed"></div>';
+  $('#ftopic').value = ui.topic; $('#fstatus').value = ui.status;
+  drawFeed();
+}
+
+function drawFeed(){
+  const feed = $('#feed'); if (!feed) return;
+  const words = norm(ui.query.trim()).split(/\s+/).filter(Boolean);
+  const list = Q.filter(q => {
+    if (ui.topic !== 'all' && T[q.ti].id !== ui.topic) return false;
+    const a = st.ans[q.id];
+    if (ui.status === 'none' && a !== undefined) return false;
+    if (ui.status === 'ok' && a !== q.c) return false;
+    if (ui.status === 'bad' && (a === undefined || a === q.c)) return false;
+    return words.every(w => q.hay.includes(w));
+  });
+  const filtered = ui.topic !== 'all' || ui.status !== 'all' || words.length;
+  feed.innerHTML = '<p class="count">' + (filtered ? list.length + (list.length === 1 ? ' questão encontrada' : ' questões encontradas') : NQ + ' questões') + (ui.query.trim() ? ' para “' + ui.query.trim().replace(/[&<>"']/g, '') + '”' : '') + '</p>' +
+    (list.length ? list.map(q => cardHTML(q, false)).join('') : '<div class="empty"><b>Nenhuma questão encontrada</b>Tente outra palavra ou limpe os filtros.<br><button type="button" class="opill" id="clear" style="margin-top:14px">Limpar filtros</button></div>');
+  viewClick = e => { if (e.target.closest('#clear')) { ui.topic = 'all'; ui.status = 'all'; ui.query = ''; $('#q').value = ''; home(); } };
+}
+
+/* ---------- tópico ---------- */
+let setLessonBar = () => {};
+function lesson(n){
+  const i = Math.min(Math.max(n, 1), NT) - 1, t = T[i];
+  setView('lesson', t.id);
+  const feitas = t.qs.filter(q => st.ans[q.id] !== undefined).length;
+  $('#main').innerHTML = chipRow(t.id) +
+    '<p class="crumb"><a href="#">Questões</a> / Tópico ' + (i + 1) + ' de ' + NT + '</p>' +
+    '<div class="lt"><span class="av">' + ico(t.id, 26) + '</span><h1 class="ttl">' + t.titulo + '</h1></div>' +
+    '<p class="mstat" style="display:block">' + t.qs.length + ' questões · ' + feitas + ' respondidas</p>' +
+    '<section class="exp">' + t.exp +
+    '<h2 class="h3">' + CFG.chips + '</h2><div class="chips">' + t.con.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+    '<h2 class="h3">Exemplos</h2><ul class="ex">' + t.ex.map(e => '<li>' + e[0] + '<span>' + e[1] + '</span></li>').join('') + '</ul>' +
+    '<div class="warn"><span class="tg">Atenção na prova</span><p>' + t.at + '</p></div></section>' +
+    '<section id="qs"><h2 class="h2">Questões do tópico</h2>' + t.qs.map(q => cardHTML(q, true)).join('') + '</section>' +
+    '<div class="pager">' + (i > 0 ? '<a class="opill" href="#topico-' + i + '">← Tópico ' + i + '</a>' : '<a class="opill" href="#">← Todas as questões</a>') +
+    (i < NT - 1 ? '<a class="opill" href="#topico-' + (i + 2) + '">Tópico ' + (i + 2) + ' →</a>' : '<a class="opill" href="#prova">Fazer o modo prova</a>') + '</div>';
+  const bar = $('#bar');
+  setLessonBar = () => {
+    if (ui.view !== 'lesson') return;
+    const all = t.qs.every(q => st.ans[q.id] !== undefined);
+    const next = i < NT - 1 ? '<a class="pill blue" href="#topico-' + (i + 2) + '">Próximo tópico →</a>' : '<a class="pill blue" href="#prova">Fazer o modo prova</a>';
+    bar.innerHTML = (bar.dataset.inq === '1' || all) ? next : '<button type="button" class="pill blue" id="toq">Ir para as questões ↓</button>';
+  };
+  bar.onclick = e => { if (e.target.closest('#toq')) $('#qs').scrollIntoView({ behavior:'smooth', block:'start' }); };
+  bar.dataset.inq = '0';
+  setLessonBar();
+  qObs = new IntersectionObserver(es => { bar.dataset.inq = es[0].isIntersecting ? '1' : '0'; setLessonBar(); }, { rootMargin:'0px 0px -35% 0px' });
+  qObs.observe($('#qs'));
+}
+
+/* ---------- modo prova ---------- */
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function setup(){
+  setView('setup', 'prova');
+  const opts = [[10, 'Treino rápido', 'Dez questões sorteadas do banco'], [20, CFG.t20, CFG.note20], [NQ, 'Todas as questões', 'O banco completo, em ordem sorteada']];
+  $('#main').innerHTML = chipRow('') + '<section class="hero"><h1 class="ttl">Modo prova</h1><p class="sub">As questões são sorteadas a cada prova. Você só vê a correção quando entregar.</p></section>' +
+    '<div class="sizes">' + opts.map(o => '<button type="button" class="size" data-n="' + o[0] + '"><b>' + o[0] + '</b><strong>' + o[1] + '</strong><span>' + o[2] + '</span></button>').join('') + '</div>';
+  viewClick = e => {
+    const b = e.target.closest('.size'); if (!b) return;
+    st.prova = { order: shuffle(Q.map(q => q.id)).slice(0, +b.dataset.n), resp:{}, i:0, fim:false };
+    save(); exam();
+  };
+}
+
+function exam(){
+  if (!st.prova || st.prova.fim) { setup(); return; }
+  setView('exam', 'prova');
+  const p = st.prova, n = p.order.length;
+  const draw = confirming => {
+    const q = QI[p.order[p.i]], r = p.resp[q.id];
+    const feitas = p.order.filter(id => p.resp[id] !== undefined).length;
+    $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Modo prova</h1><p class="sub">' + feitas + ' de ' + n + ' marcadas. A correção aparece quando você entregar.</p>' +
+      '<div class="dots" id="dots" aria-label="Ir para a questão">' + p.order.map((id, k) => '<button type="button" data-k="' + k + '" class="' + (p.resp[id] !== undefined ? 'has' : '') + (k === p.i ? ' cur' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>').join('') + '</div></section>' +
+      '<section class="exq"><div class="qh"><h2>Questão ' + pad(p.i + 1) + ' de ' + n + '</h2><span class="tg">' + q.tipo + '</span></div>' + qBlock(q, r, false) +
+      (confirming ? '<div class="confirm" id="conf"><span>Faltam ' + (n - feitas) + (n - feitas === 1 ? ' questão' : ' questões') + '. Entregar mesmo assim?</span><button type="button" class="pill" id="deliver">Entregar</button><button type="button" class="opill" id="cancel">Continuar</button></div>' : '') + '</section>';
+    const dots = $('#dots'), cur = dots.querySelector('.cur');
+    if (cur) dots.scrollLeft = cur.offsetLeft - dots.clientWidth / 2 + cur.clientWidth / 2;
+    $('#bar').innerHTML = '<button type="button" class="opill" id="prev"' + (p.i === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+      (p.i < n - 1 ? '<button type="button" class="pill blue" id="next">Próxima →</button>' : '<button type="button" class="pill blue" id="end">Entregar prova</button>');
+    if (confirming) $('#conf').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+  const finish = () => { p.fim = true; st.provas = (st.provas || 0) + 1; save(); location.hash = '#resultado'; };
+  const go = k => { p.i = k; save(); draw(); window.scrollTo(0, 0); };
+  viewClick = e => {
+    const d = e.target.closest('.dots button'); if (d) { go(+d.dataset.k); return; }
+    if (e.target.closest('#deliver')) { finish(); return; }
+    if (e.target.closest('#cancel')) { draw(); return; }
+    const b = e.target.closest('.alt'); if (b) { p.resp[p.order[p.i]] = +b.dataset.i; save(); draw(); }
+  };
+  $('#bar').onclick = e => {
+    if (e.target.closest('#prev') && p.i > 0) go(p.i - 1);
+    else if (e.target.closest('#next')) go(p.i + 1);
+    else if (e.target.closest('#end')) { p.order.every(id => p.resp[id] !== undefined) ? finish() : draw(true); }
+  };
+  draw();
+}
+
+function result(){
+  const p = st.prova;
+  if (!p || !p.fim) { location.hash = ''; return; }
+  setView('result', 'prova');
+  const n = p.order.length, certas = p.order.filter(id => p.resp[id] === QI[id].c).length, pct = Math.round(certas / n * 100);
+  const msg = pct >= 80 ? 'Ótimo desempenho. Revise só os pontos que errou.' : pct >= 60 ? 'Bom resultado. Volte às explicações dos tópicos que errou.' : 'Vale reler as explicações dos tópicos errados e fazer uma nova prova.';
+  $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Resultado do modo prova</h1><div class="big">' + certas + '<small>/' + n + '</small></div><p class="sub">' + pct + '% de acertos. ' + msg + '</p></section>' +
+    '<ul class="res">' + p.order.map((id, k) => {
+      const q = QI[id], t = T[q.ti], r = p.resp[id], ok = r === q.c;
+      return '<li><span class="n">' + pad(k + 1) + '</span><span><b>' + t.titulo + '</b><span class="who">Você: ' + (r === undefined ? 'em branco' : L[r]) + ' · Gabarito: ' + L[q.c] + (ok ? '' : ' · <a href="#topico-' + (q.ti + 1) + '">rever tópico</a>') + '</span></span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Certa' : '✗ Errada') + '</span></li>';
+    }).join('') + '</ul><div class="pager"><button type="button" class="pill" id="again">Nova prova</button><a class="opill" href="#">Todas as questões</a></div>';
+  viewClick = e => { if (e.target.closest('#again')) { st.prova = null; save(); location.hash = '#prova'; } };
+}
+
+/* ---------- rotas ---------- */
+function route(){
+  const h = location.hash.slice(1), m = h.match(/^topico-(\d+)$/);
+  if (m) lesson(+m[1]);
+  else if (h === 'prova') exam();
+  else if (h === 'resultado') result();
+  else home();
+  window.scrollTo(0, 0);
+}
+
+$('#q').addEventListener('input', e => {
+  ui.query = e.target.value;
+  if (ui.view !== 'home') { if (location.hash.length > 1) location.hash = ''; else home(); }
+  else drawFeed();
+});
+window.addEventListener('hashchange', route);
+
+const start = d => {
+  const s = (d && d.ans) ? d : load();
+  if (s) st = normalize(s);
+  window.claude?.hot?.snapshot?.(() => st);
+  route();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
