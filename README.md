@@ -2,11 +2,11 @@
 
 Site de estudo para concursos, no formato das questões da banca FADE-UFPE. Funciona no celular e no computador e tem três matérias, cada uma em sua própria página e com progresso separado:
 
-- **Conectivos** (`index.html`): 14 tópicos e 42 questões
+- **Conectivos** (`conectivos.html`): 14 tópicos e 42 questões
 - **Teorias da motivação** (`motivacao.html`): 10 tópicos e 30 questões
 - **Teorias da liderança** (`lideranca.html`): 10 tópicos e 30 questões
 
-Um seletor no topo (no celular) ou na lateral (no computador) leva de uma matéria a outra.
+A página inicial (`index.html`) mostra as três matérias em cartões, com o progresso de cada uma e um atalho para continuar de onde parou. Dentro de cada matéria, um seletor no topo (no celular) ou na lateral (no computador) leva de uma matéria a outra e de volta à página inicial.
 
 ## Em cada matéria
 
@@ -30,5 +30,6 @@ Depois de um ou dois minutos, o site fica disponível em `https://<seu-usuario>.
 
 ## Arquivos
 
-- `index.html`, `motivacao.html` e `lideranca.html`: uma página por matéria, cada uma com HTML, CSS e JavaScript no próprio arquivo
+- `index.html`: a página inicial, para escolher a matéria
+- `conectivos.html`, `motivacao.html` e `lideranca.html`: uma página por matéria, cada uma com HTML, CSS e JavaScript no próprio arquivo
 - `conectivos-intro.mp4`, `motivacao-intro.mp4` e `lideranca-intro.mp4`: os vídeos de introdução, com as imagens de capa `.jpg` de mesmo nome

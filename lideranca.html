@@ -64,10 +64,11 @@ html{scroll-padding-top:130px}
 .subjrow{display:flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:999px;background:var(--soft)}
 .spill{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
 .spill.on{background:var(--btn);color:var(--btnink)}
+.spill.home{flex:none;width:44px;padding:0}
 .si.cur{color:var(--blue);font-weight:800}
 .sl0{margin-top:0}
 @media(min-width:860px){.subjrow{display:none!important}}
-@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill svg{display:none}}
+@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill svg{display:none}.spill.home svg{display:block}.spill.home{width:38px}}
 </style>
 <header class="top">
   <div class="topin">
@@ -457,7 +458,7 @@ const T = [
 ];
 
 const CFG = {"id": "lideranca", "name": "Liderança", "key": "lideranca-fade-v1", "h1": "Teorias da liderança", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": {"src": "lideranca-intro.mp4", "poster": "lideranca-intro.jpg", "label": "Vídeo: teorias da liderança, em 3 minutos e meio", "cap": "As principais teorias da liderança, em 3 minutos e meio. Vídeo com narração."}, "about": "São 30 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Liderança faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
-const SUBJ = [{ id:'conectivos', href:'index.html', name:'Conectivos', icon:'coesao' }, { id:'motivacao', href:'motivacao.html', name:'Motivação', icon:'motivacao' }, { id:'lideranca', href:'lideranca.html', name:'Liderança', icon:'lideranca' }];
+const SUBJ = [{ id:'conectivos', href:'conectivos.html', name:'Conectivos', icon:'coesao' }, { id:'motivacao', href:'motivacao.html', name:'Motivação', icon:'motivacao' }, { id:'lideranca', href:'lideranca.html', name:'Liderança', icon:'lideranca' }];
 const ICONS = {
   home:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
   prova:'<path d="M9 4h6v3H9z"/><path d="M8 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/>',
@@ -475,6 +476,7 @@ const ICONS = {
   pontuacao:'<circle cx="12" cy="9.5" r="2.5" fill="currentColor"/><path d="M14.4 10c0 4.5-2 7-5 8"/>',
   relativos:'<path d="M9 13 4 8l5-5"/><path d="M4 8h10a6 6 0 0 1 0 12h-3"/>',
   operadores:'<path d="M5 20v-4M10 20v-8M15 20v-11M20 20V5"/>',
+  'inicio':'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
   'motivacao':'<path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 9 9 9 6c1.5 1 2.5 2.2 3 4 1-2 0-4.5 0-7z"/>',
   'lideranca':'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
   'mot-conceitos':'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
@@ -518,6 +520,7 @@ Q.forEach(q => {
 let st = { ans:{}, prova:null, provas:0 };
 const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'' };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
+try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
 const load = () => { try { const d = JSON.parse(localStorage.getItem(K)); if (d && typeof d === 'object') return d; } catch (e) {} return null; };
 let qObs = null, viewClick = null;
 
@@ -545,7 +548,7 @@ const nextTopic = () => { const i = T.findIndex(t => t.qs.some(q => st.ans[q.id]
 function drawTop(){ $('#pts span').textContent = stats().pts + ' pts'; }
 
 function drawSide(active){
-  $('#side').innerHTML = '<p class="sl sl0">Matérias</p>' + SUBJ.map(s => '<a class="si' + (s.id === CFG.id ? ' cur' : '') + '" href="' + s.href + '">' + ico(s.icon) + '<span>' + s.name + '</span></a>').join('') + '<p class="sl">' + CFG.name + '</p>' +
+  $('#side').innerHTML = '<p class="sl sl0">Matérias</p><a class="si" href="index.html">' + ico('inicio') + '<span>Escolher matéria</span></a>' + SUBJ.map(s => '<a class="si' + (s.id === CFG.id ? ' cur' : '') + '" href="' + s.href + '">' + ico(s.icon) + '<span>' + s.name + '</span></a>').join('') + '<p class="sl">' + CFG.name + '</p>' +
     '<a class="si' + (active === 'home' ? ' on' : '') + '" href="#">' + ico('home') + '<span>Todas as questões</span></a>' +
     '<a class="si' + (active === 'prova' ? ' on' : '') + '" href="#prova">' + ico('prova') + '<span>Modo prova</span></a>' +
     '<p class="sl">Tópicos</p>' +
@@ -553,7 +556,7 @@ function drawSide(active){
 }
 
 function subjRow(){
-  return '<nav class="subjrow" aria-label="Matérias">' + SUBJ.map(s => '<a class="spill' + (s.id === CFG.id ? ' on' : '') + '" href="' + s.href + '">' + ico(s.icon, 16) + s.name + '</a>').join('') + '</nav>';
+  return '<nav class="subjrow" aria-label="Matérias"><a class="spill home" href="index.html" aria-label="Escolher matéria" title="Escolher matéria">' + ico('inicio', 18) + '</a>' + SUBJ.map(s => '<a class="spill' + (s.id === CFG.id ? ' on' : '') + '" href="' + s.href + '">' + ico(s.icon, 16) + s.name + '</a>').join('') + '</nav>';
 }
 
 function chipRow(active){
