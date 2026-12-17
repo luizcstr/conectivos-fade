@@ -10,7 +10,7 @@ A página inicial (`index.html`) mostra as três matérias em cartões, com o pr
 
 ## Em cada matéria
 
-- Vídeo narrado de introdução na página inicial (conectivos, motivação e liderança)
+- Vídeo narrado de introdução na abertura da matéria
 - Feed de questões inéditas (três por tópico), cada uma com etiqueta de tipo (situação, conceito, afirmativas, exceção, lacuna, reescrita e outros)
 - Busca por palavra, autor ou tópico, e filtros por tópico e por situação (sem resposta, acertei, errei)
 - Questões respondidas no próprio feed, com gabarito e comentário de cada alternativa
