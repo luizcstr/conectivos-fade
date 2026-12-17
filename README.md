@@ -2,16 +2,25 @@
 
 Site de estudo para concursos, no formato das questões da banca FADE-UFPE. Funciona no celular e no computador e tem três matérias, cada uma em sua própria página e com progresso separado:
 
-- **Conectivos** (`conectivos.html`): 14 tópicos e 42 questões
-- **Teorias da motivação** (`motivacao.html`): 10 tópicos e 30 questões
-- **Teorias da liderança** (`lideranca.html`): 10 tópicos e 30 questões
+- **Conectivos** (`conectivos.html`): 14 tópicos e 70 questões
+- **Teorias da motivação** (`motivacao.html`): 10 tópicos e 50 questões
+- **Teorias da liderança** (`lideranca.html`): 10 tópicos e 50 questões
 
 A página inicial (`index.html`) mostra as três matérias em cartões, com o progresso de cada uma e um atalho para continuar de onde parou. Dentro de cada matéria, um seletor no topo (no celular) ou na lateral (no computador) leva de uma matéria a outra e de volta à página inicial.
+
+## Gamificação
+
+O XP, o nível, a sequência de dias e as conquistas valem para as três matérias juntas:
+
+- Acerto: +10 XP. Tentativa errada: +2 XP. Acertar ao refazer uma que errou: +5 XP. Cada questão vale XP uma vez; depois disso, refazer conta como treino.
+- A cada 3 acertos seguidos: +5 XP. Meta do dia (10 questões): +20 XP. Modo prova: +15 XP e +3 por acerto.
+- 12 níveis, de "Primeiros passos" a "Mestre FADE", e 14 conquistas, que aparecem na página inicial.
+- As alternativas aparecem em ordem sorteada e mudam de ordem quando a questão é refeita, para o gabarito não ficar sempre na mesma letra. Há botões para refazer uma questão, um tópico inteiro ou só as que você errou.
 
 ## Em cada matéria
 
 - Vídeo narrado de introdução na abertura da matéria
-- Feed de questões inéditas (três por tópico), cada uma com etiqueta de tipo (situação, conceito, afirmativas, exceção, lacuna, reescrita e outros)
+- Feed de questões inéditas (cinco por tópico), com as alternativas em ordem sorteada, cada uma com etiqueta de tipo (situação, conceito, afirmativas, exceção, lacuna, reescrita e outros)
 - Busca por palavra, autor ou tópico, e filtros por tópico e por situação (sem resposta, acertei, errei)
 - Questões respondidas no próprio feed, com gabarito e comentário de cada alternativa
 - Tópicos com explicação curta, palavras-chave, exemplos e dicas de prova

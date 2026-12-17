@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Conectivos FADE-UFPE</title>
-<meta name="claude:search" content="Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Abre com um vídeo narrado de 3 minutos que explica o que são conectivos. Tem um feed de 42 questões com etiquetas, busca e filtros, explicações por tópico, pontos por acerto, missões de progresso e um modo prova com sorteio, além de atalhos para a página inicial e para as matérias de motivação e liderança. Lembra um site de perguntas e respostas para estudantes.">
+<meta name="claude:search" content="Site de estudo de conectivos da língua portuguesa para concursos, no formato das questões da banca FADE-UFPE. Abre com um vídeo narrado de 3 minutos que explica o que são conectivos. Tem um feed de 70 questões com etiquetas, alternativas em ordem sorteada, busca e filtros, explicações por tópico, XP, níveis, sequência de dias, meta diária, conquistas, missões e um modo prova com sorteio, além de atalhos para a página inicial e para as matérias de motivação e liderança. Lembra um site de perguntas e respostas para estudantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -42,6 +42,23 @@ a{color:inherit}
 .search:focus-within{outline:2px solid var(--blue)}
 .pts{grid-area:pts;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
 .coin{width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);display:inline-grid;place-items:center;font-size:12px;font-weight:900;font-style:normal;flex:none}
+a.pts{color:inherit;text-decoration:none}
+.coin.lvc{width:24px;height:24px;border-radius:8px;background:var(--yellow);color:#111}
+.lvh{display:flex;align-items:center;gap:12px}
+.lvn{flex:none;width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#111;display:grid;place-items:center;font-weight:900;font-size:20px}
+.lvt b{display:block;font-size:15px;font-weight:900;line-height:1.2}
+.lvt span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.xpbar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:12px}
+.xpbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .5s}
+.lvs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lvs span,.lvs a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:var(--soft);border-radius:999px;padding:5px 11px;color:var(--mute);text-decoration:none}
+.lvs .on{color:var(--ink)}.lvs .fire.on svg{color:#f26b1d}.lvs .goal.on svg{color:var(--green)}
+.lvmini{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:16px;background:var(--card)}
+@media(min-width:1140px){.lvmini{display:none}}
+.st.tr{color:var(--mute)}
+.fbt{margin-top:8px;font-weight:600}
+.xpl{margin:6px 0 10px;padding-left:18px;font-size:13px;color:var(--mute)}
+.xpl li{margin:2px 0}
 .cta{grid-area:cta;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--blue);color:var(--blueink);font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .c2{display:none}
 @media(max-width:430px){.logo{font-size:17px;gap:7px}.mk{width:30px;height:30px}.pts{font-size:13px}.c1{display:none}.c2{display:inline}.cta{padding:0 16px}}
@@ -68,13 +85,15 @@ html{scroll-padding-top:130px}
 .si.cur{color:var(--blue);font-weight:800}
 .sl0{margin-top:0}
 @media(min-width:860px){.subjrow{display:none!important}}
-@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill svg{display:none}.spill.home svg{display:block}.spill.home{width:38px}}
+@media(max-width:430px){.spill svg{display:none}.spill.home svg{display:block}}
+@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill.home{width:38px}}
+.spill svg{flex:none}
 </style>
 <header class="top">
   <div class="topin">
     <a class="logo" href="#" aria-label="Conectivos, início"><span class="mk"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 1 0-5.6l2.8-2.8a4 4 0 0 1 5.6 5.6L17 12.6"/><path d="M14 10a4 4 0 0 1 0 5.6l-2.8 2.8a4 4 0 0 1-5.6-5.6L7 11.4"/></svg></span>Conectivos</a>
     <label class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Pesquise um conectivo ou tópico" autocomplete="off" aria-label="Pesquisar questões"></label>
-    <span class="pts" id="pts" title="Pontos: 10 por acerto"><i class="coin">+</i><span>0 pts</span></span>
+    <a class="pts" id="pts" href="index.html#conquistas" title="Seu nível e XP"><i class="coin lvc">1</i><span>0 XP</span></a>
     <a class="cta" href="#prova"><span class="c1">Modo prova</span><span class="c2">Prova</span></a>
   </div>
 </header>
@@ -229,6 +248,199 @@ html{scroll-padding-top:130px}
 
 <script>
 {
+/* ---------- jogo: XP, níveis, sequência de dias, meta diária e conquistas (compartilhado entre as páginas) ---------- */
+const JOGO = (() => {
+  const KEY = 'fade-jogo-v1', META = 10;
+  const NIV = [[0, 'Primeiros passos'], [60, 'Em ritmo'], [150, 'Focado'], [280, 'Dedicado'], [450, 'Persistente'], [680, 'Afiado'], [960, 'Avançado'], [1300, 'Destaque'], [1700, 'Pronto para a prova'], [2200, 'Rumo à vaga'], [2800, 'Referência'], [3500, 'Mestre FADE']];
+  const ICON = {
+    play: '<path d="M8 5v14l11-7z"/>',
+    raio: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    volta: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    meta: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    chama: '<path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 9 9 9 6c1.5 1 2.5 2.2 3 4 1-2 0-4.5 0-7z"/>',
+    prova: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+    medalha: '<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"/>',
+    livro: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
+    mapa: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    estrela: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+  };
+  const CONQ = [
+    ['primeira', 'Primeiro passo', 'Responda à sua primeira questão.', 'play'],
+    ['combo3', 'Em sequência', 'Acerte 3 questões novas seguidas.', 'raio'],
+    ['combo5', 'Embalado', 'Acerte 5 questões novas seguidas.', 'raio'],
+    ['combo10', 'Imparável', 'Acerte 10 questões novas seguidas.', 'raio'],
+    ['volta', 'Virada', 'Acerte ao refazer uma questão que você tinha errado.', 'volta'],
+    ['topico', 'Tópico fechado', 'Acerte todas as questões de um tópico.', 'alvo'],
+    ['meta', 'Meta do dia', 'Responda a ' + META + ' questões em um mesmo dia.', 'meta'],
+    ['dias3', 'Constância', 'Estude 3 dias seguidos.', 'chama'],
+    ['dias7', 'Semana completa', 'Estude 7 dias seguidos.', 'chama'],
+    ['prova', 'Primeira prova', 'Entregue um modo prova.', 'prova'],
+    ['prova80', 'Nota de destaque', 'Acerte 80% ou mais em um modo prova de 10 questões ou mais.', 'medalha'],
+    ['materia', 'Matéria concluída', 'Responda a todas as questões de uma matéria.', 'livro'],
+    ['tres', 'Explorador', 'Responda a questões das três matérias.', 'mapa'],
+    ['xp1000', 'Mil XP', 'Chegue a 1.000 XP.', 'estrela']
+  ].map(([id, nome, desc, ic]) => ({ id, nome, desc, ic }));
+  const svg = (k, w) => '<svg viewBox="0 0 24 24" width="' + w + '" height="' + w + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
+  const p2 = n => String(n).padStart(2, '0');
+  const dk = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const hoje = () => dk(new Date());
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  const fix = d => ({ xp: Math.max(0, +d.xp || 0), dias: obj(d.dias), combo: Math.max(0, +d.combo || 0), maxCombo: Math.max(0, +d.maxCombo || 0), conq: obj(d.conq), ganhos: obj(d.ganhos), init: obj(d.init), metas: obj(d.metas), subjs: obj(d.subjs), provas: Math.max(0, +d.provas || 0) });
+  const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && typeof d === 'object') return fix(d); } catch (e) {} return fix({}); };
+  let g = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} };
+
+  function nivel(xp){
+    let i = 0;
+    while (i + 1 < NIV.length && xp >= NIV[i + 1][0]) i++;
+    const a = NIV[i][0], b = i + 1 < NIV.length ? NIV[i + 1][0] : null;
+    return { n: i + 1, nome: NIV[i][1], a, b, prox: b === null ? null : NIV[i + 1][1], falta: b === null ? 0 : b - xp, pct: b === null ? 100 : Math.round(100 * (xp - a) / (b - a)) };
+  }
+  function seq(){
+    const d = new Date(); let n = 0;
+    const fez = !!g.dias[dk(d)];
+    if (!fez) d.setDate(d.getDate() - 1);
+    while (g.dias[dk(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return { n, hoje: fez };
+  }
+  const ganhar = (ev, v, txt) => { if (v > 0) { g.xp += v; ev.push({ t: 'xp', v, txt }); } };
+  const conquistar = (ev, id) => { if (!g.conq[id]) { g.conq[id] = hoje(); ev.push({ t: 'conq', c: CONQ.find(x => x.id === id) }); } };
+  function contar(ev, n){
+    const h = hoje();
+    g.dias[h] = (g.dias[h] || 0) + n;
+    if (g.dias[h] >= META && !g.metas[h]) { g.metas[h] = 1; ganhar(ev, 20, 'Meta do dia'); conquistar(ev, 'meta'); }
+  }
+  function fim(ev, antes){
+    if (g.xp >= 1000) conquistar(ev, 'xp1000');
+    const s = seq().n;
+    if (s >= 3) conquistar(ev, 'dias3');
+    if (s >= 7) conquistar(ev, 'dias7');
+    if (nivel(g.xp).n > nivel(antes).n) ev.push({ t: 'nivel', n: nivel(g.xp) });
+    save();
+    return ev;
+  }
+  // o = { subj, id, certo, topicoOk, materiaOk }
+  function responder(o){
+    g = load();
+    const ev = [], antes = g.xp, k = o.subj + ':' + o.id, prev = g.ganhos[k];
+    g.subjs[o.subj] = 1;
+    conquistar(ev, 'primeira');
+    const vale = prev === undefined || (prev === 'e' && o.certo);
+    if (o.certo) {
+      if (prev === undefined) { g.ganhos[k] = 10; ganhar(ev, 10, 'Acerto'); }
+      else if (prev === 'e') { g.ganhos[k] = 5; ganhar(ev, 5, 'Acerto na revisão'); conquistar(ev, 'volta'); }
+    } else if (prev === undefined) { g.ganhos[k] = 'e'; ganhar(ev, 2, 'Pela tentativa'); }
+    if (vale) {
+      if (o.certo) {
+        g.combo++;
+        if (g.combo > g.maxCombo) g.maxCombo = g.combo;
+        if (g.combo % 3 === 0) ganhar(ev, 5, g.combo + ' acertos seguidos');
+        if (g.combo >= 3) conquistar(ev, 'combo3');
+        if (g.combo >= 5) conquistar(ev, 'combo5');
+        if (g.combo >= 10) conquistar(ev, 'combo10');
+      } else g.combo = 0;
+    } else ev.push({ t: 'treino' });
+    contar(ev, 1);
+    if (o.topicoOk) conquistar(ev, 'topico');
+    if (o.materiaOk) conquistar(ev, 'materia');
+    if (Object.keys(g.subjs).length >= 3) conquistar(ev, 'tres');
+    return fim(ev, antes);
+  }
+  function prova(o){
+    g = load();
+    const ev = [], antes = g.xp;
+    g.provas++; g.subjs[o.subj] = 1;
+    ganhar(ev, 15 + 3 * o.certas, 'Prova entregue: ' + o.certas + ' de ' + o.n);
+    contar(ev, o.n);
+    conquistar(ev, 'prova');
+    if (o.n >= 10 && o.certas / o.n >= 0.8) conquistar(ev, 'prova80');
+    if (Object.keys(g.subjs).length >= 3) conquistar(ev, 'tres');
+    return fim(ev, antes);
+  }
+  // respostas dadas antes da gamificação viram XP uma única vez, sem avisos
+  function importar(subj, ans, gab){
+    g = load();
+    if (g.init[subj]) return;
+    g.init[subj] = 1;
+    let algum = false;
+    for (const id in ans) {
+      if (gab[id] === undefined || !Number.isInteger(ans[id])) continue;
+      const k = subj + ':' + id;
+      if (g.ganhos[k] !== undefined) continue;
+      const ok = ans[id] === gab[id];
+      g.ganhos[k] = ok ? 10 : 'e'; g.xp += ok ? 10 : 2; algum = true;
+    }
+    if (algum) { g.subjs[subj] = 1; if (!g.conq.primeira) g.conq.primeira = hoje(); }
+    save();
+  }
+  const potencial = (subj, id) => { const p = load().ganhos[subj + ':' + id]; return p === undefined ? 10 : p === 'e' ? 5 : 0; };
+  function estado(){
+    g = load();
+    const s = seq();
+    return { xp: g.xp, nivel: nivel(g.xp), seq: s.n, estudouHoje: s.hoje, hoje: g.dias[hoje()] || 0, meta: META, combo: g.combo, maxCombo: g.maxCombo,
+      conq: CONQ.map(c => ({ ...c, em: g.conq[c.id] || null })), feitas: CONQ.filter(c => g.conq[c.id]).length };
+  }
+
+  /* avisos na tela */
+  let box = null;
+  function css(){
+    if (document.getElementById('jogo-css')) return;
+    const st = document.createElement('style');
+    st.id = 'jogo-css';
+    st.textContent = '.toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column-reverse;align-items:center;gap:8px;width:min(420px,calc(100vw - 24px));pointer-events:none}' +
+      'body.hasbar .toasts{bottom:calc(86px + env(safe-area-inset-bottom,0px))}' +
+      '.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--btn);color:var(--btnink);border-radius:18px;padding:10px 16px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:tIn .32s cubic-bezier(.2,.9,.3,1.3) both;position:relative}' +
+      '.toast.out{animation:tOut .3s ease both}' +
+      '.toast b{display:block;font-size:15px;font-weight:900;line-height:1.25;letter-spacing:0}.toast small{display:block;font-size:12px;font-weight:600;opacity:.75;line-height:1.3}' +
+      '.toast .xpv{font-size:18px;font-weight:900;color:var(--yellow)}' +
+      '.toast .ti{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--yellow);color:#111}' +
+      '.toast.tbig{padding:12px 18px 12px 12px}' +
+      '@keyframes tIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}' +
+      '@keyframes tOut{to{opacity:0;transform:translateY(10px) scale(.96)}}' +
+      '.cf-p{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;animation:cf 1.1s cubic-bezier(.15,.6,.4,1) forwards;pointer-events:none}' +
+      '@keyframes cf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}' +
+      '@media (prefers-reduced-motion:reduce){.toast,.toast.out{animation:none}.cf-p{display:none}}';
+    document.head.appendChild(st);
+  }
+  function host(){
+    css();
+    if (!box || !document.body.contains(box)) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+    return box;
+  }
+  function confete(el){
+    const cores = ['#ffc739', '#1d4bff', '#139a63', '#ff5c7a', '#ffffff'];
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement('i');
+      s.className = 'cf-p';
+      const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 90;
+      s.style.cssText = 'background:' + cores[i % cores.length] + ';--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r - 40) + 'px;--r:' + Math.round(Math.random() * 540 - 270) + 'deg';
+      el.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
+    }
+  }
+  function aviso(html, ms, big){
+    const h = host(), t = document.createElement('div');
+    t.className = 'toast' + (big ? ' tbig' : '');
+    t.innerHTML = html;
+    h.appendChild(t);
+    if (big) confete(t);
+    while (h.children.length > 4) h.firstChild.remove();
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 320); }, ms);
+  }
+  function mostrar(ev){
+    const xs = ev.filter(e => e.t === 'xp');
+    if (xs.length) {
+      const tot = xs.reduce((a, e) => a + e.v, 0);
+      aviso('<span class="xpv">+' + tot + ' XP</span><span>' + xs.map(e => e.txt).join(' · ') + '</span>', 2400);
+    }
+    ev.filter(e => e.t === 'conq').forEach((e, i) => setTimeout(() => aviso('<span class="ti">' + svg(e.c.ic, 22) + '</span><span><small>Conquista desbloqueada</small><b>' + e.c.nome + '</b></span>', 4200, true), 350 + i * 500));
+    ev.filter(e => e.t === 'nivel').forEach(e => setTimeout(() => aviso('<span class="ti">' + e.n.n + '</span><span><small>Você subiu de nível!</small><b>Nível ' + e.n.n + ': ' + e.n.nome + '</b></span>', 4800, true), 300));
+  }
+  return { META, NIV, CONQ, svg, nivel, estado, responder, prova, importar, potencial, mostrar };
+})();
+
 const T = [
 { id:'coesao', titulo:'Conectivos e coesão',
   exp:'<p>Conectivos são palavras ou expressões que <b>ligam partes do texto</b> (orações, períodos e parágrafos) e mostram a <b>relação de sentido</b> entre elas: adição, oposição, causa, conclusão, condição, tempo...</p><p>Podem ser conjunções (<i>mas, embora, porque</i>), preposições e locuções (<i>apesar de, a fim de</i>), pronomes relativos (<i>que, cujo, onde</i>) ou advérbios que orientam o argumento (<i>além disso, aliás, ou seja</i>).</p><p>A banca raramente pede só o nome da conjunção. Ela quer saber <b>que relação o conectivo cria no texto</b> e se ele pode ser trocado por outro sem mudar o sentido. Um método em três passos:</p><ol><li>Ache as duas ideias que o conectivo liga.</li><li>Pergunte qual é a relação entre elas: soma, contraste, causa, conclusão?</li><li>Teste a troca por outro conectivo da mesma relação, ajustando o verbo se preciso.</li></ol>',
@@ -252,7 +464,17 @@ const T = [
     en:'Assinale a alternativa que preenche corretamente a lacuna, estabelecendo relação de causa entre as orações: “_____ o edital foi retificado, o prazo de inscrição foi reaberto.”',
     alts:['Embora','Uma vez que','Caso','À medida que','A fim de que'], c:1,
     notas:['“Embora” é concessivo e pediria subjuntivo (“tenha sido retificado”).','Correta: “uma vez que” é causal e combina com o indicativo “foi”.','“Caso” é condicional e pediria subjuntivo (“seja retificado”).','“À medida que” indica proporção, sem sentido aqui.','“A fim de que” indica finalidade e pediria subjuntivo.'],
-    com:'A retificação do edital provocou a reabertura do prazo. “Visto que” e “já que” também caberiam.' } ] },
+    com:'A retificação do edital provocou a reabertura do prazo. “Visto que” e “já que” também caberiam.' },
+  { id:"coesao-4", tipo:"Lacuna", trecho:null,
+    en:"Assinale a alternativa que preenche corretamente as lacunas, mantendo a coerência e a correção do período: “_____ o cronograma fosse extenso, a candidata o cumpriu integralmente, _____ dividiu o conteúdo em metas diárias.”",
+    alts:["Porque — embora","Embora — pois","Caso — contudo","Como — logo","Ainda que — portanto"], c:1,
+    notas:["“Porque” não combina com “fosse”, e “embora” não explica o cumprimento do cronograma.","Correta: “embora” marca a concessão (com subjuntivo) e “pois” explica como ela conseguiu.","“Caso” cria uma hipótese, e “contudo” cria oposição sem sentido aqui.","“Como” criaria relação de causa, sem sentido aqui, e dividir o conteúdo não é conclusão.","“Ainda que” cabe, mas dividir o conteúdo é a explicação, não uma conclusão."],
+    com:"Primeira lacuna: concessão (o cronograma extenso não impediu o resultado). Segunda: explicação (dividir em metas diárias é o que permitiu cumprir)." },
+  { id:"coesao-5", tipo:"Conceito", trecho:null,
+    en:"Sobre o papel dos conectivos na coesão textual, é correto afirmar que",
+    alts:["trocar um conectivo por outro da mesma classe gramatical sempre mantém o sentido.","um mesmo conectivo pode estabelecer relações de sentido diferentes, conforme o contexto.","conectivos ligam apenas orações, nunca parágrafos.","preposições e locuções prepositivas não funcionam como elementos de coesão.","a falta de conectivo explícito torna o período necessariamente incoerente."], c:1,
+    notas:["Conjunções coordenativas, por exemplo, podem ser aditivas ou adversativas.","Correta: “como”, “pois”, “que” e “desde que” mudam de valor conforme o contexto.","Conectivos também ligam períodos e parágrafos.","“Apesar de”, “a fim de” e “devido a” são exemplos de conectivos.","A relação entre as ideias pode ficar implícita, sem prejuízo da coerência."],
+    com:"Conectivos são polissêmicos: o valor depende do contexto. Por isso, a banca pede a relação de sentido no trecho, não a classificação decorada." } ] },
 
 { id:'aditivas', titulo:'Aditivas',
   exp:'<p>Somam ideias de mesmo peso ou acrescentam um argumento na mesma direção: <i>e, nem (= e não), não só... mas também, não apenas... como também, bem como</i>. Locuções como <i>além disso</i> e <i>ademais</i> também acrescentam argumentos.</p><p>O <b>“nem”</b> já carrega negação: “Não desistiu <b>nem</b> perdeu o foco”. Por isso, “e nem” é redundante, a não ser com valor enfático (= nem sequer).</p>',
@@ -274,7 +496,17 @@ const T = [
     en:'A correlação destacada no trecho expressa:',
     alts:['oposição entre as duas ideias.','conclusão a partir da primeira ideia.','condição para a segunda ideia.','adição, com realce da segunda ideia.','alternância entre as duas ideias.'], c:3,
     notas:['As duas ações são positivas; não há contraste.','A melhora no atendimento não é conclusão da redução de custos.','Nenhuma ideia é condição da outra.','Correta: soma duas ações e dá destaque à segunda.','Não se trata de uma coisa ou outra: as duas ocorreram.'],
-    com:'“Não só... mas também” é aditiva correlativa: equivale a “reduziu os custos e, além disso, melhorou o atendimento”. Aqui o “mas” não é adversativo.' } ] },
+    com:'“Não só... mas também” é aditiva correlativa: equivale a “reduziu os custos e, além disso, melhorou o atendimento”. Aqui o “mas” não é adversativo.' },
+  { id:"aditivas-4", tipo:"Substituição", trecho:"O novo sistema reduziu o tempo de espera, <b>bem como</b> facilitou o acompanhamento dos processos.",
+    en:"A expressão destacada pode ser substituída, sem alteração do sentido, por:",
+    alts:["porém","portanto","e também","embora","porque"], c:2,
+    notas:["“Porém” cria oposição.","“Portanto” cria conclusão.","Correta: “bem como” soma informações, como “e também”.","“Embora” cria concessão e pediria subjuntivo.","“Porque” cria causa."],
+    com:"“Bem como” é aditivo: acrescenta outro benefício do sistema, na mesma direção do primeiro." },
+  { id:"aditivas-5", tipo:"Exceção", trecho:null,
+    en:"Os conectivos destacados expressam adição, EXCETO em:",
+    alts:["O servidor revisou o processo <b>e</b> enviou o parecer.","A equipe não atrasou a entrega <b>nem</b> deixou pendências.","O curso é gratuito; <b>além disso</b>, oferece certificado.","A fila era longa, <b>e</b> o atendimento foi rápido.","<b>Não só</b> organizou o setor, <b>como também</b> treinou a equipe."], c:3,
+    notas:["Soma duas ações em sequência.","“Nem” soma duas negações (= e não).","“Além disso” acrescenta um argumento.","Correta: aqui o “e” liga ideias que se chocam e equivale a “mas”.","Correlação aditiva enfática."],
+    com:"O “e” é adversativo quando as ideias contrastam: “a fila era longa, mas o atendimento foi rápido”." } ] },
 
 { id:'adversativas', titulo:'Adversativas',
   exp:'<p>Marcam <b>oposição, contraste ou quebra de expectativa</b>: <i>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</i>. A ideia que prevalece é a que vem <b>depois</b> do conectivo.</p><p>“Mas” fica sempre no início da oração. Os demais podem mudar de lugar e, deslocados, ficam entre vírgulas: “O resultado, <b>porém</b>, atrasou”.</p>',
@@ -296,7 +528,17 @@ const T = [
     en:'Os conectivos destacados expressam oposição, EXCETO em:',
     alts:['O plano era bom; faltaram, <b>contudo</b>, recursos.','Queria viajar, <b>mas</b> não tinha férias.','O resultado agradou, <b>todavia</b> gerou dúvidas.','A prova foi longa; <b>no entanto</b>, ninguém reclamou.','A meta foi cumprida; <b>portanto</b>, a equipe será premiada.'], c:4,
     notas:['Oposição: plano bom × falta de recursos.','Oposição: desejo × impedimento.','Oposição: agradou × gerou dúvidas.','Oposição: prova longa × nenhuma reclamação.','Correta (é a exceção): “portanto” é conclusivo.'],
-    com:'O prêmio é conclusão do cumprimento da meta, e não um contraste. Nas demais alternativas, há quebra de expectativa.' } ] },
+    com:'O prêmio é conclusão do cumprimento da meta, e não um contraste. Nas demais alternativas, há quebra de expectativa.' },
+  { id:"adversativas-4", tipo:"Conceito", trecho:"O prazo era curto; a equipe, <b>no entanto</b>, concluiu o relatório a tempo.",
+    en:"Sobre o conectivo destacado, é correto afirmar que ele",
+    alts:["expressa concessão e exige verbo no subjuntivo.","é adversativo e, deslocado para o meio da oração, fica isolado por vírgulas.","poderia ser substituído por “portanto”, sem alteração do sentido.","introduz uma explicação para o prazo curto.","só poderia aparecer no início da oração."], c:1,
+    notas:["“No entanto” é adversativo, e o verbo “concluiu” está no indicativo.","Correta: ele marca oposição e, deslocado, vem entre vírgulas.","“Portanto” é conclusivo e mudaria o sentido.","Ele marca contraste, não explicação.","Diferentemente do “mas”, ele pode ser deslocado."],
+    com:"“No entanto”, “porém”, “contudo”, “todavia” e “entretanto” podem mudar de posição na oração e, deslocados, ficam entre vírgulas. Só o “mas” fica sempre no início." },
+  { id:"adversativas-5", tipo:"Lacuna", trecho:null,
+    en:"Assinale a alternativa que preenche corretamente a lacuna, mantendo a relação de oposição: “A demanda aumentou no último trimestre; _____, o setor manteve o prazo médio de atendimento.”",
+    alts:["portanto","por isso","todavia","porque","assim"], c:2,
+    notas:["“Portanto” cria conclusão.","“Por isso” cria conclusão.","Correta: “todavia” é adversativo e marca o contraste.","“Porque” cria relação de causa, sem sentido aqui.","“Assim” cria conclusão."],
+    com:"Havia uma razão para o prazo piorar (a demanda maior), mas ele se manteve: a relação é de oposição." } ] },
 
 { id:'pois', titulo:'Conclusivas e explicativas: o “pois”',
   exp:'<p><b>Conclusivas</b> tiram uma conclusão do que foi dito: <i>logo, portanto, por isso, por conseguinte, assim, então</i>.</p><p><b>Explicativas</b> justificam o que se acabou de dizer, em geral depois de uma ordem, opinião ou suposição: <i>pois, porque, que, porquanto</i>.</p><p>O <b>“pois”</b> muda de valor pela posição. <b>Antes do verbo</b>, é explicativo. <b>Depois do verbo</b>, entre vírgulas, é conclusivo (= portanto).</p>',
@@ -318,7 +560,19 @@ const T = [
     en:'Na frase “Leve o crachá, <b>que</b> a entrada é controlada”, o conectivo destacado introduz oração:',
     alts:['explicativa.','conclusiva.','adversativa.','consecutiva.','subordinada substantiva (integrante).'], c:0,
     notas:['Correta: justifica a ordem; equivale a “pois”.','Não há conclusão: a segunda parte justifica a primeira.','Não há contraste.','Não há intensificador (tão, tanto) antes do “que”.','O “que” integrante completa um verbo ou nome (“Espero que...”), o que não ocorre aqui.'],
-    com:'Depois de uma ordem, o “que” com valor de “pois” é explicativo: “Leve o crachá, pois a entrada é controlada”.' } ] },
+    com:'Depois de uma ordem, o “que” com valor de “pois” é explicativo: “Leve o crachá, pois a entrada é controlada”.' },
+  { id:"pois-4", tipo:"Classificação", trecho:"O servidor estudou o novo regimento; está, <b>pois</b>, apto a orientar os colegas.",
+    en:"No trecho, o vocábulo destacado:",
+    alts:["é explicativo e equivale a “porque”.","é conclusivo e equivale a “portanto”.","é causal e equivale a “visto que”.","é concessivo e equivale a “embora”.","é aditivo e equivale a “e”."], c:1,
+    notas:["O “pois” explicativo vem antes do verbo, no início da oração.","Correta: depois do verbo e entre vírgulas, o “pois” é conclusivo.","Não há relação de causa: há uma conclusão a partir do estudo.","Não há concessão.","Não há simples soma de ideias."],
+    com:"Posição é a pista: “pois” depois do verbo, entre vírgulas, é conclusivo (= portanto)." },
+  { id:"pois-5", tipo:"Afirmativas", trecho:null,
+    en:"Analise as afirmações sobre o emprego do “pois”.",
+    itens:["Em “Estude hoje, pois a prova é amanhã”, o “pois” é explicativo.","Em “A prova é amanhã; estude, pois, hoje”, o “pois” é conclusivo.","O “pois” conclusivo costuma vir no início da oração, antes do verbo.","O “pois” explicativo pode ser trocado por “porque” sem alteração do sentido."],
+    fecho:"Estão corretas, apenas:",
+    alts:["1 e 3.","1, 2 e 4.","2 e 3.","3 e 4.","1, 2, 3 e 4."], c:1,
+    notas:["A 3 está errada.","Correta: só a afirmação 3 está errada.","A 3 está errada.","A 3 está errada.","A 3 está errada: o conclusivo vem depois do verbo."],
+    com:"Explicativo: antes do verbo, depois de uma ordem ou opinião (= porque). Conclusivo: depois do verbo, entre vírgulas (= portanto)." } ] },
 
 { id:'causais', titulo:'Causais',
   exp:'<p>Introduzem a <b>causa</b> do fato da oração principal: <i>porque, visto que, já que, uma vez que, como, dado que, porquanto</i>.</p><p>O <b>“como”</b> causal vem no início do período, antes da oração principal: “<b>Como</b> chovia, o jogo foi adiado”.</p><p>Locuções prepositivas também indicam causa, mas pedem substantivo ou infinitivo: <i>devido a, em virtude de, por causa de, graças a</i>.</p>',
@@ -340,7 +594,17 @@ const T = [
     en:'A expressão destacada pode ser substituída, sem alteração do sentido, por:',
     alts:['apesar da','em vez da','devido à','conforme a','a fim da'], c:2,
     notas:['“Apesar de” é concessivo.','“Em vez de” indica substituição.','Correta: “devido a” é causal; com “a falta”, ocorre crase.','“Conforme” indica conformidade.','“A fim de” indica finalidade e não se combina assim com substantivo.'],
-    com:'A falta de energia foi a causa da suspensão. “Por causa da” e “devido à” mantêm o sentido.' } ] },
+    com:'A falta de energia foi a causa da suspensão. “Por causa da” e “devido à” mantêm o sentido.' },
+  { id:"causais-4", tipo:"Reescrita", trecho:"<b>Como</b> o sistema foi atualizado, os pedidos passaram a ser analisados mais rapidamente.",
+    en:"Assinale a reescrita que mantém a relação de causa e a correção gramatical.",
+    alts:["Os pedidos passaram a ser analisados mais rapidamente, como o sistema foi atualizado.","Visto que o sistema foi atualizado, os pedidos passaram a ser analisados mais rapidamente.","Embora o sistema tenha sido atualizado, os pedidos passaram a ser analisados mais rapidamente.","Caso o sistema seja atualizado, os pedidos passaram a ser analisados mais rapidamente.","O sistema foi atualizado, contudo os pedidos passaram a ser analisados mais rapidamente."], c:1,
+    notas:["O “como” causal deve vir antes da oração principal.","Correta: “visto que” é causal e mantém o sentido.","“Embora” cria concessão.","“Caso” cria hipótese e não combina com “passaram”.","“Contudo” cria oposição sem sentido."],
+    com:"O “como” causal abre o período. Pode ser trocado por “visto que”, “já que” ou “uma vez que”." },
+  { id:"causais-5", tipo:"Conceito", trecho:null,
+    en:"Sobre a diferença entre orações causais e explicativas, é correto afirmar que",
+    alts:["a causal apresenta o motivo do fato; a explicativa justifica o que foi dito ou pedido.","ambas exigem verbo no subjuntivo.","a explicativa sempre vem antes da oração principal.","o “como” causal pode vir depois da oração principal.","não há diferença entre elas, pois ambas podem usar “porque”."], c:0,
+    notas:["Correta: a causa provoca o fato; a explicação justifica a afirmação.","As duas usam, em regra, o indicativo.","A explicativa costuma vir depois de uma ordem, opinião ou suposição.","O “como” causal vem antes da principal.","Usar o mesmo “porque” não as torna iguais: o sentido é diferente."],
+    com:"“O jogo parou porque choveu” (causa real). “Choveu, porque o chão está molhado” (justifica a afirmação: o chão molhado não causou a chuva)." } ] },
 
 { id:'concessivas', titulo:'Concessivas',
   exp:'<p>Apresentam um fato contrário que <b>não impede</b> o que se diz na oração principal: <i>embora, conquanto, ainda que, mesmo que, se bem que, posto que, por mais que, nem que</i>.</p><p>O verbo vai para o <b>subjuntivo</b>: “<b>Embora</b> estivesse cansado, continuou”. Com <i>apesar de</i>, usa-se substantivo ou infinitivo: “<b>Apesar de</b> estar cansado, continuou”.</p>',
@@ -364,7 +628,17 @@ const T = [
     en:'No trecho, a expressão destacada expressa:',
     alts:['causa, equivalendo a “porque”.','concessão, equivalendo a “embora”.','condição, equivalendo a “caso”.','tempo, equivalendo a “assim que”.','conclusão, equivalendo a “portanto”.'], c:1,
     notas:['Erro comum: na norma-padrão, “posto que” não é causal.','Correta: “posto que” é concessivo, com verbo no subjuntivo.','Não há hipótese.','Não há relação de tempo.','Não há conclusão.'],
-    com:'O prazo curto era um obstáculo, e mesmo assim a comissão analisou tudo. Teste: “Embora o prazo fosse curto...”.' } ] },
+    com:'O prazo curto era um obstáculo, e mesmo assim a comissão analisou tudo. Teste: “Embora o prazo fosse curto...”.' },
+  { id:"concessivas-4", tipo:"Substituição", trecho:"<b>Apesar de o prazo ser curto</b>, a equipe entregou o relatório completo.",
+    en:"O trecho destacado pode ser substituído, mantendo o sentido e a correção gramatical, por:",
+    alts:["Porque o prazo era curto","Caso o prazo seja curto","Visto que o prazo era curto","Embora o prazo fosse curto","Para que o prazo fosse curto"], c:3,
+    notas:["“Porque” cria causa.","“Caso” cria hipótese.","“Visto que” cria causa.","Correta: “embora” + subjuntivo mantém a concessão.","“Para que” cria finalidade."],
+    com:"“Apesar de” + infinitivo equivale a “embora” + subjuntivo: o prazo curto não impediu a entrega." },
+  { id:"concessivas-5", tipo:"Classificação", trecho:null,
+    en:"Assinale a alternativa em que a oração destacada expressa concessão.",
+    alts:["<b>Como choveu muito</b>, a reunião foi remota.","<b>Se houver vagas</b>, o curso será ampliado.","<b>Por mais que a fila estivesse grande</b>, o atendimento foi ágil.","<b>Quando o sistema voltou</b>, os pedidos foram enviados.","<b>À medida que praticava</b>, ganhava velocidade."], c:2,
+    notas:["“Como”, no início, é causal.","“Se” é condicional.","Correta: “por mais que” é concessivo e pede subjuntivo.","“Quando” é temporal.","“À medida que” é proporcional."],
+    com:"Concessão: um fato que poderia impedir o outro, mas não impede. “Por mais que”, “embora”, “ainda que” e “mesmo que” são concessivos." } ] },
 
 { id:'condicionais', titulo:'Condicionais',
   exp:'<p>Expressam uma <b>hipótese ou condição</b>: <i>se, caso, desde que, contanto que, a menos que, a não ser que, salvo se</i>.</p><p>Atenção aos tempos verbais: “<b>se</b> chover” (futuro do subjuntivo) e “<b>caso</b> chova” (presente do subjuntivo). “A menos que” e “a não ser que” expressam condição negativa: “a menos que chova” = se não chover.</p>',
@@ -386,7 +660,17 @@ const T = [
     en:'A expressão destacada pode ser substituída, sem alteração do sentido e com os devidos ajustes no verbo, por:',
     alts:['desde que','ainda que','visto que','para que','salvo se'], c:4,
     notas:['“Desde que” indicaria condição positiva e inverteria o sentido.','“Ainda que” é concessivo.','“Visto que” é causal.','“Para que” é final.','Correta: “salvo se” também expressa condição negativa.'],
-    com:'“A menos que apresente” = “salvo se apresentar” = “se não apresentar”. Atenção ao ajuste do tempo verbal na troca.' } ] },
+    com:'“A menos que apresente” = “salvo se apresentar” = “se não apresentar”. Atenção ao ajuste do tempo verbal na troca.' },
+  { id:"condicionais-4", tipo:"Classificação", trecho:null,
+    en:"Assinale a alternativa em que o conectivo destacado expressa condição.",
+    alts:["<b>Desde que</b> entrou no setor, ela organiza os arquivos.","Você terá acesso ao sistema <b>contanto que</b> conclua o cadastro.","<b>Conforme</b> o edital determina, a prova terá 60 questões.","<b>Embora</b> o prazo seja curto, a meta é possível.","<b>Como</b> o sistema voltou, os pedidos foram enviados."], c:1,
+    notas:["“Desde que” + indicativo é temporal.","Correta: “contanto que” é condicional.","“Conforme” é conformativo.","“Embora” é concessivo.","“Como”, no início, é causal."],
+    com:"“Desde que” muda de valor: com indicativo é tempo; com subjuntivo é condição (“desde que conclua o cadastro”)." },
+  { id:"condicionais-5", tipo:"Conceito", trecho:null,
+    en:"Sobre as locuções “a menos que” e “a não ser que”, é correto afirmar que elas",
+    alts:["expressam concessão, equivalendo a “embora”.","exigem verbo no indicativo.","expressam causa, equivalendo a “visto que”.","expressam condição negativa, equivalendo a “se não”.","só podem aparecer no fim do período."], c:3,
+    notas:["Não são concessivas.","Exigem subjuntivo: “a menos que chova”.","Não são causais.","Correta: “Sairemos às 18h, a menos que a reunião atrase” = se a reunião não atrasar.","Podem iniciar o período."],
+    com:"“A menos que” e “a não ser que” são condicionais com ideia negativa e pedem subjuntivo." } ] },
 
 { id:'consecutivas', titulo:'Consecutivas e finais',
   exp:'<p><b>Consecutivas</b> indicam a <b>consequência</b> de algo, muitas vezes intensificado na oração anterior: <i>tão, tal, tanto, tamanho... que; de modo que; de forma que; de sorte que</i>.</p><p><b>Finais</b> indicam o <b>objetivo</b>: <i>para que, a fim de que</i>, com verbo no subjuntivo. Com infinitivo, usa-se <i>para</i> ou <i>a fim de</i>.</p>',
@@ -410,7 +694,17 @@ const T = [
     fecho:'Estão corretas, apenas:',
     alts:['1 e 3.','1, 2 e 4.','2 e 3.','3 e 4.','1, 2 e 3.'], c:1,
     notas:['A afirmação 3 está errada.','Correta: só a afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada, e falta a 4.'],
-    com:'1) A interdição resulta da chuva: consequência. 2) “De modo que” + subjuntivo com ideia de objetivo: finalidade. 3) Errada: “para que” indica finalidade. 4) “Tão... que”: consequência.' } ] },
+    com:'1) A interdição resulta da chuva: consequência. 2) “De modo que” + subjuntivo com ideia de objetivo: finalidade. 3) Errada: “para que” indica finalidade. 4) “Tão... que”: consequência.' },
+  { id:"consecutivas-4", tipo:"Substituição", trecho:"Ela revisou o texto <b>a fim de que</b> não restassem dúvidas.",
+    en:"A expressão destacada pode ser substituída, sem alteração do sentido, por:",
+    alts:["visto que","embora","tanto que","contanto que","para que"], c:4,
+    notas:["“Visto que” é causal.","“Embora” é concessivo.","“Tanto que” é consecutivo.","“Contanto que” é condicional.","Correta: “para que” também expressa finalidade."],
+    com:"“A fim de que” e “para que” são finais e pedem subjuntivo (“restassem”)." },
+  { id:"consecutivas-5", tipo:"Classificação", trecho:null,
+    en:"Assinale a alternativa em que há oração subordinada adverbial consecutiva.",
+    alts:["Estudou cedo <b>para que pudesse revisar à tarde</b>.","A explicação foi tão clara <b>que todos entenderam o procedimento</b>.","Ela é tão dedicada <b>quanto o irmão</b>.","<b>Assim que chegou</b>, começou a resolver questões.","O documento <b>que você enviou</b> foi aprovado."], c:1,
+    notas:["Oração final (finalidade).","Correta: “tão... que” expressa consequência.","Oração comparativa.","Oração temporal.","Oração adjetiva (pronome relativo)."],
+    com:"Na consecutiva há um intensificador na principal (tão, tanto, tal) e o “que” introduz a consequência." } ] },
 
 { id:'temporais', titulo:'Temporais e proporcionais',
   exp:'<p><b>Temporais</b> situam o fato no tempo: <i>quando, enquanto, assim que, logo que, mal, sempre que, até que, antes que, depois que, desde que</i> (com indicativo).</p><p><b>Proporcionais</b> mostram fatos que aumentam ou diminuem juntos: <i>à medida que, à proporção que, ao passo que, quanto mais... (mais)</i>.</p>',
@@ -432,7 +726,17 @@ const T = [
     en:'A expressão destacada pode ser substituída, sem alteração do sentido, por:',
     alts:['à medida que','à proporção que','assim que','ainda que','uma vez que'], c:4,
     notas:['“À medida que” indica proporção.','“À proporção que” indica proporção.','“Assim que” indica tempo.','“Ainda que” é concessivo e pediria subjuntivo.','Correta: “na medida em que” é causal, como “uma vez que”.'],
-    com:'A falta de estimativa de custos foi a causa da rejeição. Não confunda “na medida em que” (causa) com “à medida que” (proporção).' } ] },
+    com:'A falta de estimativa de custos foi a causa da rejeição. Não confunda “na medida em que” (causa) com “à medida que” (proporção).' },
+  { id:"temporais-4", tipo:"Classificação", trecho:"<b>Mal</b> o sistema foi liberado, os servidores começaram a cadastrar os processos.",
+    en:"No trecho, o conectivo destacado expressa:",
+    alts:["modo, equivalendo a “de forma inadequada”.","concessão, equivalendo a “embora”.","tempo, equivalendo a “assim que”.","causa, equivalendo a “porque”.","proporção, equivalendo a “à medida que”."], c:2,
+    notas:["Aqui “mal” não é advérbio de modo.","Não há concessão.","Correta: “mal” conjunção temporal = assim que, logo que.","Não há causa.","Não há proporção."],
+    com:"“Mal” pode ser advérbio (“dormiu mal”) ou conjunção temporal (“mal chegou, começou”). O contexto decide." },
+  { id:"temporais-5", tipo:"Conceito", trecho:null,
+    en:"Sobre as expressões “à medida que” e “na medida em que”, é correto afirmar que",
+    alts:["ambas expressam proporção e são sempre intercambiáveis.","a forma “à medida em que” é a recomendada pela norma-padrão.","“à medida que” expressa proporção, e “na medida em que” expressa causa.","“na medida em que” expressa tempo pontual.","ambas exigem verbo no subjuntivo."], c:2,
+    notas:["Elas têm valores diferentes.","“À medida em que” é forma não aceita pela norma-padrão.","Correta: proporção e causa, respectivamente.","“Na medida em que” não indica tempo.","Ambas costumam vir com indicativo."],
+    com:"“À medida que estudava, ganhava confiança” (proporção). “Na medida em que o prazo foi cumprido, o projeto avançou” (causa)." } ] },
 
 { id:'comparativas', titulo:'Comparativas e conformativas',
   exp:'<p><b>Comparativas</b> comparam seres ou ações: <i>como, mais... (do) que, menos... (do) que, tão... quanto, tal qual, assim como</i>. O verbo costuma ficar subentendido: “Ela é tão dedicada quanto o irmão [é]”.</p><p><b>Conformativas</b> indicam acordo, conformidade: <i>conforme, consoante, segundo, como</i> (= conforme).</p>',
@@ -454,7 +758,17 @@ const T = [
     en:'Assinale a alternativa que apresenta oração subordinada adverbial comparativa.',
     alts:['Como chovia, ficamos em casa.','Fez tudo como o chefe pediu.','À medida que lia, entendia melhor.','Ele trabalha mais do que fala.','Embora fosse tarde, continuou.'], c:3,
     notas:['Causal.','Conformativa (= conforme o chefe pediu).','Proporcional.','Correta: compara o quanto ele trabalha com o quanto fala.','Concessiva.'],
-    com:'A estrutura “mais... do que” estabelece uma comparação de superioridade entre duas ações.' } ] },
+    com:'A estrutura “mais... do que” estabelece uma comparação de superioridade entre duas ações.' },
+  { id:"comparativas-4", tipo:"Classificação", trecho:"O relatório foi elaborado <b>consoante</b> as orientações da auditoria.",
+    en:"No trecho, o conectivo destacado estabelece relação de:",
+    alts:["comparação.","conformidade.","causa.","concessão.","proporção."], c:1,
+    notas:["Não há comparação entre termos.","Correta: “consoante” = conforme, segundo.","Não há causa.","Não há concessão.","Não há proporção."],
+    com:"“Consoante”, “conforme”, “segundo” e “como” (= conforme) são conformativos: indicam que algo foi feito de acordo com outra coisa." },
+  { id:"comparativas-5", tipo:"Exceção", trecho:null,
+    en:"O vocábulo “como” tem valor comparativo em todas as alternativas, EXCETO em:",
+    alts:["O auditório ficou cheio <b>como</b> um estádio em dia de final.","Leve documento oficial com foto, <b>como</b> o edital orienta.","É tão organizada <b>como</b> a colega de setor.","Nada a motiva tanto <b>como</b> um bom desafio.","Ela resolve as questões <b>como</b> uma professora experiente."], c:1,
+    notas:["Compara o auditório a um estádio.","Correta: aqui “como” = conforme (valor conformativo).","“Tão... como” é comparativo.","“Tanto... como” é comparativo.","Compara o modo de resolver ao de uma professora."],
+    com:"Teste da troca: se “como” puder virar “conforme” ou “segundo”, é conformativo; se virar “tal qual” ou “assim como”, é comparativo." } ] },
 
 { id:'polissemicos', titulo:'Conectivos polissêmicos',
   exp:'<p>Alguns conectivos têm <b>mais de um valor</b>, e só o contexto decide:</p><ul><li><b>como</b>: causa, comparação ou conformidade</li><li><b>desde que</b>: condição (subjuntivo) ou tempo (indicativo)</li><li><b>pois</b>: explicação (antes do verbo) ou conclusão (depois do verbo)</li><li><b>e</b>: adição ou oposição</li><li><b>que</b>: integrante, relativo, consecutivo, comparativo ou explicativo</li><li><b>enquanto</b>: tempo ou contraste</li><li><b>conforme</b>: conformidade ou proporção</li></ul>',
@@ -478,7 +792,19 @@ const T = [
     en:'Assinale a alternativa em que “desde que” tem valor condicional.',
     alts:['Desde que chegou à cidade, trabalha no hospital.','Você pode sair mais cedo, desde que termine o relatório.','Não o vejo desde que se mudou.','Desde que o novo diretor assumiu, os prazos melhoraram.','Ela mudou muito desde que entrou na universidade.'], c:1,
     notas:['Temporal: verbo no indicativo (“chegou”).','Correta: o verbo no subjuntivo (“termine”) indica condição.','Temporal.','Temporal.','Temporal.'],
-    com:'A pista é o modo verbal: subjuntivo indica condição (= contanto que); indicativo indica tempo (= a partir do momento em que).' } ] },
+    com:'A pista é o modo verbal: subjuntivo indica condição (= contanto que); indicativo indica tempo (= a partir do momento em que).' },
+  { id:"polissemicos-4", tipo:"Classificação", trecho:"<b>Conforme</b> a data da prova se aproximava, a confiança da turma crescia.",
+    en:"No trecho, o conectivo destacado tem valor:",
+    alts:["conformativo.","proporcional.","causal.","concessivo.","condicional."], c:1,
+    notas:["Aqui não significa “de acordo com”.","Correta: “conforme” = à medida que; as duas coisas crescem juntas.","Não há causa.","Não há concessão.","Não há condição."],
+    com:"“Conforme” é conformativo (“conforme o edital”) ou proporcional (“conforme o tempo passa”). A ideia de progressão indica proporção." },
+  { id:"polissemicos-5", tipo:"Afirmativas", trecho:null,
+    en:"Analise as afirmações sobre o valor dos conectivos destacados.",
+    itens:["Em “Uns preferem estudar cedo, <b>enquanto</b> outros rendem mais à noite”, o conectivo expressa contraste.","Em “<b>Desde que</b> começou a revisar, melhorou muito”, o conectivo é condicional.","Em “Perguntei <b>se</b> havia vagas”, o “se” é conjunção integrante.","Em “<b>Como</b> estava bem preparada, terminou a prova com folga”, o “como” é causal."],
+    fecho:"Estão corretas, apenas:",
+    alts:["1 e 2.","1, 3 e 4.","2 e 3.","2, 3 e 4.","1, 2, 3 e 4."], c:1,
+    notas:["A 2 está errada, e faltam a 3 e a 4.","Correta: só a afirmação 2 está errada.","A 2 está errada.","A 2 está errada.","A 2 está errada: com indicativo, “desde que” é temporal."],
+    com:"1) Certo: “enquanto” = ao passo que. 2) Errado: “desde que” + indicativo é temporal. 3) Certo: a oração pode virar “isso”. 4) Certo: “como” no início = já que." } ] },
 
 { id:'pontuacao', titulo:'Pontuação com conectivos',
   exp:'<p>Conjunções como <i>porém, contudo, todavia, entretanto, no entanto, portanto</i> e <i>logo</i> podem mudar de lugar. <b>Deslocadas</b> para o meio da oração, ficam <b>entre vírgulas</b>: “Os recursos, <b>porém</b>, não chegaram”.</p><p>O <b>“mas”</b> não se desloca: vem no início da oração, com vírgula antes dele, e não depois.</p><p>A oração adverbial <b>antes</b> da principal é separada por vírgula: “<b>Embora</b> chovesse, saímos”. E nunca se separa o sujeito do verbo com vírgula.</p>',
@@ -500,7 +826,17 @@ const T = [
     en:'Assinale a alternativa corretamente pontuada em que o “pois” tem valor conclusivo.',
     alts:['O prazo terminou; o sistema foi, pois, fechado.','O prazo terminou o sistema foi pois fechado.','O prazo terminou; o sistema foi pois, fechado.','O prazo, terminou, pois o sistema foi fechado.','Pois, o prazo terminou o sistema foi fechado.'], c:0,
     notas:['Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”.','Faltam o sinal entre as orações e as vírgulas em torno de “pois”.','Falta a vírgula antes de “pois”.','A vírgula separa o sujeito “O prazo” do verbo, e o “pois” antes do verbo seria explicativo.','“Pois” no início e sem sinal entre as orações não forma um período correto.'],
-    com:'O “pois” conclusivo vem depois do verbo e isolado por vírgulas: “o sistema foi, pois, fechado” = “o sistema foi, portanto, fechado”.' } ] },
+    com:'O “pois” conclusivo vem depois do verbo e isolado por vírgulas: “o sistema foi, pois, fechado” = “o sistema foi, portanto, fechado”.' },
+  { id:"pontuacao-4", tipo:"Pontuação", trecho:null,
+    en:"Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão.",
+    alts:["A turma, revisou toda a matéria; há porém, tempo para mais um simulado.","A turma revisou toda a matéria; há porém tempo, para mais um simulado.","A turma revisou, toda a matéria, há, porém tempo para mais um simulado.","A turma revisou toda a matéria; há, porém, tempo para mais um simulado.","A turma revisou toda a matéria, há porém, tempo para mais um simulado."], c:3,
+    notas:["Não se separa o sujeito do verbo, e falta vírgula antes de “porém”.","“Porém” deslocado deve ficar entre vírgulas, e a vírgula antes de “para” é indevida.","Não se separa o verbo do objeto, e falta a segunda vírgula de “porém”.","Correta: ponto e vírgula entre as orações e “porém” entre vírgulas.","Falta a vírgula antes de “porém”."],
+    com:"Conjunção adversativa deslocada (porém, contudo, todavia, entretanto) fica entre vírgulas. O ponto e vírgula separa bem as duas orações." },
+  { id:"pontuacao-5", tipo:"Conceito", trecho:null,
+    en:"Sobre a pontuação das conjunções adversativas, é correto afirmar que",
+    alts:["o “mas” pode ser deslocado para o meio da oração, entre vírgulas.","o “mas” nunca pode ser precedido de vírgula.","é obrigatório o uso de ponto e vírgula antes de “porém”.","“porém”, “contudo” e “todavia”, quando deslocados, ficam isolados por vírgulas.","“todavia” não pode iniciar período."], c:3,
+    notas:["O “mas” fica sempre no início da oração que introduz.","Em regra, usa-se vírgula antes do “mas”.","Pode-se usar vírgula, ponto e vírgula ou ponto, conforme a estrutura.","Correta: deslocadas, essas conjunções vêm entre vírgulas.","“Todavia” pode iniciar período: “Todavia, o prazo foi mantido.”"],
+    com:"Só o “mas” é fixo no início da oração. As demais adversativas podem mudar de lugar e, deslocadas, ficam entre vírgulas." } ] },
 
 { id:'relativos', titulo:'Pronomes relativos',
   exp:'<p>Ligam orações <b>retomando um termo anterior</b> (o antecedente): <i>que, o qual</i> (e flexões), <i>cujo, onde, quem, quanto</i>.</p><p>A preposição exigida pelo verbo da oração vem <b>antes do relativo</b>: “o livro <b>de que</b> preciso” (precisar de); “o cargo <b>a que</b> me candidatei” (candidatar-se a).</p><ul><li><b>Cujo</b> indica posse, concorda com a coisa possuída e não aceita artigo depois: “cujo o” é erro.</li><li><b>Onde</b> só se usa para lugar físico; para tempo ou situação, use “em que”.</li></ul>',
@@ -522,7 +858,17 @@ const T = [
     en:'Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “Este é o cargo _____ todos aspiram.”',
     alts:['que','de que','em que','cujo','a que'], c:4,
     notas:['Falta a preposição exigida por “aspirar”.','“Aspirar”, no sentido de desejar, pede “a”, não “de”.','“Aspirar” não pede “em”.','“Cujo” indica posse, o que não ocorre aqui.','Correta: “aspirar a” (desejar) exige a preposição antes do relativo.'],
-    com:'Quem aspira (deseja), aspira a algo: “o cargo a que todos aspiram” ou “o cargo ao qual todos aspiram”.' } ] },
+    com:'Quem aspira (deseja), aspira a algo: “o cargo a que todos aspiram” ou “o cargo ao qual todos aspiram”.' },
+  { id:"relativos-4", tipo:"Lacuna", trecho:null,
+    en:"Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “O cargo _____ ela concorre exige conhecimentos de gestão de pessoas.”",
+    alts:["que","a que","onde","cujo","de que"], c:1,
+    notas:["Falta a preposição exigida por “concorrer”.","Correta: quem concorre, concorre a algo: “a que” (ou “ao qual”).","“Onde” só se usa para lugar físico.","“Cujo” indica posse.","“Concorrer” não pede a preposição “de”."],
+    com:"A preposição do relativo vem da regência do verbo da oração adjetiva: concorrer a → “o cargo a que ela concorre”." },
+  { id:"relativos-5", tipo:"Correção", trecho:null,
+    en:"Assinale a alternativa em que o pronome relativo “onde” está empregado de acordo com a norma-padrão.",
+    alts:["A reunião onde definimos o cronograma foi produtiva.","O critério onde a comissão se baseou foi divulgado.","A sala onde a prova será aplicada fica no térreo.","Houve um momento onde todos aplaudiram a equipe.","A situação onde o diálogo resolveu o impasse virou exemplo."], c:2,
+    notas:["Reunião não é lugar físico: “em que” ou “na qual”.","Critério não é lugar físico, e “basear-se” pede “em”: “em que” ou “no qual”.","Correta: “sala” é lugar físico.","Momento é tempo: “em que”.","Situação não é lugar físico: “em que” ou “na qual”."],
+    com:"Na norma-padrão, “onde” retoma apenas lugar físico. Para tempo, situação ou ideia, use “em que” ou “no qual”." } ] },
 
 { id:'operadores', titulo:'Operadores argumentativos',
   exp:'<p>Advérbios e locuções também orientam o argumento do texto:</p><ul><li><b>acréscimo e reforço</b>: além disso, ademais, inclusive, até mesmo</li><li><b>reformulação</b>: isto é, ou seja, quer dizer</li><li><b>retificação</b>: aliás, ou melhor</li><li><b>conclusão</b>: em suma, enfim, em síntese</li><li><b>exemplificação</b>: por exemplo, como</li></ul><p>“Até” e “inclusive” introduzem o argumento <b>mais forte</b> de uma série.</p>',
@@ -544,7 +890,17 @@ const T = [
     en:'No trecho, a expressão destacada tem a função de:',
     alts:['introduzir uma alternativa, por conter “ou”.','acrescentar um argumento contrário.','esclarecer, reformulando, o que foi dito.','expressar condição.','indicar finalidade.'], c:2,
     notas:['Apesar do “ou”, a expressão não apresenta uma escolha.','A segunda parte confirma a primeira.','Correta: “ou seja” reformula “improrrogável” em termos mais simples.','Não há hipótese.','Não há objetivo.'],
-    com:'“Ou seja”, “isto é” e “quer dizer” introduzem uma reformulação que explica o que veio antes.' } ] }
+    com:'“Ou seja”, “isto é” e “quer dizer” introduzem uma reformulação que explica o que veio antes.' },
+  { id:"operadores-4", tipo:"Função", trecho:"A meta foi atingida, <b>ou seja</b>, todos os processos foram concluídos no prazo.",
+    en:"No trecho, a expressão destacada tem a função de:",
+    alts:["introduzir uma ressalva.","reformular ou esclarecer o que foi dito.","introduzir uma condição.","marcar oposição.","indicar finalidade."], c:1,
+    notas:["Não há ressalva.","Correta: “ou seja” = isto é; explica o que significa atingir a meta.","Não há condição.","Não há oposição.","Não há finalidade."],
+    com:"“Ou seja”, “isto é” e “quer dizer” reformulam ou esclarecem uma ideia anterior." },
+  { id:"operadores-5", tipo:"Função", trecho:"O projeto melhorou o atendimento e, <b>até mesmo</b>, reduziu os custos do setor.",
+    en:"No trecho, a expressão destacada:",
+    alts:["introduz uma conclusão.","marca uma concessão.","corrige uma informação anterior.","introduz o argumento mais forte, na mesma direção dos anteriores.","estabelece uma comparação."], c:3,
+    notas:["Não há conclusão.","Não há concessão.","Não há correção (como faria “ou melhor”).","Correta: “até mesmo” acrescenta o argumento mais forte da escala.","Não há comparação."],
+    com:"“Até”, “até mesmo” e “inclusive” marcam o argumento mais forte de uma série que aponta na mesma direção." } ] }
 ];
 
 const CFG = {"id": "conectivos", "name": "Conectivos", "key": "conectivos-fade-v1", "h1": "Questões de conectivos", "chips": "Conectivos", "t20": "Como a prova", "note20": "A prova de Assistente em Administração da UFPE de 2023 teve 20 questões de Português", "video": {"src": "conectivos-intro.mp4", "poster": "conectivos-intro.jpg", "label": "Vídeo: o que são conectivos, em 3 minutos", "cap": "O que são conectivos, em 3 minutos. Vídeo com narração."}, "about": "São 42 questões inéditas, feitas para treino, no formato que a FADE-UFPE usou nas provas da UFPE: cinco alternativas (A a E), comandos como “Sobre o conectivo destacado, é correto afirmar que ele” e afirmativas numeradas com “Estão corretas, apenas”."};
@@ -607,12 +963,22 @@ Q.forEach(q => {
   q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
 });
 
-let st = { ans:{}, prova:null, provas:0 };
-const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'' };
+let st = { ans:{}, prova:null, provas:0, ord:{} };
+const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'', retry:new Set(), ganho:{} };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
 try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
 const load = () => { try { const d = JSON.parse(localStorage.getItem(K)); if (d && typeof d === 'object') return d; } catch (e) {} return null; };
 let qObs = null, viewClick = null;
+
+/* ordem sorteada das alternativas: guarda a posição de cada alternativa original */
+function okPerm(p, n){ return Array.isArray(p) && p.length === n && new Set(p).size === n && p.every(x => Number.isInteger(x) && x >= 0 && x < n); }
+function novaOrdem(q, antiga){
+  const n = q.alts.length, ant = okPerm(antiga, n) ? antiga.indexOf(q.c) : -1;
+  let p = null;
+  for (let t = 0; t < 40; t++) { p = shuffle([...Array(n).keys()]); if (p.indexOf(q.c) !== ant) break; }
+  return p;
+}
+function ordem(q){ if (!okPerm(st.ord[q.id], q.alts.length)) { st.ord[q.id] = novaOrdem(q); save(); } return st.ord[q.id]; }
 
 function normalize(s){
   const ans = {};
@@ -624,7 +990,10 @@ function normalize(s){
     if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
   } else p = null;
   const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
-  return { ans, prova:p, provas };
+  const ord = {};
+  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length)) ord[k] = s.ord[k];
+  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length)) po[k] = p.ord[k]; p.ord = po; }
+  return { ans, prova:p, provas, ord };
 }
 
 const stats = () => {
@@ -635,7 +1004,20 @@ const stats = () => {
 const nextTopic = () => { const i = T.findIndex(t => t.qs.some(q => st.ans[q.id] === undefined)); return i < 0 ? 0 : i; };
 
 /* ---------- moldura: topo, lateral, coluna de progresso ---------- */
-function drawTop(){ $('#pts span').textContent = stats().pts + ' pts'; }
+function drawTop(){
+  const j = JOGO.estado(), el = $('#pts');
+  el.querySelector('i').textContent = j.nivel.n;
+  el.querySelector('span').textContent = j.xp + ' XP';
+  el.title = 'Nível ' + j.nivel.n + ': ' + j.nivel.nome + ' · ' + j.xp + ' XP';
+}
+function lvHTML(j){
+  const nv = j.nivel;
+  return '<div class="lvh"><span class="lvn" aria-hidden="true">' + nv.n + '</span><div class="lvt"><b>Nível ' + nv.n + ' · ' + nv.nome + '</b><span>' + j.xp + ' XP' + (nv.b === null ? ' · nível máximo' : ' · faltam ' + nv.falta + ' para o nível ' + (nv.n + 1)) + '</span></div></div>' +
+    '<div class="xpbar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nv.pct + '"><i style="width:' + nv.pct + '%"></i></div>' +
+    '<div class="lvs"><span class="fire' + (j.estudouHoje ? ' on' : '') + '">' + JOGO.svg('chama', 15) + (j.seq ? 'Sequência: ' + j.seq + (j.seq === 1 ? ' dia' : ' dias') : 'Comece sua sequência') + '</span>' +
+    '<span class="goal' + (j.hoje >= j.meta ? ' on' : '') + '">' + JOGO.svg('meta', 15) + 'Hoje: ' + Math.min(j.hoje, j.meta) + '/' + j.meta + '</span>' +
+    '<a href="index.html#conquistas">' + JOGO.svg('medalha', 15) + j.feitas + '/' + j.conq.length + ' conquistas</a></div>';
+}
 
 function drawSide(active){
   $('#side').innerHTML = '<p class="sl sl0">Matérias</p><a class="si" href="index.html">' + ico('inicio') + '<span>Escolher matéria</span></a>' + SUBJ.map(s => '<a class="si' + (s.id === CFG.id ? ' cur' : '') + '" href="' + s.href + '">' + ico(s.icon) + '<span>' + s.name + '</span></a>').join('') + '<p class="sl">' + CFG.name + '</p>' +
@@ -657,7 +1039,7 @@ function chipRow(active){
 
 const MISSOES = [
   { t:'Primeira questão', d:() => 'Responda a qualquer questão do banco.', ok:s => s.feitas >= 1, a:['Responder agora', () => '#topico-1'] },
-  { t:'Tópico completo', d:() => 'Responda as três questões de um tópico.', ok:() => T.some(t => t.qs.every(q => st.ans[q.id] !== undefined)), a:['Continuar', () => '#topico-' + (nextTopic() + 1)] },
+  { t:'Tópico completo', d:() => 'Responda a todas as questões de um tópico.', ok:() => T.some(t => t.qs.every(q => st.ans[q.id] !== undefined)), a:['Continuar', () => '#topico-' + (nextTopic() + 1)] },
   { t:'Dez acertos', d:s => 'Acerte 10 questões. Você tem ' + s.certas + '.', ok:s => s.certas >= 10, a:['Ver questões sem resposta', () => '#', 'none'] },
   { t:'Modo prova', d:() => 'Entregue uma prova completa.', ok:() => st.provas >= 1, a:['Fazer prova', () => '#prova'] }
 ];
@@ -666,15 +1048,15 @@ function drawAside(){
   const s = stats(), pct = Math.round(s.feitas / NQ * 100), acc = s.feitas ? Math.round(s.certas / s.feitas * 100) : 0;
   const R = 36, C = 2 * Math.PI * R;
   let cur = MISSOES.findIndex(m => !m.ok(s));
-  $('#aside').innerHTML =
+  $('#aside').innerHTML = '<div class="box"><p class="boxt">Seu nível</p>' + lvHTML(JOGO.estado()) + '</div>' +
     '<div class="box"><p class="boxt">Seu progresso</p><div class="prog"><div class="ring"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - s.feitas / NQ)).toFixed(1) + '" transform="rotate(-90 42 42)"/></svg><b>' + pct + '%</b></div>' +
-    '<p class="pl"><strong>' + s.feitas + ' de ' + NQ + ' respondidas</strong>' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + (s.feitas ? ' (' + acc + '%)' : '') + ' · ' + s.pts + ' pts</p></div></div>' +
+    '<p class="pl"><strong>' + s.feitas + ' de ' + NQ + ' respondidas</strong>' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + (s.feitas ? ' (' + acc + '%)' : '') + '</p></div></div>' +
     '<div class="box"><p class="boxt">Missões</p><ol class="steps">' + MISSOES.map((m, i) => {
       const done = m.ok(s), c = done ? 'done' : i === cur ? 'cur' : 'todo';
       const act = c === 'cur' ? '<a class="pill" href="' + m.a[1]() + '"' + (m.a[2] ? ' data-f="' + m.a[2] + '"' : '') + '>' + m.a[0] + '</a>' : '';
       return '<li class="' + c + '"><span class="sn">' + (done ? '✓' : i + 1) + '</span><div><b>' + m.t + '</b><span class="sd">' + m.d(s) + '</span>' + act + '</div></li>';
     }).join('') + '</ol></div>' +
-    '<div class="box about"><p class="boxt">Sobre as questões</p><p>' + CFG.about + '</p><p>Cada acerto vale ' + PTS + ' pontos. Suas respostas ficam salvas só neste navegador.</p><button type="button" class="reset" id="reset">Apagar minhas respostas</button><div id="resetbox"></div></div>';
+    '<div class="box about"><p class="boxt">Sobre as questões</p><p>' + CFG.about + '</p><p><b>Como ganhar XP</b></p><ul class="xpl"><li>Acerto: +10 XP</li><li>Tentativa errada: +2 XP</li><li>Acertar ao refazer uma que você errou: +5 XP</li><li>A cada 3 acertos seguidos: +5 XP</li><li>Meta do dia (' + JOGO.META + ' questões): +20 XP</li><li>Modo prova: +15 XP e +3 por acerto</li></ul><p>As alternativas aparecem em ordem sorteada, e a ordem muda quando você refaz a questão. Suas respostas e seu XP ficam salvos só neste navegador.</p><button type="button" class="reset" id="reset">Apagar minhas respostas</button><div id="resetbox"></div></div>';
 }
 $('#aside').addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
@@ -684,31 +1066,35 @@ $('#aside').addEventListener('click', e => {
   if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
 });
 
-function refresh(){ drawTop(); drawAside(); }
+function refresh(){ drawTop(); drawAside(); const m = $('.lvmini'); if (m) m.innerHTML = lvHTML(JOGO.estado()); }
 
 /* ---------- questões ---------- */
-function qBlock(q, chosen, reveal){
+function qBlock(q, chosen, reveal, perm){
+  perm = perm || ordem(q);
   let h = '';
   if (q.texto) h += '<div class="trecho"><span class="lbl">Leia o texto:</span>' + q.texto.map(p => '<p>' + p + '</p>').join('') + '</div>';
   else if (q.trecho) h += '<div class="trecho"><span class="lbl">Releia o trecho:</span><p>' + q.trecho + '</p></div>';
   h += '<p class="enun">' + q.en + '</p>';
   if (q.itens) h += '<ol class="itens">' + q.itens.map((x, i) => '<li><span>' + (i + 1) + ')</span><div>' + x + '</div></li>').join('') + '</ol><p class="enun">' + q.fecho + '</p>';
-  h += '<div class="alts" role="group" aria-label="Alternativas">' + q.alts.map((a, i) => {
+  h += '<div class="alts" role="group" aria-label="Alternativas">' + perm.map((i, pos) => {
+    const a = q.alts[i];
     let c = 'alt';
     if (reveal) { c += ' done'; if (i === q.c) c += ' ok'; else if (i === chosen) c += ' bad'; }
     else if (i === chosen) c += ' sel';
-    return '<button type="button" class="' + c + '" data-i="' + i + '" aria-pressed="' + (i === chosen) + '"><span class="b">' + L[i] + '</span><span class="tx">' + a + (reveal ? '<small class="nota">' + q.notas[i] + '</small>' : '') + '</span></button>';
+    return '<button type="button" class="' + c + '" data-i="' + i + '" aria-pressed="' + (i === chosen) + '"><span class="b">' + L[pos] + '</span><span class="tx">' + a + (reveal ? '<small class="nota">' + q.notas[i] + '</small>' : '') + '</span></button>';
   }).join('') + '</div>';
   if (reveal) {
-    const ok = chosen === q.c;
-    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? 'Você acertou: letra ' + L[q.c] + '. +' + PTS + ' pts' : 'Você marcou ' + L[chosen] + '. Gabarito: letra ' + L[q.c] + '.') + '</strong><p>' + q.com + '</p></div>';
+    const ok = chosen === q.c, gx = ui.ganho[q.id], lc = L[perm.indexOf(q.c)];
+    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? 'Você acertou: letra ' + lc + '.' + (gx ? ' +' + gx + ' XP' : '') : 'Você marcou ' + L[perm.indexOf(chosen)] + '. Gabarito: letra ' + lc + '.' + (gx ? ' +' + gx + ' XP pela tentativa.' : '')) + '</strong><p>' + q.com + '</p>' +
+      (ok ? '' : '<p class="fbt">Releia o comentário e toque em Refazer: as alternativas mudam de ordem.</p>') + '</div>';
   }
   return h;
 }
 
 function cardHTML(q, lessonMode){
   const t = T[q.ti], a = st.ans[q.id], done = a !== undefined, open = lessonMode || ui.open.has(q.id);
-  const status = done ? (a === q.c ? '<span class="st ok">✓ Acertou</span>' : '<span class="st bad">✗ Errou</span>') : '<span class="st"><i class="coin">+</i>' + PTS + ' pts</span>';
+  const pot = done ? 0 : JOGO.potencial(CFG.id, q.id);
+  const status = done ? (a === q.c ? '<span class="st ok">✓ Acertou</span>' : '<span class="st bad">✗ Errou</span>') : pot ? '<span class="st"><i class="coin">+</i>' + pot + ' XP</span>' : '<span class="st tr">Treino</span>';
   let h = '<article class="card" data-id="' + q.id + '"' + (lessonMode ? ' data-lesson="1"' : '') + '><div class="ch"><span class="av">' + ico(t.id, 18) + '</span><span class="tg">' + q.tipo + '</span><span class="cm"><b>' + t.titulo + '</b> · Questão ' + (q.k + 1) + '</span>' + status + '</div>';
   if (open) {
     h += '<div class="cx">' + qBlock(q, a, done) + '</div><div class="cf">' +
@@ -740,12 +1126,16 @@ $('#main').addEventListener('click', e => {
       if (!opening && n && n.getBoundingClientRect().top < 70) n.scrollIntoView({ block:'start' });
       return;
     }
-    if (e.target.closest('.redo')) { delete st.ans[id]; save(); redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar(); return; }
+    if (e.target.closest('.redo')) { refazer([QI[id]]); redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar(); return; }
     const b = e.target.closest('.alt');
     if (b && st.ans[id] === undefined) {
-      st.ans[id] = +b.dataset.i; save();
+      const q = QI[id], v = +b.dataset.i, t = T[q.ti];
+      st.ans[id] = v; save();
+      const ev = JOGO.responder({ subj:CFG.id, id, certo:v === q.c, topicoOk:t.qs.every(x => st.ans[x.id] === x.c), materiaOk:Q.every(x => st.ans[x.id] !== undefined) });
+      ui.ganho[id] = ev.filter(x => x.t === 'xp').reduce((s2, x) => s2 + x.v, 0);
       const n = redraw(id); refresh(); if (ui.view === 'lesson') setLessonBar();
       const fb = n && n.querySelector('.fb'); if (fb) fb.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      JOGO.mostrar(ev);
     }
     return;
   }
@@ -755,6 +1145,19 @@ $('#main').addEventListener('change', e => {
   if (e.target.id === 'ftopic') { ui.topic = e.target.value; drawFeed(); }
   if (e.target.id === 'fstatus') { ui.status = e.target.value; drawFeed(); }
 });
+
+function refazer(qs){
+  qs.forEach(q => { delete st.ans[q.id]; delete ui.ganho[q.id]; st.ord[q.id] = novaOrdem(q, st.ord[q.id]); });
+  save();
+}
+function refazerErros(){
+  const qs = Q.filter(q => st.ans[q.id] !== undefined && st.ans[q.id] !== q.c);
+  if (!qs.length) return;
+  refazer(qs);
+  ui.retry = new Set(qs.map(q => q.id)); ui.status = 'retry'; ui.topic = 'all'; ui.query = ''; $('#q').value = '';
+  if (location.hash.length > 1) location.hash = ''; else home();
+  const f = $('.filters'); if (f) f.scrollIntoView({ behavior:'smooth', block:'start' });
+}
 
 function setView(v, side){
   ui.view = v; viewClick = null;
@@ -768,15 +1171,17 @@ function setView(v, side){
 /* ---------- feed (início) ---------- */
 function home(){
   setView('home', 'home');
-  const s = stats(), nt = nextTopic();
+  const s = stats(), nt = nextTopic(), nErr = s.feitas - s.certas;
+  if (ui.status === 'retry' && !ui.retry.size) ui.status = 'all';
   const cont = s.feitas === 0 ? 'Começar pelo tópico 1: ' + T[0].titulo : s.feitas === NQ ? 'Rever desde o tópico 1' : '+ Continuar no tópico ' + (nt + 1) + ': ' + T[nt].titulo;
   $('#main').innerHTML = chipRow('home') +
     '<section class="hero"><h1 class="ttl">' + CFG.h1 + '</h1><p class="sub">' + NQ + ' questões inéditas no formato da FADE-UFPE, com explicação por tópico e comentário de cada alternativa.</p>' +
+    '<div class="lvmini">' + lvHTML(JOGO.estado()) + '</div>' +
     (CFG.video ? '<figure class="vid"><video src="' + CFG.video.src + '" poster="' + CFG.video.poster + '" controls playsinline preload="metadata" aria-label="' + CFG.video.label + '"></video><figcaption>' + CFG.video.cap + '</figcaption></figure>' : '') +
-    '<div class="acts"><a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a></div>' +
-    '<p class="mstat">' + s.feitas + ' de ' + NQ + ' respondidas · ' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + ' · ' + s.pts + ' pts</p></section>' +
+    '<div class="acts"><a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a>' + (nErr ? '<button type="button" class="opill" id="retry">Refazer ' + (nErr === 1 ? 'a que errei' : 'as ' + nErr + ' que errei') + '</button>' : '') + '</div>' +
+    '<p class="mstat">' + s.feitas + ' de ' + NQ + ' respondidas · ' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + '</p></section>' +
     '<div class="filters"><label class="fsel"><span hidden>Tópico</span><select id="ftopic" aria-label="Filtrar por tópico"><option value="all">Todos os tópicos</option>' + T.map(t => '<option value="' + t.id + '">' + t.titulo + '</option>').join('') + '</select></label>' +
-    '<label class="fsel"><span hidden>Situação</span><select id="fstatus" aria-label="Filtrar por situação"><option value="all">Todas as questões</option><option value="none">Sem resposta</option><option value="ok">Acertei</option><option value="bad">Errei</option></select></label></div>' +
+    '<label class="fsel"><span hidden>Situação</span><select id="fstatus" aria-label="Filtrar por situação"><option value="all">Todas as questões</option><option value="none">Sem resposta</option><option value="ok">Acertei</option><option value="bad">Errei</option>' + (ui.retry.size ? '<option value="retry">Refazendo (' + ui.retry.size + ')</option>' : '') + '</select></label></div>' +
     '<a class="cont" href="#topico-' + (s.feitas === NQ ? 1 : nt + 1) + '">' + cont + '</a>' +
     '<div id="feed"></div>';
   $('#ftopic').value = ui.topic; $('#fstatus').value = ui.status;
@@ -792,12 +1197,16 @@ function drawFeed(){
     if (ui.status === 'none' && a !== undefined) return false;
     if (ui.status === 'ok' && a !== q.c) return false;
     if (ui.status === 'bad' && (a === undefined || a === q.c)) return false;
+    if (ui.status === 'retry' && !ui.retry.has(q.id)) return false;
     return words.every(w => q.hay.includes(w));
   });
   const filtered = ui.topic !== 'all' || ui.status !== 'all' || words.length;
   feed.innerHTML = '<p class="count">' + (filtered ? list.length + (list.length === 1 ? ' questão encontrada' : ' questões encontradas') : NQ + ' questões') + (ui.query.trim() ? ' para “' + ui.query.trim().replace(/[&<>"']/g, '') + '”' : '') + '</p>' +
     (list.length ? list.map(q => cardHTML(q, false)).join('') : '<div class="empty"><b>Nenhuma questão encontrada</b>Tente outra palavra ou limpe os filtros.<br><button type="button" class="opill" id="clear" style="margin-top:14px">Limpar filtros</button></div>');
-  viewClick = e => { if (e.target.closest('#clear')) { ui.topic = 'all'; ui.status = 'all'; ui.query = ''; $('#q').value = ''; home(); } };
+  viewClick = e => {
+    if (e.target.closest('#clear')) { ui.topic = 'all'; ui.status = 'all'; ui.query = ''; $('#q').value = ''; home(); }
+    if (e.target.closest('#retry')) refazerErros();
+  };
 }
 
 /* ---------- tópico ---------- */
@@ -822,9 +1231,12 @@ function lesson(n){
     if (ui.view !== 'lesson') return;
     const all = t.qs.every(q => st.ans[q.id] !== undefined);
     const next = i < NT - 1 ? '<a class="pill blue" href="#topico-' + (i + 2) + '">Próximo tópico →</a>' : '<a class="pill blue" href="#prova">Fazer o modo prova</a>';
-    bar.innerHTML = (bar.dataset.inq === '1' || all) ? next : '<button type="button" class="pill blue" id="toq">Ir para as questões ↓</button>';
+    bar.innerHTML = all ? '<button type="button" class="opill" id="redoT">Refazer tópico</button>' + next : bar.dataset.inq === '1' ? next : '<button type="button" class="pill blue" id="toq">Ir para as questões ↓</button>';
   };
-  bar.onclick = e => { if (e.target.closest('#toq')) $('#qs').scrollIntoView({ behavior:'smooth', block:'start' }); };
+  bar.onclick = e => {
+    if (e.target.closest('#toq')) $('#qs').scrollIntoView({ behavior:'smooth', block:'start' });
+    if (e.target.closest('#redoT')) { refazer(t.qs); t.qs.forEach(q => redraw(q.id)); refresh(); setLessonBar(); $('#qs').scrollIntoView({ behavior:'smooth', block:'start' }); }
+  };
   bar.dataset.inq = '0';
   setLessonBar();
   qObs = new IntersectionObserver(es => { bar.dataset.inq = es[0].isIntersecting ? '1' : '0'; setLessonBar(); }, { rootMargin:'0px 0px -35% 0px' });
@@ -841,7 +1253,8 @@ function setup(){
     '<div class="sizes">' + opts.map(o => '<button type="button" class="size" data-n="' + o[0] + '"><b>' + o[0] + '</b><strong>' + o[1] + '</strong><span>' + o[2] + '</span></button>').join('') + '</div>';
   viewClick = e => {
     const b = e.target.closest('.size'); if (!b) return;
-    st.prova = { order: shuffle(Q.map(q => q.id)).slice(0, +b.dataset.n), resp:{}, i:0, fim:false };
+    const order = shuffle(Q.map(q => q.id)).slice(0, +b.dataset.n);
+    st.prova = { order, resp:{}, i:0, fim:false, ord:Object.fromEntries(order.map(id => [id, novaOrdem(QI[id])])) };
     save(); exam();
   };
 }
@@ -855,7 +1268,7 @@ function exam(){
     const feitas = p.order.filter(id => p.resp[id] !== undefined).length;
     $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Modo prova</h1><p class="sub">' + feitas + ' de ' + n + ' marcadas. A correção aparece quando você entregar.</p>' +
       '<div class="dots" id="dots" aria-label="Ir para a questão">' + p.order.map((id, k) => '<button type="button" data-k="' + k + '" class="' + (p.resp[id] !== undefined ? 'has' : '') + (k === p.i ? ' cur' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>').join('') + '</div></section>' +
-      '<section class="exq"><div class="qh"><h2>Questão ' + pad(p.i + 1) + ' de ' + n + '</h2><span class="tg">' + q.tipo + '</span></div>' + qBlock(q, r, false) +
+      '<section class="exq"><div class="qh"><h2>Questão ' + pad(p.i + 1) + ' de ' + n + '</h2><span class="tg">' + q.tipo + '</span></div>' + qBlock(q, r, false, p.ord[q.id] || (p.ord[q.id] = novaOrdem(q))) +
       (confirming ? '<div class="confirm" id="conf"><span>Faltam ' + (n - feitas) + (n - feitas === 1 ? ' questão' : ' questões') + '. Entregar mesmo assim?</span><button type="button" class="pill" id="deliver">Entregar</button><button type="button" class="opill" id="cancel">Continuar</button></div>' : '') + '</section>';
     const dots = $('#dots'), cur = dots.querySelector('.cur');
     if (cur) dots.scrollLeft = cur.offsetLeft - dots.clientWidth / 2 + cur.clientWidth / 2;
@@ -863,7 +1276,13 @@ function exam(){
       (p.i < n - 1 ? '<button type="button" class="pill blue" id="next">Próxima →</button>' : '<button type="button" class="pill blue" id="end">Entregar prova</button>');
     if (confirming) $('#conf').scrollIntoView({ behavior:'smooth', block:'nearest' });
   };
-  const finish = () => { p.fim = true; st.provas = (st.provas || 0) + 1; save(); location.hash = '#resultado'; };
+  const finish = () => {
+    p.fim = true; st.provas = (st.provas || 0) + 1;
+    const ev = JOGO.prova({ subj:CFG.id, n:p.order.length, certas:p.order.filter(id => p.resp[id] === QI[id].c).length });
+    p.xp = ev.filter(x => x.t === 'xp').reduce((s2, x) => s2 + x.v, 0);
+    save(); location.hash = '#resultado';
+    setTimeout(() => JOGO.mostrar(ev), 250);
+  };
   const go = k => { p.i = k; save(); draw(); window.scrollTo(0, 0); };
   viewClick = e => {
     const d = e.target.closest('.dots button'); if (d) { go(+d.dataset.k); return; }
@@ -885,10 +1304,10 @@ function result(){
   setView('result', 'prova');
   const n = p.order.length, certas = p.order.filter(id => p.resp[id] === QI[id].c).length, pct = Math.round(certas / n * 100);
   const msg = pct >= 80 ? 'Ótimo desempenho. Revise só os pontos que errou.' : pct >= 60 ? 'Bom resultado. Volte às explicações dos tópicos que errou.' : 'Vale reler as explicações dos tópicos errados e fazer uma nova prova.';
-  $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Resultado do modo prova</h1><div class="big">' + certas + '<small>/' + n + '</small></div><p class="sub">' + pct + '% de acertos. ' + msg + '</p></section>' +
+  $('#main').innerHTML = '<section class="hero"><h1 class="ttl">Resultado do modo prova</h1><div class="big">' + certas + '<small>/' + n + '</small></div><p class="sub">' + pct + '% de acertos. ' + msg + (p.xp ? ' Você ganhou ' + p.xp + ' XP.' : '') + '</p></section>' +
     '<ul class="res">' + p.order.map((id, k) => {
-      const q = QI[id], t = T[q.ti], r = p.resp[id], ok = r === q.c;
-      return '<li><span class="n">' + pad(k + 1) + '</span><span><b>' + t.titulo + '</b><span class="who">Você: ' + (r === undefined ? 'em branco' : L[r]) + ' · Gabarito: ' + L[q.c] + (ok ? '' : ' · <a href="#topico-' + (q.ti + 1) + '">rever tópico</a>') + '</span></span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Certa' : '✗ Errada') + '</span></li>';
+      const q = QI[id], t = T[q.ti], r = p.resp[id], ok = r === q.c, po = (p.ord && p.ord[id]) || q.alts.map((x, i2) => i2);
+      return '<li><span class="n">' + pad(k + 1) + '</span><span><b>' + t.titulo + '</b><span class="who">Você: ' + (r === undefined ? 'em branco' : L[po.indexOf(r)]) + ' · Gabarito: ' + L[po.indexOf(q.c)] + (ok ? '' : ' · <a href="#topico-' + (q.ti + 1) + '">rever tópico</a>') + '</span></span><span class="st ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Certa' : '✗ Errada') + '</span></li>';
     }).join('') + '</ul><div class="pager"><button type="button" class="pill" id="again">Nova prova</button><a class="opill" href="#">Todas as questões</a></div>';
   viewClick = e => { if (e.target.closest('#again')) { st.prova = null; save(); location.hash = '#prova'; } };
 }
@@ -909,10 +1328,12 @@ $('#q').addEventListener('input', e => {
   else drawFeed();
 });
 window.addEventListener('hashchange', route);
+window.addEventListener('storage', e => { if (e.key === 'fade-jogo-v1') refresh(); });
 
 const start = d => {
   const s = (d && d.ans) ? d : load();
   if (s) st = normalize(s);
+  JOGO.importar(CFG.id, st.ans, Object.fromEntries(Q.map(q => [q.id, q.c])));
   window.claude?.hot?.snapshot?.(() => st);
   route();
 };
