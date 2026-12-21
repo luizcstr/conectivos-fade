@@ -78,15 +78,65 @@ html{scroll-padding-top:130px}
 .chiprow::-webkit-scrollbar{display:none}
 .tchip{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .tchip.on{background:var(--btn);color:var(--btnink)}
-.subjrow{display:flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:999px;background:var(--soft)}
-.spill{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.subjrow{display:flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:999px;background:var(--soft);overflow-x:auto;scrollbar-width:none}
+.subjrow::-webkit-scrollbar{display:none}
+.spill{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
 .spill.on{background:var(--btn);color:var(--btnink)}
 .spill.home{flex:none;width:44px;padding:0}
 .si.cur{color:var(--blue);font-weight:800}
 .sl0{margin-top:0}
 @media(min-width:860px){.subjrow{display:none!important}}
 @media(max-width:430px){.spill svg{display:none}.spill.home svg{display:block}}
-@media(max-width:380px){.spill{font-size:13px;gap:4px}.spill.home{width:38px}}
+@media(max-width:380px){.spill{font-size:13px;gap:4px;padding:0 10px}.spill.home{width:38px}}
+/* treino da discursiva */
+.rbox{border:1px solid var(--line);border-radius:22px;padding:20px;margin:18px 0 0;background:var(--card)}
+.rbox .h3{margin-top:0}
+.rcrit{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.rcrit li b{display:block;font-weight:900}
+.rcrit li span{display:block;color:var(--mute);font-size:15px}
+.rlist{display:grid;gap:12px}
+@media(min-width:700px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rcard{display:block;text-decoration:none;color:inherit}
+.rcard .cm{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rcard .st{margin-left:auto}
+.rcard h3{font-size:20px;font-weight:900;margin:12px 0 6px;letter-spacing:-.01em}
+.rcard p{margin:0;color:var(--mute);font-size:15px}
+.ctx{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:12px}
+.ctx b{display:block;font-weight:900}
+.ctx p{margin:6px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55}
+.ctx small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+.cmdt{font-weight:700;font-size:17px;margin:8px 0 0}
+.instr{margin:10px 0 0;padding-left:20px}
+.instr li{margin:4px 0}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rhead .h3{margin:0 auto 0 0}
+.rcount,.rtime{font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--mute)}
+.rcount.ok{background:var(--greenbg);color:var(--green)}
+.rcount.bad{background:var(--redbg);color:var(--red)}
+.sheet{display:block;width:100%;min-height:640px;margin-top:12px;padding:0 14px;border:1px solid var(--line);border-radius:14px;resize:vertical;font:17px/32px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card) repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px);background-attachment:local}
+.sheet:focus{outline:3px solid var(--blue);outline-offset:1px}
+.rhint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.rchecks{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rchecks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ri{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;margin-top:1px}
+.ri.ok{background:var(--greenbg);color:var(--green)}
+.ri.wrn{background:#fff2d6;color:#9a5b00}
+.ri.bad{background:var(--redbg);color:var(--red)}
+.ri.inf{background:var(--soft);color:var(--mute)}
+.crit{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:14px 0 0}
+.crit legend{font-weight:800;padding:0}
+.crit legend b{display:inline-block;background:var(--yellow);color:#111;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:13px}
+.crit p{margin:6px 0 8px;color:var(--mute);font-size:14px}
+.crit label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}
+.crit input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.rnota{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:16px;border-radius:16px;background:var(--soft)}
+.rnota span{display:block;font-size:13px;font-weight:800;color:var(--mute)}
+.rnota b{display:block;font-size:44px;font-weight:900;line-height:1}
+.rnota small{display:block;font-size:13px;color:var(--mute);max-width:420px;margin-top:4px}
+.mod{margin:12px 0 0;padding:0 0 0 44px;font:16px/30px Figtree,system-ui,sans-serif;background:repeating-linear-gradient(to bottom,transparent 0 29px,var(--line) 29px 30px)}
+.mod li{white-space:pre-wrap;padding-left:6px}
+.mod li::marker{color:var(--mute);font-size:13px}
+.h3s{font-size:16px;font-weight:900;margin:16px 0 0}
 .spill svg{flex:none}
 </style>
 <header class="top">
@@ -264,6 +314,7 @@ const JOGO = (() => {
     livro: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
     mapa: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     estrela: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    caneta: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
     cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   const CONQ = [
@@ -279,7 +330,9 @@ const JOGO = (() => {
     ['prova', 'Primeira prova', 'Entregue um modo prova.', 'prova'],
     ['prova80', 'Nota de destaque', 'Acerte 80% ou mais em um modo prova de 10 questões ou mais.', 'medalha'],
     ['materia', 'Matéria concluída', 'Responda a todas as questões de uma matéria.', 'livro'],
-    ['tres', 'Explorador', 'Responda a questões das três matérias.', 'mapa'],
+    ['tres', 'Explorador', 'Estude três matérias diferentes.', 'mapa'],
+    ['redacao1', 'Primeira redação', 'Conclua e avalie uma proposta do treino da discursiva.', 'caneta'],
+    ['redacao3', 'Redação oficial em dia', 'Conclua três propostas diferentes do treino da discursiva.', 'caneta'],
     ['xp1000', 'Mil XP', 'Chegue a 1.000 XP.', 'estrela']
   ].map(([id, nome, desc, ic]) => ({ id, nome, desc, ic }));
   const svg = (k, w) => '<svg viewBox="0 0 24 24" width="' + w + '" height="' + w + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
@@ -356,6 +409,19 @@ const JOGO = (() => {
     contar(ev, o.n);
     conquistar(ev, 'prova');
     if (o.n >= 10 && o.certas / o.n >= 0.8) conquistar(ev, 'prova80');
+    if (Object.keys(g.subjs).length >= 3) conquistar(ev, 'tres');
+    return fim(ev, antes);
+  }
+  // treino da discursiva: o = { subj, id, nota, feitas }
+  function redacao(o){
+    g = load();
+    const ev = [], antes = g.xp, k = o.subj + ':red:' + o.id;
+    g.subjs[o.subj] = 1;
+    if (g.ganhos[k] === undefined) { g.ganhos[k] = 30; ganhar(ev, 30, 'Redação concluída'); }
+    else ev.push({ t:'treino' });
+    contar(ev, 1);
+    conquistar(ev, 'redacao1');
+    if (o.feitas >= 3) conquistar(ev, 'redacao3');
     if (Object.keys(g.subjs).length >= 3) conquistar(ev, 'tres');
     return fim(ev, antes);
   }
@@ -438,7 +504,7 @@ const JOGO = (() => {
     ev.filter(e => e.t === 'conq').forEach((e, i) => setTimeout(() => aviso('<span class="ti">' + svg(e.c.ic, 22) + '</span><span><small>Conquista desbloqueada</small><b>' + e.c.nome + '</b></span>', 4200, true), 350 + i * 500));
     ev.filter(e => e.t === 'nivel').forEach(e => setTimeout(() => aviso('<span class="ti">' + e.n.n + '</span><span><small>Você subiu de nível!</small><b>Nível ' + e.n.n + ': ' + e.n.nome + '</b></span>', 4800, true), 300));
   }
-  return { META, NIV, CONQ, svg, nivel, estado, responder, prova, importar, potencial, mostrar };
+  return { META, NIV, CONQ, svg, nivel, estado, responder, prova, redacao, importar, potencial, mostrar };
 })();
 
 const T = [
@@ -783,8 +849,8 @@ const T = [
     com:"Reforço positivo: acrescentar uma consequência agradável (elogio, reconhecimento) logo após o comportamento que se quer repetir." } ] }
 ];
 
-const CFG = {"id": "motivacao", "name": "Motivação", "key": "motivacao-fade-v1", "h1": "Teorias da motivação", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": {"src": "motivacao-intro.mp4", "poster": "motivacao-intro.jpg", "label": "Vídeo: teorias da motivação, em 4 minutos", "cap": "As principais teorias da motivação, em 4 minutos. Vídeo com narração."}, "about": "São 30 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Motivação faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
-const SUBJ = [{ id:'conectivos', href:'conectivos.html', name:'Conectivos', icon:'coesao' }, { id:'motivacao', href:'motivacao.html', name:'Motivação', icon:'motivacao' }, { id:'lideranca', href:'lideranca.html', name:'Liderança', icon:'lideranca' }];
+const CFG = {"id": "motivacao", "name": "Motivação", "key": "motivacao-fade-v1", "h1": "Teorias da motivação", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": {"src": "motivacao-intro.mp4", "poster": "motivacao-intro.jpg", "label": "Vídeo: teorias da motivação, em 4 minutos", "cap": "As principais teorias da motivação, em 4 minutos. Vídeo com narração."}, "about": "São 50 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Motivação faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
+const SUBJ = [{"id": "conectivos", "href": "conectivos.html", "name": "Conectivos", "icon": "coesao"}, {"id": "motivacao", "href": "motivacao.html", "name": "Motivação", "icon": "motivacao"}, {"id": "lideranca", "href": "lideranca.html", "name": "Liderança", "icon": "lideranca"}, {"id": "discursiva", "href": "discursiva.html", "name": "Discursiva", "icon": "discursiva"}];
 const ICONS = {
   home:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
   prova:'<path d="M9 4h6v3H9z"/><path d="M8 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/>',
@@ -802,6 +868,19 @@ const ICONS = {
   pontuacao:'<circle cx="12" cy="9.5" r="2.5" fill="currentColor"/><path d="M14.4 10c0 4.5-2 7-5 8"/>',
   relativos:'<path d="M9 13 4 8l5-5"/><path d="M4 8h10a6 6 0 0 1 0 12h-3"/>',
   operadores:'<path d="M5 20v-4M10 20v-8M15 20v-11M20 20V5"/>',
+  'discursiva':'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  'redacao':'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  'disc-edital':'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  'criterios':'<path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 6 1.5 1.5L20 5M16 12l1.5 1.5L20 11M16 18l1.5 1.5L20 17"/>',
+  'nota-zero':'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/>',
+  'atributos':'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  'padrao-oficio':'<path d="M6 3h9l4 4v14H6z"/><path d="M9 7h4M13 11h3M9 15h7M9 18h4"/>',
+  'tratamento':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  'fechos':'<path d="M4 17c3-6 5 2 8-3s4 1 8-2"/><path d="M4 21h16"/>',
+  'texto-oficio':'<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>',
+  'formatacao':'<path d="M3 7V4h18v3M9 20h6M12 4v16"/>',
+  'outros':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  'estrategia':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   'inicio':'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
   'motivacao':'<path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 9 9 9 6c1.5 1 2.5 2.2 3 4 1-2 0-4.5 0-7z"/>',
   'lideranca':'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
@@ -843,7 +922,7 @@ Q.forEach(q => {
   q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
 });
 
-let st = { ans:{}, prova:null, provas:0, ord:{} };
+let st = { ans:{}, prova:null, provas:0, ord:{}, red:{} };
 const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'', retry:new Set(), ganho:{} };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
 try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
@@ -873,7 +952,9 @@ function normalize(s){
   const ord = {};
   for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length)) ord[k] = s.ord[k];
   if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length)) po[k] = p.ord[k]; p.ord = po; }
-  return { ans, prova:p, provas, ord };
+  const red = {};
+  for (const k in (s.red || {})) { const v = s.red[k]; if (v && typeof v === 'object') red[k] = { txt:String(v.txt || ''), chk:(v.chk && typeof v.chk === 'object') ? v.chk : {}, nota:Number.isInteger(v.nota) ? v.nota : null, em:v.em || null }; }
+  return { ans, prova:p, provas, ord, red };
 }
 
 const stats = () => {
@@ -903,6 +984,7 @@ function drawSide(active){
   $('#side').innerHTML = '<p class="sl sl0">Matérias</p><a class="si" href="index.html">' + ico('inicio') + '<span>Escolher matéria</span></a>' + SUBJ.map(s => '<a class="si' + (s.id === CFG.id ? ' cur' : '') + '" href="' + s.href + '">' + ico(s.icon) + '<span>' + s.name + '</span></a>').join('') + '<p class="sl">' + CFG.name + '</p>' +
     '<a class="si' + (active === 'home' ? ' on' : '') + '" href="#">' + ico('home') + '<span>Todas as questões</span></a>' +
     '<a class="si' + (active === 'prova' ? ' on' : '') + '" href="#prova">' + ico('prova') + '<span>Modo prova</span></a>' +
+    (CFG.redacao ? '<a class="si' + (active === 'red' ? ' on' : '') + '" href="#redacao">' + ico('redacao') + '<span>Treino da discursiva</span></a>' : '') +
     '<p class="sl">Tópicos</p>' +
     T.map((t, i) => '<a class="si' + (active === t.id ? ' on' : '') + '" href="#topico-' + (i + 1) + '">' + ico(t.id) + '<span>' + t.titulo + '</span></a>').join('');
 }
@@ -1058,7 +1140,7 @@ function home(){
     '<section class="hero"><h1 class="ttl">' + CFG.h1 + '</h1><p class="sub">' + NQ + ' questões inéditas no formato da FADE-UFPE, com explicação por tópico e comentário de cada alternativa.</p>' +
     '<div class="lvmini">' + lvHTML(JOGO.estado()) + '</div>' +
     (CFG.video ? '<figure class="vid"><video src="' + CFG.video.src + '" poster="' + CFG.video.poster + '" controls playsinline preload="metadata" aria-label="' + CFG.video.label + '"></video><figcaption>' + CFG.video.cap + '</figcaption></figure>' : '') +
-    '<div class="acts"><a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a>' + (nErr ? '<button type="button" class="opill" id="retry">Refazer ' + (nErr === 1 ? 'a que errei' : 'as ' + nErr + ' que errei') + '</button>' : '') + '</div>' +
+    '<div class="acts">' + (CFG.redacao ? '<a class="pill blue" href="#redacao">Treinar a redação</a>' : '') + '<a class="pill" href="#prova">Fazer o modo prova</a><a class="opill" href="#topico-' + (nt + 1) + '">Ler explicações</a>' + (nErr ? '<button type="button" class="opill" id="retry">Refazer ' + (nErr === 1 ? 'a que errei' : 'as ' + nErr + ' que errei') + '</button>' : '') + '</div>' +
     '<p class="mstat">' + s.feitas + ' de ' + NQ + ' respondidas · ' + s.certas + (s.certas === 1 ? ' acerto' : ' acertos') + '</p></section>' +
     '<div class="filters"><label class="fsel"><span hidden>Tópico</span><select id="ftopic" aria-label="Filtrar por tópico"><option value="all">Todos os tópicos</option>' + T.map(t => '<option value="' + t.id + '">' + t.titulo + '</option>').join('') + '</select></label>' +
     '<label class="fsel"><span hidden>Situação</span><select id="fstatus" aria-label="Filtrar por situação"><option value="all">Todas as questões</option><option value="none">Sem resposta</option><option value="ok">Acertei</option><option value="bad">Errei</option>' + (ui.retry.size ? '<option value="retry">Refazendo (' + ui.retry.size + ')</option>' : '') + '</select></label></div>' +
@@ -1192,13 +1274,19 @@ function result(){
   viewClick = e => { if (e.target.closest('#again')) { st.prova = null; save(); location.hash = '#prova'; } };
 }
 
+
+
 /* ---------- rotas ---------- */
 function route(){
   const h = location.hash.slice(1), m = h.match(/^topico-(\d+)$/);
   if (m) lesson(+m[1]);
   else if (h === 'prova') exam();
   else if (h === 'resultado') result();
+  else if (CFG.redacao && h === 'redacao') redList();
+  else if (CFG.redacao && /^redacao-\d+$/.test(h)) redProp(+h.split('-')[1]);
   else home();
+  const sr = $('.subjrow'), on = sr && sr.querySelector('.spill.on');
+  if (on) sr.scrollLeft = on.offsetLeft - (sr.clientWidth - on.clientWidth) / 2;
   window.scrollTo(0, 0);
 }
 
