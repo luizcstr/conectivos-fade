@@ -508,465 +508,1986 @@ const JOGO = (() => {
 })();
 
 const T = [
-{ id:'coesao', titulo:'Conectivos e coesão',
-  exp:'<p>Conectivos são palavras ou expressões que <b>ligam partes do texto</b> (orações, períodos e parágrafos) e mostram a <b>relação de sentido</b> entre elas: adição, oposição, causa, conclusão, condição, tempo...</p><p>Podem ser conjunções (<i>mas, embora, porque</i>), preposições e locuções (<i>apesar de, a fim de</i>), pronomes relativos (<i>que, cujo, onde</i>) ou advérbios que orientam o argumento (<i>além disso, aliás, ou seja</i>).</p><p>A banca raramente pede só o nome da conjunção. Ela quer saber <b>que relação o conectivo cria no texto</b> e se ele pode ser trocado por outro sem mudar o sentido. Um método em três passos:</p><ol><li>Ache as duas ideias que o conectivo liga.</li><li>Pergunte qual é a relação entre elas: soma, contraste, causa, conclusão?</li><li>Teste a troca por outro conectivo da mesma relação, ajustando o verbo se preciso.</li></ol>',
-  con:['e','mas','porque','portanto','embora','se','quando','além disso'],
-  ex:[['O curso é longo, <b>mas</b> vale a pena.','oposição'],['Choveu, <b>por isso</b> a aula foi cancelada.','conclusão'],['Saiu cedo <b>porque</b> tinha prova.','causa']],
-  at:'O mesmo conectivo pode mudar de sentido conforme o contexto. Classifique sempre pela relação entre as ideias, não pela palavra isolada.',
-  qs:[
-  { id:'coesao', trecho:'Muitos candidatos estudam por longas horas. <b>No entanto</b>, sem revisões periódicas, boa parte do conteúdo se perde. <b>Por isso</b>, especialistas recomendam ciclos curtos de revisão.',
-    en:'No trecho, os conectivos destacados estabelecem, respectivamente, relações de:',
-    alts:['adição e explicação.','oposição e conclusão.','concessão e finalidade.','oposição e causa.','explicação e consequência.'], c:1,
-    notas:['“No entanto” não soma ideias: ele marca contraste.','Correta: “No entanto” contrasta (= porém) e “Por isso” tira uma conclusão (= portanto).','“No entanto” é adversativo, não concessivo, e “por isso” não indica finalidade.','“Por isso” introduz a conclusão, não a causa. A causa é a perda do conteúdo.','“No entanto” não explica nada; ele marca contraste.'],
-    com:'Teste da troca: “Porém, sem revisões...” e “Portanto, especialistas recomendam...” mantêm o sentido. Isso confirma oposição e conclusão.' },
-  { id:'coesao-2', texto:['O atendimento digital avançou muito nos últimos anos. Serviços que antes exigiam filas agora podem ser solicitados pelo celular.','<b>Contudo</b>, nem todos os cidadãos têm acesso estável à internet. <b>Assim</b>, os órgãos públicos precisam manter canais presenciais, <b>a fim de que</b> ninguém fique sem atendimento.'],
-    en:'Sobre os conectivos destacados no 2º parágrafo, analise as afirmações a seguir.',
-    itens:['“Contudo” introduz uma ressalva ao que foi dito no 1º parágrafo.','“Assim” introduz uma conclusão.','“A fim de que” expressa causa.','“Contudo” poderia ser substituído por “Entretanto”, sem prejuízo do sentido.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 3.','2 e 3.','1, 2 e 4.','3 e 4.','1, 3 e 4.'], c:2,
-    notas:['A afirmação 3 está errada, e faltam a 2 e a 4.','A afirmação 3 está errada.','Correta: só a afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada, e falta a 2.'],
-    com:'1) “Contudo” faz uma ressalva ao avanço digital. 2) “Assim” conclui: se nem todos têm internet, é preciso manter o atendimento presencial. 3) Errada: “a fim de que” expressa finalidade. 4) “Entretanto” também é adversativo.' },
-  { id:'coesao-3', trecho:null,
-    en:'Assinale a alternativa que preenche corretamente a lacuna, estabelecendo relação de causa entre as orações: “_____ o edital foi retificado, o prazo de inscrição foi reaberto.”',
-    alts:['Embora','Uma vez que','Caso','À medida que','A fim de que'], c:1,
-    notas:['“Embora” é concessivo e pediria subjuntivo (“tenha sido retificado”).','Correta: “uma vez que” é causal e combina com o indicativo “foi”.','“Caso” é condicional e pediria subjuntivo (“seja retificado”).','“À medida que” indica proporção, sem sentido aqui.','“A fim de que” indica finalidade e pediria subjuntivo.'],
-    com:'A retificação do edital provocou a reabertura do prazo. “Visto que” e “já que” também caberiam.' },
-  { id:"coesao-4", tipo:"Lacuna", trecho:null,
-    en:"Assinale a alternativa que preenche corretamente as lacunas, mantendo a coerência e a correção do período: “_____ o cronograma fosse extenso, a candidata o cumpriu integralmente, _____ dividiu o conteúdo em metas diárias.”",
-    alts:["Porque — embora","Embora — pois","Caso — contudo","Como — logo","Ainda que — portanto"], c:1,
-    notas:["“Porque” não combina com “fosse”, e “embora” não explica o cumprimento do cronograma.","Correta: “embora” marca a concessão (com subjuntivo) e “pois” explica como ela conseguiu.","“Caso” cria uma hipótese, e “contudo” cria oposição sem sentido aqui.","“Como” criaria relação de causa, sem sentido aqui, e dividir o conteúdo não é conclusão.","“Ainda que” cabe, mas dividir o conteúdo é a explicação, não uma conclusão."],
-    com:"Primeira lacuna: concessão (o cronograma extenso não impediu o resultado). Segunda: explicação (dividir em metas diárias é o que permitiu cumprir)." },
-  { id:"coesao-5", tipo:"Conceito", trecho:null,
-    en:"Sobre o papel dos conectivos na coesão textual, é correto afirmar que",
-    alts:["trocar um conectivo por outro da mesma classe gramatical sempre mantém o sentido.","um mesmo conectivo pode estabelecer relações de sentido diferentes, conforme o contexto.","conectivos ligam apenas orações, nunca parágrafos.","preposições e locuções prepositivas não funcionam como elementos de coesão.","a falta de conectivo explícito torna o período necessariamente incoerente."], c:1,
-    notas:["Conjunções coordenativas, por exemplo, podem ser aditivas ou adversativas.","Correta: “como”, “pois”, “que” e “desde que” mudam de valor conforme o contexto.","Conectivos também ligam períodos e parágrafos.","“Apesar de”, “a fim de” e “devido a” são exemplos de conectivos.","A relação entre as ideias pode ficar implícita, sem prejuízo da coerência."],
-    com:"Conectivos são polissêmicos: o valor depende do contexto. Por isso, a banca pede a relação de sentido no trecho, não a classificação decorada." } ] },
-
-{ id:'aditivas', titulo:'Aditivas',
-  exp:'<p>Somam ideias de mesmo peso ou acrescentam um argumento na mesma direção: <i>e, nem (= e não), não só... mas também, não apenas... como também, bem como</i>. Locuções como <i>além disso</i> e <i>ademais</i> também acrescentam argumentos.</p><p>O <b>“nem”</b> já carrega negação: “Não desistiu <b>nem</b> perdeu o foco”. Por isso, “e nem” é redundante, a não ser com valor enfático (= nem sequer).</p>',
-  con:['e','nem','não só... mas também','bem como','além disso','ademais'],
-  ex:[['Leu o edital <b>e</b> organizou o cronograma.','adição'],['<b>Não só</b> estudou a teoria, <b>mas também</b> resolveu questões.','adição enfática'],['O curso é gratuito. <b>Além disso</b>, oferece certificado.','acréscimo de argumento']],
-  at:'O “e” pode ter valor adversativo quando liga ideias que se chocam: “Estava cansado <b>e</b> continuou estudando” (= mas).',
-  qs:[
-  { id:'aditivas', trecho:'O programa de monitoria aproxima veteranos e calouros. <b>Além disso</b>, reduz a evasão nos primeiros semestres.',
-    en:'Sobre o conectivo destacado, é correto afirmar que ele',
-    alts:['é explicativo e pode ser substituído por “pois”.','é conclusivo e pode ser substituído por “portanto”.','é adversativo e pode ser substituído por “contudo”.','é aditivo e pode ser substituído por “Ademais”.','é consecutivo e pode ser substituído por “de modo que”.'], c:3,
-    notas:['A segunda frase não justifica a primeira; ela acrescenta outro benefício.','Reduzir a evasão não é conclusão de aproximar alunos; é mais um benefício.','Não há contraste: as duas ideias são positivas.','Correta: “Além disso” acrescenta um novo argumento, como “Ademais”.','A redução da evasão não aparece como consequência da aproximação.'],
-    com:'As duas frases listam vantagens do programa. Quando o conectivo acrescenta um argumento na mesma direção, ele é aditivo.' },
-  { id:'aditivas-2', trecho:null,
-    en:'Assinale a alternativa em que o conectivo “e” tem valor adversativo.',
-    alts:['Leu o edital e anotou as datas.','Chegou cedo e organizou a sala.','Prometeu ajudar e não apareceu.','Estudou português e matemática.','Abriu o arquivo e salvou as alterações.'], c:2,
-    notas:['Aditivo: soma duas ações.','Aditivo: ações em sequência.','Correta: a promessa e a ausência se chocam (= mas não apareceu).','Aditivo: liga dois termos.','Aditivo: ações em sequência.'],
-    com:'Quando o “e” liga ideias que contrariam a expectativa, ele equivale a “mas”. Teste: “Prometeu ajudar, mas não apareceu”.' },
-  { id:'aditivas-3', trecho:'<b>Não só</b> reduziu os custos do setor, <b>mas também</b> melhorou o atendimento ao público.',
-    en:'A correlação destacada no trecho expressa:',
-    alts:['oposição entre as duas ideias.','conclusão a partir da primeira ideia.','condição para a segunda ideia.','adição, com realce da segunda ideia.','alternância entre as duas ideias.'], c:3,
-    notas:['As duas ações são positivas; não há contraste.','A melhora no atendimento não é conclusão da redução de custos.','Nenhuma ideia é condição da outra.','Correta: soma duas ações e dá destaque à segunda.','Não se trata de uma coisa ou outra: as duas ocorreram.'],
-    com:'“Não só... mas também” é aditiva correlativa: equivale a “reduziu os custos e, além disso, melhorou o atendimento”. Aqui o “mas” não é adversativo.' },
-  { id:"aditivas-4", tipo:"Substituição", trecho:"O novo sistema reduziu o tempo de espera, <b>bem como</b> facilitou o acompanhamento dos processos.",
-    en:"A expressão destacada pode ser substituída, sem alteração do sentido, por:",
-    alts:["porém","portanto","e também","embora","porque"], c:2,
-    notas:["“Porém” cria oposição.","“Portanto” cria conclusão.","Correta: “bem como” soma informações, como “e também”.","“Embora” cria concessão e pediria subjuntivo.","“Porque” cria causa."],
-    com:"“Bem como” é aditivo: acrescenta outro benefício do sistema, na mesma direção do primeiro." },
-  { id:"aditivas-5", tipo:"Exceção", trecho:null,
-    en:"Os conectivos destacados expressam adição, EXCETO em:",
-    alts:["O servidor revisou o processo <b>e</b> enviou o parecer.","A equipe não atrasou a entrega <b>nem</b> deixou pendências.","O curso é gratuito; <b>além disso</b>, oferece certificado.","A fila era longa, <b>e</b> o atendimento foi rápido.","<b>Não só</b> organizou o setor, <b>como também</b> treinou a equipe."], c:3,
-    notas:["Soma duas ações em sequência.","“Nem” soma duas negações (= e não).","“Além disso” acrescenta um argumento.","Correta: aqui o “e” liga ideias que se chocam e equivale a “mas”.","Correlação aditiva enfática."],
-    com:"O “e” é adversativo quando as ideias contrastam: “a fila era longa, mas o atendimento foi rápido”." } ] },
-
-{ id:'adversativas', titulo:'Adversativas',
-  exp:'<p>Marcam <b>oposição, contraste ou quebra de expectativa</b>: <i>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</i>. A ideia que prevalece é a que vem <b>depois</b> do conectivo.</p><p>“Mas” fica sempre no início da oração. Os demais podem mudar de lugar e, deslocados, ficam entre vírgulas: “O resultado, <b>porém</b>, atrasou”.</p>',
-  con:['mas','porém','contudo','todavia','entretanto','no entanto','não obstante'],
-  ex:[['O edital é extenso, <b>mas</b> dá para dominar.','oposição'],['O prazo era curto; a equipe, <b>contudo</b>, cumpriu a meta.','conectivo deslocado'],['A proposta é boa. <b>No entanto</b>, custa caro.','quebra de expectativa']],
-  at:'Trocar adversativa por concessiva (“embora”) exige reescrever o período e usar o subjuntivo: “Embora o edital seja extenso, dá para dominá-lo”.',
-  qs:[
-  { id:'adversativas', trecho:'A biblioteca ampliou o horário de funcionamento; o número de usuários, <b>porém</b>, continuou baixo.',
-    en:'Assinale a alternativa em que a substituição do conectivo destacado mantém o sentido e a correção do trecho.',
-    alts:['...; o número de usuários, todavia, continuou baixo.','...; o número de usuários, portanto, continuou baixo.','...; o número de usuários, porquanto, continuou baixo.','...; o número de usuários, embora, continuou baixo.','...; o número de usuários, logo, continuou baixo.'], c:0,
-    notas:['Correta: “todavia” é adversativo, como “porém”, e pode ficar deslocado entre vírgulas.','“Portanto” é conclusivo: diria que o público baixo resulta do horário ampliado.','“Porquanto” é explicativo e não cabe nessa posição.','“Embora” é concessivo e exige outra estrutura, com verbo no subjuntivo.','“Logo” é conclusivo e muda o sentido.'],
-    com:'Esperava-se mais público com o horário maior, mas isso não aconteceu: há quebra de expectativa. Só outro adversativo mantém essa relação.' },
-  { id:'adversativas-2', trecho:'O candidato teve pouco tempo de preparação, <b>mas</b> conquistou a vaga.',
-    en:'Assinale a reescrita que mantém o sentido original e a correção gramatical.',
-    alts:['Embora o candidato teve pouco tempo de preparação, conquistou a vaga.','Porque o candidato teve pouco tempo de preparação, conquistou a vaga.','Embora o candidato tenha tido pouco tempo de preparação, conquistou a vaga.','Caso o candidato tenha pouco tempo de preparação, conquistará a vaga.','O candidato teve pouco tempo de preparação, portanto conquistou a vaga.'], c:2,
-    notas:['“Embora” exige subjuntivo: “tenha tido”.','“Porque” faz do pouco tempo a causa da aprovação.','Correta: concessiva com verbo no subjuntivo mantém o contraste.','“Caso” cria uma hipótese e muda o sentido.','“Portanto” cria uma conclusão sem lógica.'],
-    com:'A adversativa vira concessiva com “embora” + subjuntivo. O obstáculo (o pouco tempo de preparação) passa para a oração com “embora”.' },
-  { id:'adversativas-3', trecho:null,
-    en:'Os conectivos destacados expressam oposição, EXCETO em:',
-    alts:['O plano era bom; faltaram, <b>contudo</b>, recursos.','Queria viajar, <b>mas</b> não tinha férias.','O resultado agradou, <b>todavia</b> gerou dúvidas.','A prova foi longa; <b>no entanto</b>, ninguém reclamou.','A meta foi cumprida; <b>portanto</b>, a equipe será premiada.'], c:4,
-    notas:['Oposição: plano bom × falta de recursos.','Oposição: desejo × impedimento.','Oposição: agradou × gerou dúvidas.','Oposição: prova longa × nenhuma reclamação.','Correta (é a exceção): “portanto” é conclusivo.'],
-    com:'O prêmio é conclusão do cumprimento da meta, e não um contraste. Nas demais alternativas, há quebra de expectativa.' },
-  { id:"adversativas-4", tipo:"Conceito", trecho:"O prazo era curto; a equipe, <b>no entanto</b>, concluiu o relatório a tempo.",
-    en:"Sobre o conectivo destacado, é correto afirmar que ele",
-    alts:["expressa concessão e exige verbo no subjuntivo.","é adversativo e, deslocado para o meio da oração, fica isolado por vírgulas.","poderia ser substituído por “portanto”, sem alteração do sentido.","introduz uma explicação para o prazo curto.","só poderia aparecer no início da oração."], c:1,
-    notas:["“No entanto” é adversativo, e o verbo “concluiu” está no indicativo.","Correta: ele marca oposição e, deslocado, vem entre vírgulas.","“Portanto” é conclusivo e mudaria o sentido.","Ele marca contraste, não explicação.","Diferentemente do “mas”, ele pode ser deslocado."],
-    com:"“No entanto”, “porém”, “contudo”, “todavia” e “entretanto” podem mudar de posição na oração e, deslocados, ficam entre vírgulas. Só o “mas” fica sempre no início." },
-  { id:"adversativas-5", tipo:"Lacuna", trecho:null,
-    en:"Assinale a alternativa que preenche corretamente a lacuna, mantendo a relação de oposição: “A demanda aumentou no último trimestre; _____, o setor manteve o prazo médio de atendimento.”",
-    alts:["portanto","por isso","todavia","porque","assim"], c:2,
-    notas:["“Portanto” cria conclusão.","“Por isso” cria conclusão.","Correta: “todavia” é adversativo e marca o contraste.","“Porque” cria relação de causa, sem sentido aqui.","“Assim” cria conclusão."],
-    com:"Havia uma razão para o prazo piorar (a demanda maior), mas ele se manteve: a relação é de oposição." } ] },
-
-{ id:'pois', titulo:'Conclusivas e explicativas: o “pois”',
-  exp:'<p><b>Conclusivas</b> tiram uma conclusão do que foi dito: <i>logo, portanto, por isso, por conseguinte, assim, então</i>.</p><p><b>Explicativas</b> justificam o que se acabou de dizer, em geral depois de uma ordem, opinião ou suposição: <i>pois, porque, que, porquanto</i>.</p><p>O <b>“pois”</b> muda de valor pela posição. <b>Antes do verbo</b>, é explicativo. <b>Depois do verbo</b>, entre vírgulas, é conclusivo (= portanto).</p>',
-  con:['logo','portanto','por isso','por conseguinte','pois','porque','porquanto'],
-  ex:[['Estude hoje, <b>pois</b> a prova é amanhã.','explicativa: antes do verbo'],['A prova é amanhã; estude, <b>pois</b>, hoje.','conclusiva: depois do verbo'],['Ele treinou bastante; <b>logo</b>, está preparado.','conclusiva']],
-  at:'Na explicativa, o que vem depois não causa o fato; só justifica a fala. Em “Deve ter chovido, <b>pois</b> a rua está molhada”, a rua molhada não causou a chuva.',
-  qs:[
-  { id:'pois', trecho:null,
-    en:'Assinale a alternativa em que o vocábulo “pois” tem valor conclusivo.',
-    alts:['Feche a janela, pois vai chover.','Ele deve ter estudado, pois está confiante.','Não saia agora, pois o trânsito está parado.','Leve um casaco, pois a sala é fria.','O edital foi publicado; inscreva-se, pois, até sexta-feira.'], c:4,
-    notas:['Explicativo: vem antes do verbo e justifica a ordem.','Explicativo: justifica uma suposição.','Explicativo: justifica o conselho.','Explicativo: justifica a recomendação.','Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”.'],
-    com:'Em E, a inscrição até sexta é a conclusão tirada da publicação do edital. Teste: “inscreva-se, portanto, até sexta-feira”.' },
-  { id:'pois-2', trecho:'Os indicadores melhoraram em todos os setores; podemos, <b>portanto</b>, manter o planejamento.',
-    en:'O conectivo destacado pode ser substituído, sem alteração do sentido, por:',
-    alts:['porém','porque','pois','embora','conforme'], c:2,
-    notas:['“Porém” é adversativo e criaria contraste.','“Porque” é explicativo ou causal e não cabe deslocado entre vírgulas.','Correta: “pois” depois do verbo e entre vírgulas é conclusivo.','“Embora” é concessivo e exige outra estrutura.','“Conforme” indica conformidade ou proporção.'],
-    com:'“Podemos, pois, manter o planejamento” mantém a conclusão. Lembre: o “pois” conclusivo vem depois do verbo, entre vírgulas.' },
-  { id:'pois-3', trecho:null,
-    en:'Na frase “Leve o crachá, <b>que</b> a entrada é controlada”, o conectivo destacado introduz oração:',
-    alts:['explicativa.','conclusiva.','adversativa.','consecutiva.','subordinada substantiva (integrante).'], c:0,
-    notas:['Correta: justifica a ordem; equivale a “pois”.','Não há conclusão: a segunda parte justifica a primeira.','Não há contraste.','Não há intensificador (tão, tanto) antes do “que”.','O “que” integrante completa um verbo ou nome (“Espero que...”), o que não ocorre aqui.'],
-    com:'Depois de uma ordem, o “que” com valor de “pois” é explicativo: “Leve o crachá, pois a entrada é controlada”.' },
-  { id:"pois-4", tipo:"Classificação", trecho:"O servidor estudou o novo regimento; está, <b>pois</b>, apto a orientar os colegas.",
-    en:"No trecho, o vocábulo destacado:",
-    alts:["é explicativo e equivale a “porque”.","é conclusivo e equivale a “portanto”.","é causal e equivale a “visto que”.","é concessivo e equivale a “embora”.","é aditivo e equivale a “e”."], c:1,
-    notas:["O “pois” explicativo vem antes do verbo, no início da oração.","Correta: depois do verbo e entre vírgulas, o “pois” é conclusivo.","Não há relação de causa: há uma conclusão a partir do estudo.","Não há concessão.","Não há simples soma de ideias."],
-    com:"Posição é a pista: “pois” depois do verbo, entre vírgulas, é conclusivo (= portanto)." },
-  { id:"pois-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre o emprego do “pois”.",
-    itens:["Em “Estude hoje, pois a prova é amanhã”, o “pois” é explicativo.","Em “A prova é amanhã; estude, pois, hoje”, o “pois” é conclusivo.","O “pois” conclusivo costuma vir no início da oração, antes do verbo.","O “pois” explicativo pode ser trocado por “porque” sem alteração do sentido."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","1, 2 e 4.","2 e 3.","3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 3 está errada.","Correta: só a afirmação 3 está errada.","A 3 está errada.","A 3 está errada.","A 3 está errada: o conclusivo vem depois do verbo."],
-    com:"Explicativo: antes do verbo, depois de uma ordem ou opinião (= porque). Conclusivo: depois do verbo, entre vírgulas (= portanto)." } ] },
-
-{ id:'causais', titulo:'Causais',
-  exp:'<p>Introduzem a <b>causa</b> do fato da oração principal: <i>porque, visto que, já que, uma vez que, como, dado que, porquanto</i>.</p><p>O <b>“como”</b> causal vem no início do período, antes da oração principal: “<b>Como</b> chovia, o jogo foi adiado”.</p><p>Locuções prepositivas também indicam causa, mas pedem substantivo ou infinitivo: <i>devido a, em virtude de, por causa de, graças a</i>.</p>',
-  con:['porque','visto que','já que','uma vez que','como','dado que','em virtude de'],
-  ex:[['O jogo foi adiado <b>porque</b> choveu.','causa'],['<b>Já que</b> o prazo acabou, o sistema foi fechado.','causa'],['<b>Em virtude da</b> greve, as aulas foram suspensas.','causa com locução prepositiva']],
-  at:'Causal × explicativa: a causa provoca o fato (“O chão está molhado porque choveu”); a explicação só justifica a fala (“Choveu, porque o chão está molhado”).',
-  qs:[
-  { id:'causais', trecho:'<b>Como</b> o sistema ficou fora do ar, a matrícula foi prorrogada por três dias.',
-    en:'O conectivo destacado pode ser substituído, sem alteração do sentido original, por:',
-    alts:['Conforme','Embora','Já que','Assim como','À medida que'], c:2,
-    notas:['“Conforme” indicaria conformidade, não causa.','“Embora” é concessivo e pediria subjuntivo (“tivesse ficado”).','Correta: “Já que” é causal, como o “como” no início do período.','“Assim como” é comparativo.','“À medida que” é proporcional.'],
-    com:'A queda do sistema provocou a prorrogação: relação de causa. “Já que”, “visto que” e “uma vez que” mantêm o sentido.' },
-  { id:'causais-2', trecho:null,
-    en:'Assinale a alternativa em que a oração destacada expressa causa.',
-    alts:['Choveu à noite, <b>porque as ruas estão molhadas</b>.','<b>Como o servidor estava de férias</b>, o processo atrasou.','Saia logo, <b>que vai escurecer</b>.','<b>Embora estivesse cansado</b>, terminou o relatório.','Ele agiu <b>como o regimento determina</b>.'], c:1,
-    notas:['Explicativa: as ruas molhadas não causaram a chuva.','Correta: as férias do servidor provocaram o atraso.','Explicativa: justifica a ordem.','Concessiva.','Conformativa (= conforme).'],
-    com:'Na causal, o fato da oração subordinada provoca o da principal. Teste: “Já que o servidor estava de férias, o processo atrasou”.' },
-  { id:'causais-3', trecho:'As aulas foram suspensas <b>em virtude da</b> falta de energia no campus.',
-    en:'A expressão destacada pode ser substituída, sem alteração do sentido, por:',
-    alts:['apesar da','em vez da','devido à','conforme a','a fim da'], c:2,
-    notas:['“Apesar de” é concessivo.','“Em vez de” indica substituição.','Correta: “devido a” é causal; com “a falta”, ocorre crase.','“Conforme” indica conformidade.','“A fim de” indica finalidade e não se combina assim com substantivo.'],
-    com:'A falta de energia foi a causa da suspensão. “Por causa da” e “devido à” mantêm o sentido.' },
-  { id:"causais-4", tipo:"Reescrita", trecho:"<b>Como</b> o sistema foi atualizado, os pedidos passaram a ser analisados mais rapidamente.",
-    en:"Assinale a reescrita que mantém a relação de causa e a correção gramatical.",
-    alts:["Os pedidos passaram a ser analisados mais rapidamente, como o sistema foi atualizado.","Visto que o sistema foi atualizado, os pedidos passaram a ser analisados mais rapidamente.","Embora o sistema tenha sido atualizado, os pedidos passaram a ser analisados mais rapidamente.","Caso o sistema seja atualizado, os pedidos passaram a ser analisados mais rapidamente.","O sistema foi atualizado, contudo os pedidos passaram a ser analisados mais rapidamente."], c:1,
-    notas:["O “como” causal deve vir antes da oração principal.","Correta: “visto que” é causal e mantém o sentido.","“Embora” cria concessão.","“Caso” cria hipótese e não combina com “passaram”.","“Contudo” cria oposição sem sentido."],
-    com:"O “como” causal abre o período. Pode ser trocado por “visto que”, “já que” ou “uma vez que”." },
-  { id:"causais-5", tipo:"Conceito", trecho:null,
-    en:"Sobre a diferença entre orações causais e explicativas, é correto afirmar que",
-    alts:["a causal apresenta o motivo do fato; a explicativa justifica o que foi dito ou pedido.","ambas exigem verbo no subjuntivo.","a explicativa sempre vem antes da oração principal.","o “como” causal pode vir depois da oração principal.","não há diferença entre elas, pois ambas podem usar “porque”."], c:0,
-    notas:["Correta: a causa provoca o fato; a explicação justifica a afirmação.","As duas usam, em regra, o indicativo.","A explicativa costuma vir depois de uma ordem, opinião ou suposição.","O “como” causal vem antes da principal.","Usar o mesmo “porque” não as torna iguais: o sentido é diferente."],
-    com:"“O jogo parou porque choveu” (causa real). “Choveu, porque o chão está molhado” (justifica a afirmação: o chão molhado não causou a chuva)." } ] },
-
-{ id:'concessivas', titulo:'Concessivas',
-  exp:'<p>Apresentam um fato contrário que <b>não impede</b> o que se diz na oração principal: <i>embora, conquanto, ainda que, mesmo que, se bem que, posto que, por mais que, nem que</i>.</p><p>O verbo vai para o <b>subjuntivo</b>: “<b>Embora</b> estivesse cansado, continuou”. Com <i>apesar de</i>, usa-se substantivo ou infinitivo: “<b>Apesar de</b> estar cansado, continuou”.</p>',
-  con:['embora','conquanto','ainda que','mesmo que','se bem que','posto que','por mais que','apesar de'],
-  ex:[['<b>Embora</b> o prazo fosse curto, a equipe entregou tudo.','concessão'],['<b>Mesmo que</b> chova, a prova será mantida.','concessão'],['<b>Apesar do</b> cansaço, ele revisou o texto.','concessão com locução prepositiva']],
-  at:'“Posto que” é concessivo na norma-padrão (= embora), não causal. E a troca por “mas” exige reescrita: “O prazo era curto, mas a equipe entregou tudo”.',
-  qs:[
-  { id:'concessivas', trecho:'<b>Embora</b> o prazo fosse curto, a equipe entregou o relatório completo.',
-    en:'Analise as reescritas a seguir quanto à manutenção do sentido original e à correção gramatical.',
-    itens:['Apesar de o prazo ser curto, a equipe entregou o relatório completo.','Ainda que o prazo fosse curto, a equipe entregou o relatório completo.','Porque o prazo era curto, a equipe entregou o relatório completo.','O prazo era curto, mas a equipe entregou o relatório completo.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 3.','2 e 3.','3 e 4.','1, 2 e 3.','1, 2 e 4.'], c:4,
-    notas:['A reescrita 3 muda o sentido.','A reescrita 3 muda o sentido.','A reescrita 3 muda o sentido.','A reescrita 3 muda o sentido, e a 4 está correta.','Correta: 1, 2 e 4 mantêm a ideia de contraste.'],
-    com:'1) “Apesar de” + infinitivo mantém a concessão. 2) “Ainda que” é concessivo. 3) “Porque” transforma o prazo curto em causa da entrega e muda o sentido. 4) “Mas” mantém o contraste, com o período reescrito.' },
-  { id:'concessivas-2', trecho:null,
-    en:'Assinale a alternativa que preenche corretamente a lacuna: “_____ o sistema apresentasse instabilidade, todos os candidatos conseguiram enviar os documentos.”',
-    alts:['Porque','Visto que','Desde que','Ainda que','Logo que'], c:3,
-    notas:['“Porque” é causal: a instabilidade não explicaria o envio bem-sucedido.','“Visto que” é causal e também não faz sentido aqui.','“Desde que” + subjuntivo indicaria condição, sem lógica no trecho.','Correta: “ainda que” é concessivo e pede subjuntivo.','“Logo que” é temporal e pediria indicativo (“apresentou”).'],
-    com:'A instabilidade era um obstáculo que não impediu o envio: relação de concessão. “Embora” e “mesmo que” também caberiam.' },
-  { id:'concessivas-3', trecho:'<b>Posto que</b> o prazo fosse curto, a comissão analisou todos os recursos.',
-    en:'No trecho, a expressão destacada expressa:',
-    alts:['causa, equivalendo a “porque”.','concessão, equivalendo a “embora”.','condição, equivalendo a “caso”.','tempo, equivalendo a “assim que”.','conclusão, equivalendo a “portanto”.'], c:1,
-    notas:['Erro comum: na norma-padrão, “posto que” não é causal.','Correta: “posto que” é concessivo, com verbo no subjuntivo.','Não há hipótese.','Não há relação de tempo.','Não há conclusão.'],
-    com:'O prazo curto era um obstáculo, e mesmo assim a comissão analisou tudo. Teste: “Embora o prazo fosse curto...”.' },
-  { id:"concessivas-4", tipo:"Substituição", trecho:"<b>Apesar de o prazo ser curto</b>, a equipe entregou o relatório completo.",
-    en:"O trecho destacado pode ser substituído, mantendo o sentido e a correção gramatical, por:",
-    alts:["Porque o prazo era curto","Caso o prazo seja curto","Visto que o prazo era curto","Embora o prazo fosse curto","Para que o prazo fosse curto"], c:3,
-    notas:["“Porque” cria causa.","“Caso” cria hipótese.","“Visto que” cria causa.","Correta: “embora” + subjuntivo mantém a concessão.","“Para que” cria finalidade."],
-    com:"“Apesar de” + infinitivo equivale a “embora” + subjuntivo: o prazo curto não impediu a entrega." },
-  { id:"concessivas-5", tipo:"Classificação", trecho:null,
-    en:"Assinale a alternativa em que a oração destacada expressa concessão.",
-    alts:["<b>Como choveu muito</b>, a reunião foi remota.","<b>Se houver vagas</b>, o curso será ampliado.","<b>Por mais que a fila estivesse grande</b>, o atendimento foi ágil.","<b>Quando o sistema voltou</b>, os pedidos foram enviados.","<b>À medida que praticava</b>, ganhava velocidade."], c:2,
-    notas:["“Como”, no início, é causal.","“Se” é condicional.","Correta: “por mais que” é concessivo e pede subjuntivo.","“Quando” é temporal.","“À medida que” é proporcional."],
-    com:"Concessão: um fato que poderia impedir o outro, mas não impede. “Por mais que”, “embora”, “ainda que” e “mesmo que” são concessivos." } ] },
-
-{ id:'condicionais', titulo:'Condicionais',
-  exp:'<p>Expressam uma <b>hipótese ou condição</b>: <i>se, caso, desde que, contanto que, a menos que, a não ser que, salvo se</i>.</p><p>Atenção aos tempos verbais: “<b>se</b> chover” (futuro do subjuntivo) e “<b>caso</b> chova” (presente do subjuntivo). “A menos que” e “a não ser que” expressam condição negativa: “a menos que chova” = se não chover.</p>',
-  con:['se','caso','desde que','contanto que','a menos que','a não ser que','salvo se'],
-  ex:[['<b>Caso</b> chova, a prova será adiada.','condição'],['Você terá isenção <b>desde que</b> comprove a renda.','condição'],['O evento ocorrerá, <b>a menos que</b> falte energia.','condição negativa']],
-  at:'“Desde que” + subjuntivo indica condição (“desde que estude”). “Desde que” + indicativo indica tempo (“desde que chegou”).',
-  qs:[
-  { id:'condicionais', trecho:'O candidato poderá solicitar a isenção da taxa <b>desde que</b> comprove a inscrição no programa social exigido no edital.',
-    en:'No trecho, a expressão destacada introduz ideia de:',
-    alts:['tempo, equivalendo a “a partir do momento em que”.','condição, equivalendo a “contanto que”.','causa, equivalendo a “visto que”.','concessão, equivalendo a “ainda que”.','finalidade, equivalendo a “para que”.'], c:1,
-    notas:['Seria tempo com verbo no indicativo (“desde que comprovou”).','Correta: o verbo no subjuntivo (“comprove”) indica condição.','A comprovação é uma exigência, não o motivo do pedido.','Não há ideia de obstáculo que não impede o fato.','A comprovação não é o objetivo da solicitação.'],
-    com:'A isenção só ocorre se houver a comprovação. Teste: “contanto que comprove” ou “se comprovar”.' },
-  { id:'condicionais-2', trecho:'<b>Se</b> o candidato apresentar os documentos no prazo, será empossado.',
-    en:'Assinale a reescrita que mantém o sentido original e a correção gramatical.',
-    alts:['Caso o candidato apresente os documentos no prazo, será empossado.','Caso o candidato apresentar os documentos no prazo, será empossado.','Embora o candidato apresente os documentos no prazo, será empossado.','Porque o candidato apresenta os documentos no prazo, será empossado.','Contanto que o candidato não apresente os documentos no prazo, será empossado.'], c:0,
-    notas:['Correta: “caso” + presente do subjuntivo (“apresente”).','“Caso” não se usa com o futuro do subjuntivo (“apresentar”).','“Embora” cria concessão e muda o sentido.','“Porque” transforma a hipótese em fato.','Inverte o sentido: a posse passaria a depender de não apresentar os documentos.'],
-    com:'Na troca de “se” por “caso”, o verbo passa do futuro do subjuntivo (“apresentar”) para o presente do subjuntivo (“apresente”).' },
-  { id:'condicionais-3', trecho:'O recurso será indeferido, <b>a menos que</b> o candidato apresente novos documentos.',
-    en:'A expressão destacada pode ser substituída, sem alteração do sentido e com os devidos ajustes no verbo, por:',
-    alts:['desde que','ainda que','visto que','para que','salvo se'], c:4,
-    notas:['“Desde que” indicaria condição positiva e inverteria o sentido.','“Ainda que” é concessivo.','“Visto que” é causal.','“Para que” é final.','Correta: “salvo se” também expressa condição negativa.'],
-    com:'“A menos que apresente” = “salvo se apresentar” = “se não apresentar”. Atenção ao ajuste do tempo verbal na troca.' },
-  { id:"condicionais-4", tipo:"Classificação", trecho:null,
-    en:"Assinale a alternativa em que o conectivo destacado expressa condição.",
-    alts:["<b>Desde que</b> entrou no setor, ela organiza os arquivos.","Você terá acesso ao sistema <b>contanto que</b> conclua o cadastro.","<b>Conforme</b> o edital determina, a prova terá 60 questões.","<b>Embora</b> o prazo seja curto, a meta é possível.","<b>Como</b> o sistema voltou, os pedidos foram enviados."], c:1,
-    notas:["“Desde que” + indicativo é temporal.","Correta: “contanto que” é condicional.","“Conforme” é conformativo.","“Embora” é concessivo.","“Como”, no início, é causal."],
-    com:"“Desde que” muda de valor: com indicativo é tempo; com subjuntivo é condição (“desde que conclua o cadastro”)." },
-  { id:"condicionais-5", tipo:"Conceito", trecho:null,
-    en:"Sobre as locuções “a menos que” e “a não ser que”, é correto afirmar que elas",
-    alts:["expressam concessão, equivalendo a “embora”.","exigem verbo no indicativo.","expressam causa, equivalendo a “visto que”.","expressam condição negativa, equivalendo a “se não”.","só podem aparecer no fim do período."], c:3,
-    notas:["Não são concessivas.","Exigem subjuntivo: “a menos que chova”.","Não são causais.","Correta: “Sairemos às 18h, a menos que a reunião atrase” = se a reunião não atrasar.","Podem iniciar o período."],
-    com:"“A menos que” e “a não ser que” são condicionais com ideia negativa e pedem subjuntivo." } ] },
-
-{ id:'consecutivas', titulo:'Consecutivas e finais',
-  exp:'<p><b>Consecutivas</b> indicam a <b>consequência</b> de algo, muitas vezes intensificado na oração anterior: <i>tão, tal, tanto, tamanho... que; de modo que; de forma que; de sorte que</i>.</p><p><b>Finais</b> indicam o <b>objetivo</b>: <i>para que, a fim de que</i>, com verbo no subjuntivo. Com infinitivo, usa-se <i>para</i> ou <i>a fim de</i>.</p>',
-  con:['tão... que','tanto... que','de modo que','de forma que','para que','a fim de que'],
-  ex:[['Estudou <b>tanto que</b> passou em primeiro lugar.','consequência'],['Choveu muito, <b>de modo que</b> a aula foi cancelada.','consequência'],['Revisou o texto <b>a fim de que</b> não houvesse erros.','finalidade']],
-  at:'“De modo que” com subjuntivo e ideia de objetivo é final: “Fale baixo, de modo que ninguém acorde”. E “a fim de” (finalidade) é diferente de “afim” (semelhante).',
-  qs:[
-  { id:'consecutivas', trecho:null,
-    en:'Assinale a alternativa em que a oração destacada expressa finalidade.',
-    alts:['Organize o material <b>a fim de que a revisão seja rápida</b>.','Estudou tanto <b>que passou em primeiro lugar</b>.','A chuva foi forte, <b>de modo que a aula foi cancelada</b>.','<b>Como o prazo acabou</b>, o sistema foi fechado.','<b>À medida que a prova se aproximava</b>, a ansiedade aumentava.'], c:0,
-    notas:['Correta: “a fim de que” + subjuntivo indica o objetivo de organizar o material.','Consecutiva: há o intensificador “tanto”.','Consecutiva: o cancelamento é resultado da chuva.','Causal: “como” no início do período.','Proporcional.'],
-    com:'A revisão rápida é o propósito de organizar o material. Teste: “para que a revisão seja rápida”.' },
-  { id:'consecutivas-2', trecho:'A procura foi <b>tão</b> grande <b>que o site de inscrições ficou fora do ar</b>.',
-    en:'A oração destacada expressa:',
-    alts:['causa.','finalidade.','concessão.','consequência.','proporção.'], c:3,
-    notas:['A procura é a causa; a oração destacada é o efeito.','Ninguém queria derrubar o site: não é um objetivo.','Não há obstáculo vencido.','Correta: “tão... que” indica consequência.','Não há variação proporcional.'],
-    com:'O intensificador “tão” na oração anterior e o “que” na seguinte formam a estrutura consecutiva: a queda do site foi consequência da grande procura.' },
-  { id:'consecutivas-3', trecho:null,
-    en:'Analise as afirmações a seguir.',
-    itens:['Em “Choveu tanto, <b>de modo que</b> a estrada foi interditada”, a expressão indica consequência.','Em “Explique devagar, <b>de modo que</b> todos entendam”, a expressão indica finalidade.','Em “Saiu cedo <b>para que</b> não pegasse trânsito”, a expressão indica causa.','Em “Ela estava <b>tão</b> concentrada <b>que</b> nem viu o tempo passar”, há ideia de consequência.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 3.','1, 2 e 4.','2 e 3.','3 e 4.','1, 2 e 3.'], c:1,
-    notas:['A afirmação 3 está errada.','Correta: só a afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada.','A afirmação 3 está errada, e falta a 4.'],
-    com:'1) A interdição resulta da chuva: consequência. 2) “De modo que” + subjuntivo com ideia de objetivo: finalidade. 3) Errada: “para que” indica finalidade. 4) “Tão... que”: consequência.' },
-  { id:"consecutivas-4", tipo:"Substituição", trecho:"Ela revisou o texto <b>a fim de que</b> não restassem dúvidas.",
-    en:"A expressão destacada pode ser substituída, sem alteração do sentido, por:",
-    alts:["visto que","embora","tanto que","contanto que","para que"], c:4,
-    notas:["“Visto que” é causal.","“Embora” é concessivo.","“Tanto que” é consecutivo.","“Contanto que” é condicional.","Correta: “para que” também expressa finalidade."],
-    com:"“A fim de que” e “para que” são finais e pedem subjuntivo (“restassem”)." },
-  { id:"consecutivas-5", tipo:"Classificação", trecho:null,
-    en:"Assinale a alternativa em que há oração subordinada adverbial consecutiva.",
-    alts:["Estudou cedo <b>para que pudesse revisar à tarde</b>.","A explicação foi tão clara <b>que todos entenderam o procedimento</b>.","Ela é tão dedicada <b>quanto o irmão</b>.","<b>Assim que chegou</b>, começou a resolver questões.","O documento <b>que você enviou</b> foi aprovado."], c:1,
-    notas:["Oração final (finalidade).","Correta: “tão... que” expressa consequência.","Oração comparativa.","Oração temporal.","Oração adjetiva (pronome relativo)."],
-    com:"Na consecutiva há um intensificador na principal (tão, tanto, tal) e o “que” introduz a consequência." } ] },
-
-{ id:'temporais', titulo:'Temporais e proporcionais',
-  exp:'<p><b>Temporais</b> situam o fato no tempo: <i>quando, enquanto, assim que, logo que, mal, sempre que, até que, antes que, depois que, desde que</i> (com indicativo).</p><p><b>Proporcionais</b> mostram fatos que aumentam ou diminuem juntos: <i>à medida que, à proporção que, ao passo que, quanto mais... (mais)</i>.</p>',
-  con:['quando','enquanto','assim que','mal','à medida que','à proporção que','quanto mais... mais'],
-  ex:[['<b>Mal</b> chegou, começou a prova.','tempo (= assim que)'],['<b>À medida que</b> estudava, ganhava confiança.','proporção'],['<b>Quanto mais</b> revisa, <b>mais</b> acerta.','proporção']],
-  at:'“À medida que” indica proporção; “na medida em que” indica causa. A forma “à medida em que” não é aceita na norma-padrão.',
-  qs:[
-  { id:'temporais', trecho:'<b>À medida que</b> os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.',
-    en:'Assinale a alternativa que reescreve o trecho mantendo o sentido original e a correção gramatical.',
-    alts:['Na medida em que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.','À medida em que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.','Embora os servidores se familiarizassem com o novo sistema, o tempo de atendimento diminuía.','À proporção que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.','Desde que os servidores se familiarizassem com o novo sistema, o tempo de atendimento diminuía.'], c:3,
-    notas:['“Na medida em que” indica causa, não proporção.','“À medida em que” não é aceita na norma-padrão.','“Embora” cria concessão, sem sentido no trecho.','Correta: “à proporção que” é proporcional, como “à medida que”.','“Desde que” + subjuntivo cria condição.'],
-    com:'As duas ações variam juntas: quanto mais familiaridade, menor o tempo de atendimento. Só outro conectivo proporcional mantém o sentido.' },
-  { id:'temporais-2', trecho:'<b>Mal</b> o fiscal autorizou, os candidatos abriram o caderno de provas.',
-    en:'No trecho, o conectivo destacado tem valor:',
-    alts:['temporal, equivalendo a “assim que”.','concessivo, equivalendo a “embora”.','causal, equivalendo a “já que”.','proporcional, equivalendo a “à medida que”.','de modo, equivalendo a “de maneira ruim”.'], c:0,
-    notas:['Correta: indica que uma ação ocorreu logo após a outra.','Não há obstáculo vencido.','A autorização marca o momento, não a causa.','Não há ações que variam juntas.','Aqui “mal” não é advérbio de modo: ele introduz uma oração.'],
-    com:'Quando inicia uma oração e equivale a “assim que” ou “logo que”, “mal” é conjunção temporal.' },
-  { id:'temporais-3', trecho:'A proposta foi rejeitada <b>na medida em que</b> não apresentava estimativa de custos.',
-    en:'A expressão destacada pode ser substituída, sem alteração do sentido, por:',
-    alts:['à medida que','à proporção que','assim que','ainda que','uma vez que'], c:4,
-    notas:['“À medida que” indica proporção.','“À proporção que” indica proporção.','“Assim que” indica tempo.','“Ainda que” é concessivo e pediria subjuntivo.','Correta: “na medida em que” é causal, como “uma vez que”.'],
-    com:'A falta de estimativa de custos foi a causa da rejeição. Não confunda “na medida em que” (causa) com “à medida que” (proporção).' },
-  { id:"temporais-4", tipo:"Classificação", trecho:"<b>Mal</b> o sistema foi liberado, os servidores começaram a cadastrar os processos.",
-    en:"No trecho, o conectivo destacado expressa:",
-    alts:["modo, equivalendo a “de forma inadequada”.","concessão, equivalendo a “embora”.","tempo, equivalendo a “assim que”.","causa, equivalendo a “porque”.","proporção, equivalendo a “à medida que”."], c:2,
-    notas:["Aqui “mal” não é advérbio de modo.","Não há concessão.","Correta: “mal” conjunção temporal = assim que, logo que.","Não há causa.","Não há proporção."],
-    com:"“Mal” pode ser advérbio (“dormiu mal”) ou conjunção temporal (“mal chegou, começou”). O contexto decide." },
-  { id:"temporais-5", tipo:"Conceito", trecho:null,
-    en:"Sobre as expressões “à medida que” e “na medida em que”, é correto afirmar que",
-    alts:["ambas expressam proporção e são sempre intercambiáveis.","a forma “à medida em que” é a recomendada pela norma-padrão.","“à medida que” expressa proporção, e “na medida em que” expressa causa.","“na medida em que” expressa tempo pontual.","ambas exigem verbo no subjuntivo."], c:2,
-    notas:["Elas têm valores diferentes.","“À medida em que” é forma não aceita pela norma-padrão.","Correta: proporção e causa, respectivamente.","“Na medida em que” não indica tempo.","Ambas costumam vir com indicativo."],
-    com:"“À medida que estudava, ganhava confiança” (proporção). “Na medida em que o prazo foi cumprido, o projeto avançou” (causa)." } ] },
-
-{ id:'comparativas', titulo:'Comparativas e conformativas',
-  exp:'<p><b>Comparativas</b> comparam seres ou ações: <i>como, mais... (do) que, menos... (do) que, tão... quanto, tal qual, assim como</i>. O verbo costuma ficar subentendido: “Ela é tão dedicada quanto o irmão [é]”.</p><p><b>Conformativas</b> indicam acordo, conformidade: <i>conforme, consoante, segundo, como</i> (= conforme).</p>',
-  con:['como','tão... quanto','mais... que','tal qual','assim como','conforme','consoante','segundo'],
-  ex:[['Ele escreve <b>como</b> um jornalista.','comparação'],['Fiz a redação <b>conforme</b> o edital pedia.','conformidade'],['O processo seguiu <b>como</b> manda a lei.','conformidade']],
-  at:'Para classificar o “como”, teste as trocas: por “já que” (causa), por “tal qual” (comparação) ou por “conforme” (conformidade).',
-  qs:[
-  { id:'comparativas', trecho:null,
-    en:'Assinale a alternativa em que o vocábulo “como” tem valor conformativo.',
-    alts:['Como estava doente, não compareceu à prova.','Ele escreve como um jornalista experiente.','Como faltavam documentos, o processo foi arquivado.','Ela é tão dedicada como o irmão.','O relatório foi elaborado como determina o regimento.'], c:4,
-    notas:['Causal: “como” no início do período (= já que).','Comparativo (= tal qual).','Causal (= visto que).','Comparativo, em correlação com “tão”.','Correta: equivale a “conforme determina o regimento”.'],
-    com:'Em E, o relatório seguiu o que o regimento determina: relação de conformidade. Teste: “conforme determina” ou “segundo determina”.' },
-  { id:'comparativas-2', trecho:'<b>Segundo</b> informou a comissão, o resultado será divulgado na sexta-feira.',
-    en:'No trecho, a palavra destacada estabelece relação de:',
-    alts:['ordem, por ser um numeral ordinal.','conformidade.','tempo.','comparação.','causa.'], c:1,
-    notas:['Aqui “segundo” não indica posição em uma série.','Correta: equivale a “conforme informou a comissão”.','Não indica quando o fato ocorreu.','Nada está sendo comparado.','A informação da comissão não causa a divulgação.'],
-    com:'“Segundo”, “conforme” e “consoante” são conformativos quando introduzem a fonte ou o modelo de algo.' },
-  { id:'comparativas-3', trecho:null,
-    en:'Assinale a alternativa que apresenta oração subordinada adverbial comparativa.',
-    alts:['Como chovia, ficamos em casa.','Fez tudo como o chefe pediu.','À medida que lia, entendia melhor.','Ele trabalha mais do que fala.','Embora fosse tarde, continuou.'], c:3,
-    notas:['Causal.','Conformativa (= conforme o chefe pediu).','Proporcional.','Correta: compara o quanto ele trabalha com o quanto fala.','Concessiva.'],
-    com:'A estrutura “mais... do que” estabelece uma comparação de superioridade entre duas ações.' },
-  { id:"comparativas-4", tipo:"Classificação", trecho:"O relatório foi elaborado <b>consoante</b> as orientações da auditoria.",
-    en:"No trecho, o conectivo destacado estabelece relação de:",
-    alts:["comparação.","conformidade.","causa.","concessão.","proporção."], c:1,
-    notas:["Não há comparação entre termos.","Correta: “consoante” = conforme, segundo.","Não há causa.","Não há concessão.","Não há proporção."],
-    com:"“Consoante”, “conforme”, “segundo” e “como” (= conforme) são conformativos: indicam que algo foi feito de acordo com outra coisa." },
-  { id:"comparativas-5", tipo:"Exceção", trecho:null,
-    en:"O vocábulo “como” tem valor comparativo em todas as alternativas, EXCETO em:",
-    alts:["O auditório ficou cheio <b>como</b> um estádio em dia de final.","Leve documento oficial com foto, <b>como</b> o edital orienta.","É tão organizada <b>como</b> a colega de setor.","Nada a motiva tanto <b>como</b> um bom desafio.","Ela resolve as questões <b>como</b> uma professora experiente."], c:1,
-    notas:["Compara o auditório a um estádio.","Correta: aqui “como” = conforme (valor conformativo).","“Tão... como” é comparativo.","“Tanto... como” é comparativo.","Compara o modo de resolver ao de uma professora."],
-    com:"Teste da troca: se “como” puder virar “conforme” ou “segundo”, é conformativo; se virar “tal qual” ou “assim como”, é comparativo." } ] },
-
-{ id:'polissemicos', titulo:'Conectivos polissêmicos',
-  exp:'<p>Alguns conectivos têm <b>mais de um valor</b>, e só o contexto decide:</p><ul><li><b>como</b>: causa, comparação ou conformidade</li><li><b>desde que</b>: condição (subjuntivo) ou tempo (indicativo)</li><li><b>pois</b>: explicação (antes do verbo) ou conclusão (depois do verbo)</li><li><b>e</b>: adição ou oposição</li><li><b>que</b>: integrante, relativo, consecutivo, comparativo ou explicativo</li><li><b>enquanto</b>: tempo ou contraste</li><li><b>conforme</b>: conformidade ou proporção</li></ul>',
-  con:['como','desde que','pois','porque','e','que','enquanto','conforme'],
-  ex:[['<b>Desde que</b> estude, passará.','condição'],['<b>Desde que</b> estudou, melhorou.','tempo'],['Uns trabalham, <b>enquanto</b> outros descansam.','contraste']],
-  at:'Nunca classifique pela palavra isolada. Faça o teste da substituição dentro da frase.',
-  qs:[
-  { id:'polissemicos', trecho:null,
-    en:'Analise as afirmações sobre o valor semântico dos conectivos destacados.',
-    itens:['Em “<b>Desde que</b> assumiu o cargo, ele reorganizou o setor”, a expressão indica tempo.','Em “Uns pedem mais prazo, <b>enquanto</b> outros entregam antes”, o conectivo indica contraste.','Em “Teve pouco tempo <b>e</b> concluiu toda a revisão”, o conectivo indica adição pura, sem contraste.','Em “<b>Conforme</b> os dias passavam, a obra avançava”, o conectivo indica conformidade.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 2.','2 e 3.','1, 2 e 4.','3 e 4.','1 e 4.'], c:0,
-    notas:['Correta: só as afirmações 1 e 2 estão certas.','A afirmação 3 está errada.','A afirmação 4 está errada.','As afirmações 3 e 4 estão erradas.','A afirmação 4 está errada.'],
-    com:'1) “Desde que” + indicativo (“assumiu”) indica tempo. 2) “Enquanto” opõe dois grupos: contraste. 3) Errada: o “e” liga ideias que se chocam e tem valor adversativo (= mas). 4) Errada: “conforme” acompanha o passar dos dias, com valor proporcional (= à medida que).' },
-  { id:'polissemicos-2', trecho:null,
-    en:'Em qual alternativa o “que” introduz oração consecutiva?',
-    alts:['Espero que você venha à reunião.','O livro que comprei é ótimo.','Ele é mais alto que o irmão.','Corra, que o ônibus vai sair.','Falou tanto que ficou rouco.'], c:4,
-    notas:['Integrante: a oração completa o verbo “espero” (= espero isso).','Pronome relativo: retoma “livro” (= o qual comprei).','Comparativo: forma par com “mais”.','Explicativo: justifica a ordem (= pois).','Correta: “tanto... que” indica consequência.'],
-    com:'O “que” consecutivo aparece depois de um intensificador (tão, tanto, tal, tamanho) na oração anterior.' },
-  { id:'polissemicos-3', trecho:null,
-    en:'Assinale a alternativa em que “desde que” tem valor condicional.',
-    alts:['Desde que chegou à cidade, trabalha no hospital.','Você pode sair mais cedo, desde que termine o relatório.','Não o vejo desde que se mudou.','Desde que o novo diretor assumiu, os prazos melhoraram.','Ela mudou muito desde que entrou na universidade.'], c:1,
-    notas:['Temporal: verbo no indicativo (“chegou”).','Correta: o verbo no subjuntivo (“termine”) indica condição.','Temporal.','Temporal.','Temporal.'],
-    com:'A pista é o modo verbal: subjuntivo indica condição (= contanto que); indicativo indica tempo (= a partir do momento em que).' },
-  { id:"polissemicos-4", tipo:"Classificação", trecho:"<b>Conforme</b> a data da prova se aproximava, a confiança da turma crescia.",
-    en:"No trecho, o conectivo destacado tem valor:",
-    alts:["conformativo.","proporcional.","causal.","concessivo.","condicional."], c:1,
-    notas:["Aqui não significa “de acordo com”.","Correta: “conforme” = à medida que; as duas coisas crescem juntas.","Não há causa.","Não há concessão.","Não há condição."],
-    com:"“Conforme” é conformativo (“conforme o edital”) ou proporcional (“conforme o tempo passa”). A ideia de progressão indica proporção." },
-  { id:"polissemicos-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre o valor dos conectivos destacados.",
-    itens:["Em “Uns preferem estudar cedo, <b>enquanto</b> outros rendem mais à noite”, o conectivo expressa contraste.","Em “<b>Desde que</b> começou a revisar, melhorou muito”, o conectivo é condicional.","Em “Perguntei <b>se</b> havia vagas”, o “se” é conjunção integrante.","Em “<b>Como</b> estava bem preparada, terminou a prova com folga”, o “como” é causal."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 2.","1, 3 e 4.","2 e 3.","2, 3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 2 está errada, e faltam a 3 e a 4.","Correta: só a afirmação 2 está errada.","A 2 está errada.","A 2 está errada.","A 2 está errada: com indicativo, “desde que” é temporal."],
-    com:"1) Certo: “enquanto” = ao passo que. 2) Errado: “desde que” + indicativo é temporal. 3) Certo: a oração pode virar “isso”. 4) Certo: “como” no início = já que." } ] },
-
-{ id:'pontuacao', titulo:'Pontuação com conectivos',
-  exp:'<p>Conjunções como <i>porém, contudo, todavia, entretanto, no entanto, portanto</i> e <i>logo</i> podem mudar de lugar. <b>Deslocadas</b> para o meio da oração, ficam <b>entre vírgulas</b>: “Os recursos, <b>porém</b>, não chegaram”.</p><p>O <b>“mas”</b> não se desloca: vem no início da oração, com vírgula antes dele, e não depois.</p><p>A oração adverbial <b>antes</b> da principal é separada por vírgula: “<b>Embora</b> chovesse, saímos”. E nunca se separa o sujeito do verbo com vírgula.</p>',
-  con:['porém','contudo','todavia','no entanto','portanto','mas','embora'],
-  ex:[['O plano, <b>contudo</b>, foi adiado.','conectivo deslocado entre vírgulas'],['O plano foi aprovado; os recursos, <b>porém</b>, atrasaram.','ponto e vírgula + deslocamento'],['<b>Embora</b> o plano tenha sido aprovado, os recursos atrasaram.','oração adverbial antes da principal']],
-  at:'O ponto e vírgula antes de uma oração com conectivo deslocado aparece muito em provas: “A matéria era extensa; ele conseguiu, contudo, revisar tudo”.',
-  qs:[
-  { id:'pontuacao', trecho:null,
-    en:'Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão.',
-    alts:['O projeto, foi aprovado porém, sem recursos.','O projeto foi aprovado; os recursos, porém, ainda não foram liberados.','O projeto foi aprovado os recursos porém, ainda não foram liberados.','O projeto foi aprovado, mas, os recursos ainda não foram liberados.','Embora o projeto tenha sido aprovado os recursos, não foram liberados.'], c:1,
-    notas:['A vírgula separa o sujeito (“O projeto”) do verbo, e “porém” não está isolado.','Correta: ponto e vírgula entre as orações e “porém” deslocado entre vírgulas.','Falta separar as orações, e o “porém” deslocado precisa de vírgula antes também.','Não se usa vírgula depois do “mas”.','Falta a vírgula depois da oração concessiva, e há vírgula entre sujeito e verbo.'],
-    com:'Conectivo deslocado fica entre vírgulas. Orações coordenadas podem ser separadas por ponto e vírgula.' },
-  { id:'pontuacao-2', trecho:null,
-    en:'Assinale a alternativa em que há ERRO de pontuação.',
-    alts:['Os candidatos, porém, não foram avisados.','O conteúdo é extenso, mas dá para revisar.','Se chover, a prova será adiada.','O diretor do campus, assinou a portaria.','A equipe terminou o relatório; precisa, contudo, revisá-lo.'], c:3,
-    notas:['Pontuação adequada: conectivo deslocado entre vírgulas.','Pontuação adequada: vírgula antes do “mas”.','Pontuação adequada: oração condicional antes da principal, separada por vírgula.','Correta (há erro aqui): a vírgula separa o sujeito “O diretor do campus” do verbo.','Pontuação adequada: ponto e vírgula e conectivo deslocado entre vírgulas.'],
-    com:'Não se separa o sujeito do verbo por vírgula, mesmo quando o sujeito é longo.' },
-  { id:'pontuacao-3', trecho:null,
-    en:'Assinale a alternativa corretamente pontuada em que o “pois” tem valor conclusivo.',
-    alts:['O prazo terminou; o sistema foi, pois, fechado.','O prazo terminou o sistema foi pois fechado.','O prazo terminou; o sistema foi pois, fechado.','O prazo, terminou, pois o sistema foi fechado.','Pois, o prazo terminou o sistema foi fechado.'], c:0,
-    notas:['Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”.','Faltam o sinal entre as orações e as vírgulas em torno de “pois”.','Falta a vírgula antes de “pois”.','A vírgula separa o sujeito “O prazo” do verbo, e o “pois” antes do verbo seria explicativo.','“Pois” no início e sem sinal entre as orações não forma um período correto.'],
-    com:'O “pois” conclusivo vem depois do verbo e isolado por vírgulas: “o sistema foi, pois, fechado” = “o sistema foi, portanto, fechado”.' },
-  { id:"pontuacao-4", tipo:"Pontuação", trecho:null,
-    en:"Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão.",
-    alts:["A turma, revisou toda a matéria; há porém, tempo para mais um simulado.","A turma revisou toda a matéria; há porém tempo, para mais um simulado.","A turma revisou, toda a matéria, há, porém tempo para mais um simulado.","A turma revisou toda a matéria; há, porém, tempo para mais um simulado.","A turma revisou toda a matéria, há porém, tempo para mais um simulado."], c:3,
-    notas:["Não se separa o sujeito do verbo, e falta vírgula antes de “porém”.","“Porém” deslocado deve ficar entre vírgulas, e a vírgula antes de “para” é indevida.","Não se separa o verbo do objeto, e falta a segunda vírgula de “porém”.","Correta: ponto e vírgula entre as orações e “porém” entre vírgulas.","Falta a vírgula antes de “porém”."],
-    com:"Conjunção adversativa deslocada (porém, contudo, todavia, entretanto) fica entre vírgulas. O ponto e vírgula separa bem as duas orações." },
-  { id:"pontuacao-5", tipo:"Conceito", trecho:null,
-    en:"Sobre a pontuação das conjunções adversativas, é correto afirmar que",
-    alts:["o “mas” pode ser deslocado para o meio da oração, entre vírgulas.","o “mas” nunca pode ser precedido de vírgula.","é obrigatório o uso de ponto e vírgula antes de “porém”.","“porém”, “contudo” e “todavia”, quando deslocados, ficam isolados por vírgulas.","“todavia” não pode iniciar período."], c:3,
-    notas:["O “mas” fica sempre no início da oração que introduz.","Em regra, usa-se vírgula antes do “mas”.","Pode-se usar vírgula, ponto e vírgula ou ponto, conforme a estrutura.","Correta: deslocadas, essas conjunções vêm entre vírgulas.","“Todavia” pode iniciar período: “Todavia, o prazo foi mantido.”"],
-    com:"Só o “mas” é fixo no início da oração. As demais adversativas podem mudar de lugar e, deslocadas, ficam entre vírgulas." } ] },
-
-{ id:'relativos', titulo:'Pronomes relativos',
-  exp:'<p>Ligam orações <b>retomando um termo anterior</b> (o antecedente): <i>que, o qual</i> (e flexões), <i>cujo, onde, quem, quanto</i>.</p><p>A preposição exigida pelo verbo da oração vem <b>antes do relativo</b>: “o livro <b>de que</b> preciso” (precisar de); “o cargo <b>a que</b> me candidatei” (candidatar-se a).</p><ul><li><b>Cujo</b> indica posse, concorda com a coisa possuída e não aceita artigo depois: “cujo o” é erro.</li><li><b>Onde</b> só se usa para lugar físico; para tempo ou situação, use “em que”.</li></ul>',
-  con:['que','o qual','a qual','cujo','cuja','onde','quem'],
-  ex:[['O sistema <b>de que</b> precisamos chegou.','preposição antes do relativo'],['A servidora <b>cujo</b> trabalho foi premiado é daqui.','posse'],['A cidade <b>onde</b> nasci fica no Agreste.','lugar físico']],
-  at:'“Aonde” só com verbos de movimento que pedem “a”: “a cidade aonde vou”. Em “a reunião em que decidimos”, nunca use “aonde”.',
-  qs:[
-  { id:'relativos', trecho:null,
-    en:'Assinale a alternativa em que o pronome relativo está empregado de acordo com a norma-padrão.',
-    alts:['Esta é a servidora cujo o trabalho foi premiado.','Foi uma época onde todos trabalhavam muito.','O candidato que eu me referi foi aprovado.','O sistema de que precisamos já foi instalado.','A reunião aonde decidimos o calendário durou duas horas.'], c:3,
-    notas:['“Cujo” não admite artigo depois: “cujo trabalho”.','“Onde” só para lugar: “uma época em que”.','Falta a preposição: “a que eu me referi” (referir-se a).','Correta: “precisar de” exige a preposição antes do relativo.','“Aonde” indica movimento: “a reunião em que decidimos”.'],
-    com:'Quem precisa, precisa de algo: “o sistema de que precisamos”. A preposição do verbo vem antes do pronome relativo.' },
-  { id:'relativos-2', trecho:null,
-    en:'Assinale a alternativa em que o pronome relativo “cujo” está empregado de acordo com a norma-padrão.',
-    alts:['O autor cujo o livro li ganhou um prêmio.','A empresa cujos os funcionários entraram em greve recuou.','O servidor cuja a sala foi reformada mudou de andar.','O projeto cujas metas foram cumpridas será ampliado.','O candidato cujo eu conheço o pai foi aprovado.'], c:3,
-    notas:['Não há artigo depois de “cujo”: “cujo livro”.','Não há artigo depois de “cujos”: “cujos funcionários”.','Não há artigo depois de “cuja”: “cuja sala”.','Correta: “cujas” concorda com “metas”, sem artigo depois.','O “cujo” deve vir junto do possuído: “cujo pai eu conheço”.'],
-    com:'“Cujo” liga o possuidor (projeto) ao possuído (metas), concorda com o possuído e nunca vem seguido de artigo.' },
-  { id:'relativos-3', trecho:null,
-    en:'Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “Este é o cargo _____ todos aspiram.”',
-    alts:['que','de que','em que','cujo','a que'], c:4,
-    notas:['Falta a preposição exigida por “aspirar”.','“Aspirar”, no sentido de desejar, pede “a”, não “de”.','“Aspirar” não pede “em”.','“Cujo” indica posse, o que não ocorre aqui.','Correta: “aspirar a” (desejar) exige a preposição antes do relativo.'],
-    com:'Quem aspira (deseja), aspira a algo: “o cargo a que todos aspiram” ou “o cargo ao qual todos aspiram”.' },
-  { id:"relativos-4", tipo:"Lacuna", trecho:null,
-    en:"Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “O cargo _____ ela concorre exige conhecimentos de gestão de pessoas.”",
-    alts:["que","a que","onde","cujo","de que"], c:1,
-    notas:["Falta a preposição exigida por “concorrer”.","Correta: quem concorre, concorre a algo: “a que” (ou “ao qual”).","“Onde” só se usa para lugar físico.","“Cujo” indica posse.","“Concorrer” não pede a preposição “de”."],
-    com:"A preposição do relativo vem da regência do verbo da oração adjetiva: concorrer a → “o cargo a que ela concorre”." },
-  { id:"relativos-5", tipo:"Correção", trecho:null,
-    en:"Assinale a alternativa em que o pronome relativo “onde” está empregado de acordo com a norma-padrão.",
-    alts:["A reunião onde definimos o cronograma foi produtiva.","O critério onde a comissão se baseou foi divulgado.","A sala onde a prova será aplicada fica no térreo.","Houve um momento onde todos aplaudiram a equipe.","A situação onde o diálogo resolveu o impasse virou exemplo."], c:2,
-    notas:["Reunião não é lugar físico: “em que” ou “na qual”.","Critério não é lugar físico, e “basear-se” pede “em”: “em que” ou “no qual”.","Correta: “sala” é lugar físico.","Momento é tempo: “em que”.","Situação não é lugar físico: “em que” ou “na qual”."],
-    com:"Na norma-padrão, “onde” retoma apenas lugar físico. Para tempo, situação ou ideia, use “em que” ou “no qual”." } ] },
-
-{ id:'operadores', titulo:'Operadores argumentativos',
-  exp:'<p>Advérbios e locuções também orientam o argumento do texto:</p><ul><li><b>acréscimo e reforço</b>: além disso, ademais, inclusive, até mesmo</li><li><b>reformulação</b>: isto é, ou seja, quer dizer</li><li><b>retificação</b>: aliás, ou melhor</li><li><b>conclusão</b>: em suma, enfim, em síntese</li><li><b>exemplificação</b>: por exemplo, como</li></ul><p>“Até” e “inclusive” introduzem o argumento <b>mais forte</b> de uma série.</p>',
-  con:['além disso','inclusive','até mesmo','isto é','ou seja','aliás','ou melhor','em suma'],
-  ex:[['Todos aprovaram, <b>inclusive</b> os mais críticos.','argumento mais forte'],['A decisão foi unânime, <b>ou seja</b>, todos votaram a favor.','reformulação'],['Ele foi aprovado, <b>aliás</b>, em primeiro lugar.','acréscimo que corrige para mais']],
-  at:'“Aliás” pode acrescentar uma informação ou corrigir o que foi dito. Leia a frase toda antes de classificar.',
-  qs:[
-  { id:'operadores', trecho:'A nova regra beneficia os estudantes; <b>aliás</b>, beneficia toda a comunidade acadêmica.',
-    en:'No trecho, o operador destacado tem a função de:',
-    alts:['introduzir uma conclusão do que foi dito.','apresentar uma oposição à ideia anterior.','retificar e ampliar a afirmação anterior com um argumento mais abrangente.','indicar a causa do fato mencionado.','estabelecer uma condição para a afirmação anterior.'], c:2,
-    notas:['Não há conclusão: a segunda parte amplia a primeira.','As duas ideias vão na mesma direção.','Correta: “aliás” corrige para mais (não só os estudantes, mas toda a comunidade).','A segunda parte não explica por que a regra beneficia os estudantes.','Não há hipótese nem condição.'],
-    com:'O autor reformula a afirmação e amplia seu alcance: dos estudantes para toda a comunidade. “Ou melhor” teria efeito parecido.' },
-  { id:'operadores-2', trecho:'Todos os servidores aderiram à campanha, <b>até mesmo</b> os recém-empossados.',
-    en:'Sobre a expressão destacada, é correto afirmar que ela',
-    alts:['introduz o argumento mais forte de uma série.','indica um limite de tempo.','introduz uma conclusão.','marca oposição à ideia anterior.','expressa a causa da adesão.'], c:0,
-    notas:['Correta: os recém-empossados seriam os menos esperados a aderir.','Aqui “até” não é preposição de tempo (como em “até sexta”).','Não há conclusão.','Não há contraste: reforça a ideia de adesão total.','Não explica por que houve adesão.'],
-    com:'“Até mesmo” e “inclusive” incluem o caso mais surpreendente da série e reforçam a afirmação.' },
-  { id:'operadores-3', trecho:'O prazo é improrrogável, <b>ou seja</b>, não haverá nova data para inscrição.',
-    en:'No trecho, a expressão destacada tem a função de:',
-    alts:['introduzir uma alternativa, por conter “ou”.','acrescentar um argumento contrário.','esclarecer, reformulando, o que foi dito.','expressar condição.','indicar finalidade.'], c:2,
-    notas:['Apesar do “ou”, a expressão não apresenta uma escolha.','A segunda parte confirma a primeira.','Correta: “ou seja” reformula “improrrogável” em termos mais simples.','Não há hipótese.','Não há objetivo.'],
-    com:'“Ou seja”, “isto é” e “quer dizer” introduzem uma reformulação que explica o que veio antes.' },
-  { id:"operadores-4", tipo:"Função", trecho:"A meta foi atingida, <b>ou seja</b>, todos os processos foram concluídos no prazo.",
-    en:"No trecho, a expressão destacada tem a função de:",
-    alts:["introduzir uma ressalva.","reformular ou esclarecer o que foi dito.","introduzir uma condição.","marcar oposição.","indicar finalidade."], c:1,
-    notas:["Não há ressalva.","Correta: “ou seja” = isto é; explica o que significa atingir a meta.","Não há condição.","Não há oposição.","Não há finalidade."],
-    com:"“Ou seja”, “isto é” e “quer dizer” reformulam ou esclarecem uma ideia anterior." },
-  { id:"operadores-5", tipo:"Função", trecho:"O projeto melhorou o atendimento e, <b>até mesmo</b>, reduziu os custos do setor.",
-    en:"No trecho, a expressão destacada:",
-    alts:["introduz uma conclusão.","marca uma concessão.","corrige uma informação anterior.","introduz o argumento mais forte, na mesma direção dos anteriores.","estabelece uma comparação."], c:3,
-    notas:["Não há conclusão.","Não há concessão.","Não há correção (como faria “ou melhor”).","Correta: “até mesmo” acrescenta o argumento mais forte da escala.","Não há comparação."],
-    com:"“Até”, “até mesmo” e “inclusive” marcam o argumento mais forte de uma série que aponta na mesma direção." } ] }
+ {
+  "id": "coesao",
+  "titulo": "Conectivos e coesão",
+  "exp": "<p>Conectivos são palavras ou expressões que <b>ligam partes do texto</b> (orações, períodos e parágrafos) e mostram a <b>relação de sentido</b> entre elas: adição, oposição, causa, conclusão, condição, tempo...</p><p>Podem ser conjunções (<i>mas, embora, porque</i>), preposições e locuções (<i>apesar de, a fim de</i>), pronomes relativos (<i>que, cujo, onde</i>) ou advérbios que orientam o argumento (<i>além disso, aliás, ou seja</i>).</p><p>A banca raramente pede só o nome da conjunção. Ela quer saber <b>que relação o conectivo cria no texto</b> e se ele pode ser trocado por outro sem mudar o sentido. Um método em três passos:</p><ol><li>Ache as duas ideias que o conectivo liga.</li><li>Pergunte qual é a relação entre elas: soma, contraste, causa, conclusão?</li><li>Teste a troca por outro conectivo da mesma relação, ajustando o verbo se preciso.</li></ol>",
+  "con": [
+   "e",
+   "mas",
+   "porque",
+   "portanto",
+   "embora",
+   "se",
+   "quando",
+   "além disso"
+  ],
+  "ex": [
+   [
+    "O curso é longo, <b>mas</b> vale a pena.",
+    "oposição"
+   ],
+   [
+    "Choveu, <b>por isso</b> a aula foi cancelada.",
+    "conclusão"
+   ],
+   [
+    "Saiu cedo <b>porque</b> tinha prova.",
+    "causa"
+   ]
+  ],
+  "at": "O mesmo conectivo pode mudar de sentido conforme o contexto. Classifique sempre pela relação entre as ideias, não pela palavra isolada.",
+  "qs": [
+   {
+    "id": "coesao",
+    "trecho": "Muitos candidatos estudam por longas horas. <b>No entanto</b>, sem revisões periódicas, boa parte do conteúdo se perde. <b>Por isso</b>, especialistas recomendam ciclos curtos de revisão.",
+    "en": "No trecho, os conectivos destacados estabelecem, respectivamente, relações de:",
+    "alts": [
+     "adição e explicação.",
+     "oposição e conclusão.",
+     "concessão e finalidade.",
+     "oposição e causa.",
+     "explicação e consequência."
+    ],
+    "c": 1,
+    "notas": [
+     "“No entanto” não soma ideias: ele marca contraste.",
+     "Correta: “No entanto” contrasta (= porém) e “Por isso” tira uma conclusão (= portanto).",
+     "“No entanto” é adversativo, não concessivo, e “por isso” não indica finalidade.",
+     "“Por isso” introduz a conclusão, não a causa. A causa é a perda do conteúdo.",
+     "“No entanto” não explica nada; ele marca contraste."
+    ],
+    "com": "Teste da troca: “Porém, sem revisões...” e “Portanto, especialistas recomendam...” mantêm o sentido. Isso confirma oposição e conclusão."
+   },
+   {
+    "id": "coesao-2",
+    "texto": [
+     "O atendimento digital avançou muito nos últimos anos. Serviços que antes exigiam filas agora podem ser solicitados pelo celular.",
+     "<b>Contudo</b>, nem todos os cidadãos têm acesso estável à internet. <b>Assim</b>, os órgãos públicos precisam manter canais presenciais, <b>a fim de que</b> ninguém fique sem atendimento."
+    ],
+    "en": "Sobre os conectivos destacados no 2º parágrafo, analise as afirmações a seguir.",
+    "itens": [
+     "“Assim” introduz uma conclusão.",
+     "“A fim de que” expressa causa.",
+     "“Contudo” poderia ser substituído por “Portanto”, sem prejuízo do sentido.",
+     "“Contudo” introduz uma ressalva ao que foi dito no 1º parágrafo."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2, apenas.",
+     "3, apenas.",
+     "1 e 4, apenas.",
+     "4, apenas.",
+     "1, 3 e 4, apenas."
+    ],
+    "c": 2,
+    "notas": [
+     "A 2 está errada. Faltaram a 1 e a 4, que estão corretas.",
+     "A 3 está errada. Faltaram a 1 e a 4, que estão corretas.",
+     "Correta: a 1 e a 4 estão corretas; a 2 e a 3, não.",
+     "Faltou a 1, que também está correta.",
+     "A 3 está errada."
+    ],
+    "com": "1) Certo: “Assim” conclui: se nem todos têm internet, é preciso manter o atendimento presencial. 2) Errado: “a fim de que” expressa finalidade. 3) Errado: “Portanto” é conclusivo e mudaria o sentido; “Contudo” é adversativo. 4) Certo: “Contudo” faz uma ressalva ao avanço digital."
+   },
+   {
+    "id": "coesao-3",
+    "trecho": null,
+    "en": "Assinale a alternativa que preenche corretamente a lacuna, estabelecendo relação de causa entre as orações: “_____ o edital foi retificado, o prazo de inscrição foi reaberto.”",
+    "alts": [
+     "Embora",
+     "Uma vez que",
+     "Caso",
+     "À medida que",
+     "A fim de que"
+    ],
+    "c": 1,
+    "notas": [
+     "“Embora” é concessivo e pediria subjuntivo (“tenha sido retificado”).",
+     "Correta: “uma vez que” é causal e combina com o indicativo “foi”.",
+     "“Caso” é condicional e pediria subjuntivo (“seja retificado”).",
+     "“À medida que” indica proporção, sem sentido aqui.",
+     "“A fim de que” indica finalidade e pediria subjuntivo."
+    ],
+    "com": "A retificação do edital provocou a reabertura do prazo. “Visto que” e “já que” também caberiam."
+   },
+   {
+    "id": "coesao-4",
+    "tipo": "Lacuna",
+    "trecho": null,
+    "en": "Assinale a alternativa que preenche corretamente as lacunas, mantendo a coerência e a correção do período: “_____ o cronograma fosse extenso, a candidata o cumpriu integralmente, _____ dividiu o conteúdo em metas diárias.”",
+    "alts": [
+     "Porque — embora",
+     "Embora — pois",
+     "Caso — contudo",
+     "Como — logo",
+     "Ainda que — portanto"
+    ],
+    "c": 1,
+    "notas": [
+     "“Porque” não combina com “fosse”, e “embora” não explica o cumprimento do cronograma.",
+     "Correta: “embora” marca a concessão (com subjuntivo) e “pois” explica como ela conseguiu.",
+     "“Caso” cria uma hipótese, e “contudo” cria oposição sem sentido aqui.",
+     "“Como” criaria relação de causa, sem sentido aqui, e dividir o conteúdo não é conclusão.",
+     "“Ainda que” cabe, mas dividir o conteúdo é a explicação, não uma conclusão."
+    ],
+    "com": "Primeira lacuna: concessão (o cronograma extenso não impediu o resultado). Segunda: explicação (dividir em metas diárias é o que permitiu cumprir)."
+   },
+   {
+    "id": "coesao-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre o papel dos conectivos na coesão textual, é correto afirmar que",
+    "alts": [
+     "trocar um conectivo por outro da mesma classe gramatical sempre mantém o sentido.",
+     "um mesmo conectivo pode estabelecer relações de sentido diferentes, conforme o contexto.",
+     "conectivos ligam apenas orações, nunca parágrafos.",
+     "preposições e locuções prepositivas não funcionam como elementos de coesão.",
+     "a falta de conectivo explícito torna o período necessariamente incoerente."
+    ],
+    "c": 1,
+    "notas": [
+     "Conjunções coordenativas, por exemplo, podem ser aditivas ou adversativas.",
+     "Correta: “como”, “pois”, “que” e “desde que” mudam de valor conforme o contexto.",
+     "Conectivos também ligam períodos e parágrafos.",
+     "“Apesar de”, “a fim de” e “devido a” são exemplos de conectivos.",
+     "A relação entre as ideias pode ficar implícita, sem prejuízo da coerência."
+    ],
+    "com": "Conectivos são polissêmicos: o valor depende do contexto. Por isso, a banca pede a relação de sentido no trecho, não a classificação decorada."
+   }
+  ]
+ },
+ {
+  "id": "aditivas",
+  "titulo": "Aditivas",
+  "exp": "<p>Somam ideias de mesmo peso ou acrescentam um argumento na mesma direção: <i>e, nem (= e não), não só... mas também, não apenas... como também, bem como</i>. Locuções como <i>além disso</i> e <i>ademais</i> também acrescentam argumentos.</p><p>O <b>“nem”</b> já carrega negação: “Não desistiu <b>nem</b> perdeu o foco”. Por isso, “e nem” é redundante, a não ser com valor enfático (= nem sequer).</p>",
+  "con": [
+   "e",
+   "nem",
+   "não só... mas também",
+   "bem como",
+   "além disso",
+   "ademais"
+  ],
+  "ex": [
+   [
+    "Leu o edital <b>e</b> organizou o cronograma.",
+    "adição"
+   ],
+   [
+    "<b>Não só</b> estudou a teoria, <b>mas também</b> resolveu questões.",
+    "adição enfática"
+   ],
+   [
+    "O curso é gratuito. <b>Além disso</b>, oferece certificado.",
+    "acréscimo de argumento"
+   ]
+  ],
+  "at": "O “e” pode ter valor adversativo quando liga ideias que se chocam: “Estava cansado <b>e</b> continuou estudando” (= mas).",
+  "qs": [
+   {
+    "id": "aditivas",
+    "trecho": "O programa de monitoria aproxima veteranos e calouros. <b>Além disso</b>, reduz a evasão nos primeiros semestres.",
+    "en": "Sobre o conectivo destacado, é correto afirmar que ele",
+    "alts": [
+     "é explicativo e pode ser substituído por “pois”.",
+     "é conclusivo e pode ser substituído por “portanto”.",
+     "é adversativo e pode ser substituído por “contudo”.",
+     "é aditivo e pode ser substituído por “Ademais”.",
+     "é consecutivo e pode ser substituído por “de modo que”."
+    ],
+    "c": 3,
+    "notas": [
+     "A segunda frase não justifica a primeira; ela acrescenta outro benefício.",
+     "Reduzir a evasão não é conclusão de aproximar alunos; é mais um benefício.",
+     "Não há contraste: as duas ideias são positivas.",
+     "Correta: “Além disso” acrescenta um novo argumento, como “Ademais”.",
+     "A redução da evasão não aparece como consequência da aproximação."
+    ],
+    "com": "As duas frases listam vantagens do programa. Quando o conectivo acrescenta um argumento na mesma direção, ele é aditivo."
+   },
+   {
+    "id": "aditivas-2",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o conectivo “e” tem valor adversativo.",
+    "alts": [
+     "Leu o edital e anotou as datas.",
+     "Chegou cedo e organizou a sala.",
+     "Prometeu ajudar e não apareceu.",
+     "Estudou português e matemática.",
+     "Abriu o arquivo e salvou as alterações."
+    ],
+    "c": 2,
+    "notas": [
+     "Aditivo: soma duas ações.",
+     "Aditivo: ações em sequência.",
+     "Correta: a promessa e a ausência se chocam (= mas não apareceu).",
+     "Aditivo: liga dois termos.",
+     "Aditivo: ações em sequência."
+    ],
+    "com": "Quando o “e” liga ideias que contrariam a expectativa, ele equivale a “mas”. Teste: “Prometeu ajudar, mas não apareceu”."
+   },
+   {
+    "id": "aditivas-3",
+    "trecho": "<b>Não só</b> reduziu os custos do setor, <b>mas também</b> melhorou o atendimento ao público.",
+    "en": "A correlação destacada no trecho expressa:",
+    "alts": [
+     "oposição entre as duas ideias.",
+     "conclusão a partir da primeira ideia.",
+     "condição para a segunda ideia.",
+     "adição, com realce da segunda ideia.",
+     "alternância entre as duas ideias."
+    ],
+    "c": 3,
+    "notas": [
+     "As duas ações são positivas; não há contraste.",
+     "A melhora no atendimento não é conclusão da redução de custos.",
+     "Nenhuma ideia é condição da outra.",
+     "Correta: soma duas ações e dá destaque à segunda.",
+     "Não se trata de uma coisa ou outra: as duas ocorreram."
+    ],
+    "com": "“Não só... mas também” é aditiva correlativa: equivale a “reduziu os custos e, além disso, melhorou o atendimento”. Aqui o “mas” não é adversativo."
+   },
+   {
+    "id": "aditivas-4",
+    "tipo": "Substituição",
+    "trecho": "O novo sistema reduziu o tempo de espera, <b>bem como</b> facilitou o acompanhamento dos processos.",
+    "en": "A expressão destacada pode ser substituída, sem alteração do sentido, por:",
+    "alts": [
+     "porém",
+     "portanto",
+     "e também",
+     "embora",
+     "porque"
+    ],
+    "c": 2,
+    "notas": [
+     "“Porém” cria oposição.",
+     "“Portanto” cria conclusão.",
+     "Correta: “bem como” soma informações, como “e também”.",
+     "“Embora” cria concessão e pediria subjuntivo.",
+     "“Porque” cria causa."
+    ],
+    "com": "“Bem como” é aditivo: acrescenta outro benefício do sistema, na mesma direção do primeiro."
+   },
+   {
+    "id": "aditivas-5",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Os conectivos destacados expressam adição, EXCETO em:",
+    "alts": [
+     "O servidor revisou o processo <b>e</b> enviou o parecer.",
+     "A equipe não atrasou a entrega <b>nem</b> deixou pendências.",
+     "O curso é gratuito; <b>além disso</b>, oferece certificado.",
+     "A fila era longa, <b>e</b> o atendimento foi rápido.",
+     "<b>Não só</b> organizou o setor, <b>como também</b> treinou a equipe."
+    ],
+    "c": 3,
+    "notas": [
+     "Soma duas ações em sequência.",
+     "“Nem” soma duas negações (= e não).",
+     "“Além disso” acrescenta um argumento.",
+     "Correta: aqui o “e” liga ideias que se chocam e equivale a “mas”.",
+     "Correlação aditiva enfática."
+    ],
+    "com": "O “e” é adversativo quando as ideias contrastam: “a fila era longa, mas o atendimento foi rápido”."
+   }
+  ]
+ },
+ {
+  "id": "adversativas",
+  "titulo": "Adversativas",
+  "exp": "<p>Marcam <b>oposição, contraste ou quebra de expectativa</b>: <i>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</i>. A ideia que prevalece é a que vem <b>depois</b> do conectivo.</p><p>“Mas” fica sempre no início da oração. Os demais podem mudar de lugar e, deslocados, ficam entre vírgulas: “O resultado, <b>porém</b>, atrasou”.</p>",
+  "con": [
+   "mas",
+   "porém",
+   "contudo",
+   "todavia",
+   "entretanto",
+   "no entanto",
+   "não obstante"
+  ],
+  "ex": [
+   [
+    "O edital é extenso, <b>mas</b> dá para dominar.",
+    "oposição"
+   ],
+   [
+    "O prazo era curto; a equipe, <b>contudo</b>, cumpriu a meta.",
+    "conectivo deslocado"
+   ],
+   [
+    "A proposta é boa. <b>No entanto</b>, custa caro.",
+    "quebra de expectativa"
+   ]
+  ],
+  "at": "Trocar adversativa por concessiva (“embora”) exige reescrever o período e usar o subjuntivo: “Embora o edital seja extenso, dá para dominá-lo”.",
+  "qs": [
+   {
+    "id": "adversativas",
+    "trecho": "A biblioteca ampliou o horário de funcionamento; o número de usuários, <b>porém</b>, continuou baixo.",
+    "en": "Assinale a alternativa em que a substituição do conectivo destacado mantém o sentido e a correção do trecho.",
+    "alts": [
+     "...; o número de usuários, todavia, continuou baixo.",
+     "...; o número de usuários, portanto, continuou baixo.",
+     "...; o número de usuários, porquanto, continuou baixo.",
+     "...; o número de usuários, embora, continuou baixo.",
+     "...; o número de usuários, logo, continuou baixo."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: “todavia” é adversativo, como “porém”, e pode ficar deslocado entre vírgulas.",
+     "“Portanto” é conclusivo: diria que o público baixo resulta do horário ampliado.",
+     "“Porquanto” é explicativo e não cabe nessa posição.",
+     "“Embora” é concessivo e exige outra estrutura, com verbo no subjuntivo.",
+     "“Logo” é conclusivo e muda o sentido."
+    ],
+    "com": "Esperava-se mais público com o horário maior, mas isso não aconteceu: há quebra de expectativa. Só outro adversativo mantém essa relação."
+   },
+   {
+    "id": "adversativas-2",
+    "trecho": "O candidato teve pouco tempo de preparação, <b>mas</b> conquistou a vaga.",
+    "en": "Assinale a reescrita que mantém o sentido original e a correção gramatical.",
+    "alts": [
+     "Embora o candidato teve pouco tempo de preparação, conquistou a vaga.",
+     "Porque o candidato teve pouco tempo de preparação, conquistou a vaga.",
+     "Embora o candidato tenha tido pouco tempo de preparação, conquistou a vaga.",
+     "Caso o candidato tenha pouco tempo de preparação, conquistará a vaga.",
+     "O candidato teve pouco tempo de preparação, portanto conquistou a vaga."
+    ],
+    "c": 2,
+    "notas": [
+     "“Embora” exige subjuntivo: “tenha tido”.",
+     "“Porque” faz do pouco tempo a causa da aprovação.",
+     "Correta: concessiva com verbo no subjuntivo mantém o contraste.",
+     "“Caso” cria uma hipótese e muda o sentido.",
+     "“Portanto” cria uma conclusão sem lógica."
+    ],
+    "com": "A adversativa vira concessiva com “embora” + subjuntivo. O obstáculo (o pouco tempo de preparação) passa para a oração com “embora”."
+   },
+   {
+    "id": "adversativas-3",
+    "trecho": null,
+    "en": "Os conectivos destacados expressam oposição, EXCETO em:",
+    "alts": [
+     "O plano era bom; faltaram, <b>contudo</b>, recursos.",
+     "Queria viajar, <b>mas</b> não tinha férias.",
+     "O resultado agradou, <b>todavia</b> gerou dúvidas.",
+     "A prova foi longa; <b>no entanto</b>, ninguém reclamou.",
+     "A meta foi cumprida; <b>portanto</b>, a equipe será premiada."
+    ],
+    "c": 4,
+    "notas": [
+     "Oposição: plano bom × falta de recursos.",
+     "Oposição: desejo × impedimento.",
+     "Oposição: agradou × gerou dúvidas.",
+     "Oposição: prova longa × nenhuma reclamação.",
+     "Correta (é a exceção): “portanto” é conclusivo."
+    ],
+    "com": "O prêmio é conclusão do cumprimento da meta, e não um contraste. Nas demais alternativas, há quebra de expectativa."
+   },
+   {
+    "id": "adversativas-4",
+    "tipo": "Conceito",
+    "trecho": "O prazo era curto; a equipe, <b>no entanto</b>, concluiu o relatório a tempo.",
+    "en": "Sobre o conectivo destacado, é correto afirmar que ele",
+    "alts": [
+     "expressa concessão e exige verbo no subjuntivo.",
+     "é adversativo e, deslocado para o meio da oração, fica isolado por vírgulas.",
+     "poderia ser substituído por “portanto”, sem alteração do sentido.",
+     "introduz uma explicação para o prazo curto.",
+     "só poderia aparecer no início da oração."
+    ],
+    "c": 1,
+    "notas": [
+     "“No entanto” é adversativo, e o verbo “concluiu” está no indicativo.",
+     "Correta: ele marca oposição e, deslocado, vem entre vírgulas.",
+     "“Portanto” é conclusivo e mudaria o sentido.",
+     "Ele marca contraste, não explicação.",
+     "Diferentemente do “mas”, ele pode ser deslocado."
+    ],
+    "com": "“No entanto”, “porém”, “contudo”, “todavia” e “entretanto” podem mudar de posição na oração e, deslocados, ficam entre vírgulas. Só o “mas” fica sempre no início."
+   },
+   {
+    "id": "adversativas-5",
+    "tipo": "Lacuna",
+    "trecho": null,
+    "en": "Assinale a alternativa que preenche corretamente a lacuna, mantendo a relação de oposição: “A demanda aumentou no último trimestre; _____, o setor manteve o prazo médio de atendimento.”",
+    "alts": [
+     "portanto",
+     "por isso",
+     "todavia",
+     "porque",
+     "assim"
+    ],
+    "c": 2,
+    "notas": [
+     "“Portanto” cria conclusão.",
+     "“Por isso” cria conclusão.",
+     "Correta: “todavia” é adversativo e marca o contraste.",
+     "“Porque” cria relação de causa, sem sentido aqui.",
+     "“Assim” cria conclusão."
+    ],
+    "com": "Havia uma razão para o prazo piorar (a demanda maior), mas ele se manteve: a relação é de oposição."
+   }
+  ]
+ },
+ {
+  "id": "pois",
+  "titulo": "Conclusivas e explicativas: o “pois”",
+  "exp": "<p><b>Conclusivas</b> tiram uma conclusão do que foi dito: <i>logo, portanto, por isso, por conseguinte, assim, então</i>.</p><p><b>Explicativas</b> justificam o que se acabou de dizer, em geral depois de uma ordem, opinião ou suposição: <i>pois, porque, que, porquanto</i>.</p><p>O <b>“pois”</b> muda de valor pela posição. <b>Antes do verbo</b>, é explicativo. <b>Depois do verbo</b>, entre vírgulas, é conclusivo (= portanto).</p>",
+  "con": [
+   "logo",
+   "portanto",
+   "por isso",
+   "por conseguinte",
+   "pois",
+   "porque",
+   "porquanto"
+  ],
+  "ex": [
+   [
+    "Estude hoje, <b>pois</b> a prova é amanhã.",
+    "explicativa: antes do verbo"
+   ],
+   [
+    "A prova é amanhã; estude, <b>pois</b>, hoje.",
+    "conclusiva: depois do verbo"
+   ],
+   [
+    "Ele treinou bastante; <b>logo</b>, está preparado.",
+    "conclusiva"
+   ]
+  ],
+  "at": "Na explicativa, o que vem depois não causa o fato; só justifica a fala. Em “Deve ter chovido, <b>pois</b> a rua está molhada”, a rua molhada não causou a chuva.",
+  "qs": [
+   {
+    "id": "pois",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o vocábulo “pois” tem valor conclusivo.",
+    "alts": [
+     "Feche a janela, pois vai chover.",
+     "Ele deve ter estudado bastante para a prova, pois está muito confiante.",
+     "Não saia agora, pois o trânsito está parado.",
+     "Leve um casaco, pois a sala é fria.",
+     "O edital foi publicado; inscreva-se, pois, até sexta-feira."
+    ],
+    "c": 4,
+    "notas": [
+     "Explicativo: vem antes do verbo e justifica a ordem.",
+     "Explicativo: justifica uma suposição.",
+     "Explicativo: justifica o conselho.",
+     "Explicativo: justifica a recomendação.",
+     "Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”."
+    ],
+    "com": "Em E, a inscrição até sexta é a conclusão tirada da publicação do edital. Teste: “inscreva-se, portanto, até sexta-feira”."
+   },
+   {
+    "id": "pois-2",
+    "trecho": "Os indicadores melhoraram em todos os setores; podemos, <b>portanto</b>, manter o planejamento.",
+    "en": "O conectivo destacado pode ser substituído, sem alteração do sentido, por:",
+    "alts": [
+     "porém",
+     "porque",
+     "pois",
+     "embora",
+     "conforme"
+    ],
+    "c": 2,
+    "notas": [
+     "“Porém” é adversativo e criaria contraste.",
+     "“Porque” é explicativo ou causal e não cabe deslocado entre vírgulas.",
+     "Correta: “pois” depois do verbo e entre vírgulas é conclusivo.",
+     "“Embora” é concessivo e exige outra estrutura.",
+     "“Conforme” indica conformidade ou proporção."
+    ],
+    "com": "“Podemos, pois, manter o planejamento” mantém a conclusão. Lembre: o “pois” conclusivo vem depois do verbo, entre vírgulas."
+   },
+   {
+    "id": "pois-3",
+    "trecho": null,
+    "en": "Na frase “Leve o crachá, <b>que</b> a entrada é controlada”, o conectivo destacado introduz oração:",
+    "alts": [
+     "explicativa.",
+     "conclusiva.",
+     "adversativa.",
+     "consecutiva.",
+     "subordinada substantiva (integrante)."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: justifica a ordem; equivale a “pois”.",
+     "Não há conclusão: a segunda parte justifica a primeira.",
+     "Não há contraste.",
+     "Não há intensificador (tão, tanto) antes do “que”.",
+     "O “que” integrante completa um verbo ou nome (“Espero que...”), o que não ocorre aqui."
+    ],
+    "com": "Depois de uma ordem, o “que” com valor de “pois” é explicativo: “Leve o crachá, pois a entrada é controlada”."
+   },
+   {
+    "id": "pois-4",
+    "tipo": "Classificação",
+    "trecho": "O servidor estudou o novo regimento; está, <b>pois</b>, apto a orientar os colegas.",
+    "en": "No trecho, o vocábulo destacado:",
+    "alts": [
+     "é explicativo e equivale a “porque”.",
+     "é conclusivo e equivale a “portanto”.",
+     "é causal e equivale a “visto que”.",
+     "é concessivo e equivale a “embora”.",
+     "é aditivo e equivale a “e”."
+    ],
+    "c": 1,
+    "notas": [
+     "O “pois” explicativo vem antes do verbo, no início da oração.",
+     "Correta: depois do verbo e entre vírgulas, o “pois” é conclusivo.",
+     "Não há relação de causa: há uma conclusão a partir do estudo.",
+     "Não há concessão.",
+     "Não há simples soma de ideias."
+    ],
+    "com": "Posição é a pista: “pois” depois do verbo, entre vírgulas, é conclusivo (= portanto)."
+   },
+   {
+    "id": "pois-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre o emprego do “pois”.",
+    "itens": [
+     "O “pois” conclusivo costuma vir no início da oração, antes do verbo.",
+     "Em “Estude hoje, pois a prova é amanhã”, o “pois” é explicativo.",
+     "O “pois” explicativo pode ser trocado por “portanto” sem alteração do sentido.",
+     "Em “A prova é amanhã; estude, pois, hoje”, o “pois” é conclusivo."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "4, apenas.",
+     "3, apenas.",
+     "1 e 4, apenas.",
+     "2, apenas.",
+     "2 e 4, apenas."
+    ],
+    "c": 4,
+    "notas": [
+     "Faltou a 2, que também está correta.",
+     "A 3 está errada. Faltaram a 2 e a 4, que estão corretas.",
+     "A 1 está errada. Faltou a 2, que também está correta.",
+     "Faltou a 4, que também está correta.",
+     "Correta: a 2 e a 4 estão corretas; a 1 e a 3, não."
+    ],
+    "com": "1) Errado: o “pois” conclusivo vem depois do verbo, geralmente entre vírgulas. 2) Certo: vem depois de uma ordem e equivale a “porque”. 3) Errado: o explicativo equivale a “porque”; “portanto” tem valor conclusivo. 4) Certo: depois do verbo e entre vírgulas, equivale a “portanto”. Resumo: explicativo vem antes do verbo, depois de uma ordem ou opinião (= porque); conclusivo vem depois do verbo, entre vírgulas (= portanto)."
+   }
+  ]
+ },
+ {
+  "id": "causais",
+  "titulo": "Causais",
+  "exp": "<p>Introduzem a <b>causa</b> do fato da oração principal: <i>porque, visto que, já que, uma vez que, como, dado que, porquanto</i>.</p><p>O <b>“como”</b> causal vem no início do período, antes da oração principal: “<b>Como</b> chovia, o jogo foi adiado”.</p><p>Locuções prepositivas também indicam causa, mas pedem substantivo ou infinitivo: <i>devido a, em virtude de, por causa de, graças a</i>.</p>",
+  "con": [
+   "porque",
+   "visto que",
+   "já que",
+   "uma vez que",
+   "como",
+   "dado que",
+   "em virtude de"
+  ],
+  "ex": [
+   [
+    "O jogo foi adiado <b>porque</b> choveu.",
+    "causa"
+   ],
+   [
+    "<b>Já que</b> o prazo acabou, o sistema foi fechado.",
+    "causa"
+   ],
+   [
+    "<b>Em virtude da</b> greve, as aulas foram suspensas.",
+    "causa com locução prepositiva"
+   ]
+  ],
+  "at": "Causal × explicativa: a causa provoca o fato (“O chão está molhado porque choveu”); a explicação só justifica a fala (“Choveu, porque o chão está molhado”).",
+  "qs": [
+   {
+    "id": "causais",
+    "trecho": "<b>Como</b> o sistema ficou fora do ar, a matrícula foi prorrogada por três dias.",
+    "en": "O conectivo destacado pode ser substituído, sem alteração do sentido original, por:",
+    "alts": [
+     "Conforme",
+     "Embora",
+     "Já que",
+     "Assim como",
+     "À medida que"
+    ],
+    "c": 2,
+    "notas": [
+     "“Conforme” indicaria conformidade, não causa.",
+     "“Embora” é concessivo e pediria subjuntivo (“tivesse ficado”).",
+     "Correta: “Já que” é causal, como o “como” no início do período.",
+     "“Assim como” é comparativo.",
+     "“À medida que” é proporcional."
+    ],
+    "com": "A queda do sistema provocou a prorrogação: relação de causa. “Já que”, “visto que” e “uma vez que” mantêm o sentido."
+   },
+   {
+    "id": "causais-2",
+    "trecho": null,
+    "en": "Assinale a alternativa em que a oração destacada expressa causa.",
+    "alts": [
+     "Choveu à noite, <b>porque as ruas estão molhadas</b>.",
+     "<b>Como o servidor estava de férias</b>, o processo atrasou.",
+     "Saia logo, <b>que vai escurecer</b>.",
+     "<b>Embora estivesse cansado</b>, terminou o relatório.",
+     "Ele agiu <b>como o regimento determina</b>."
+    ],
+    "c": 1,
+    "notas": [
+     "Explicativa: as ruas molhadas não causaram a chuva.",
+     "Correta: as férias do servidor provocaram o atraso.",
+     "Explicativa: justifica a ordem.",
+     "Concessiva.",
+     "Conformativa (= conforme)."
+    ],
+    "com": "Na causal, o fato da oração subordinada provoca o da principal. Teste: “Já que o servidor estava de férias, o processo atrasou”."
+   },
+   {
+    "id": "causais-3",
+    "trecho": "As aulas foram suspensas <b>em virtude da</b> falta de energia no campus.",
+    "en": "A expressão destacada pode ser substituída, sem alteração do sentido, por:",
+    "alts": [
+     "apesar da",
+     "em vez da",
+     "devido à",
+     "conforme a",
+     "a fim da"
+    ],
+    "c": 2,
+    "notas": [
+     "“Apesar de” é concessivo.",
+     "“Em vez de” indica substituição.",
+     "Correta: “devido a” é causal; com “a falta”, ocorre crase.",
+     "“Conforme” indica conformidade.",
+     "“A fim de” indica finalidade e não se combina assim com substantivo."
+    ],
+    "com": "A falta de energia foi a causa da suspensão. “Por causa da” e “devido à” mantêm o sentido."
+   },
+   {
+    "id": "causais-4",
+    "tipo": "Reescrita",
+    "trecho": "<b>Como</b> o sistema foi atualizado, os pedidos passaram a ser analisados mais rapidamente.",
+    "en": "Assinale a reescrita que mantém a relação de causa e a correção gramatical.",
+    "alts": [
+     "Os pedidos passaram a ser analisados mais rapidamente, como o sistema foi atualizado.",
+     "Visto que o sistema foi atualizado, os pedidos passaram a ser analisados mais rapidamente.",
+     "Embora o sistema tenha sido atualizado, os pedidos passaram a ser analisados mais rapidamente.",
+     "Caso o sistema seja atualizado, os pedidos passaram a ser analisados mais rapidamente.",
+     "O sistema foi atualizado, contudo os pedidos passaram a ser analisados mais rapidamente."
+    ],
+    "c": 1,
+    "notas": [
+     "O “como” causal deve vir antes da oração principal.",
+     "Correta: “visto que” é causal e mantém o sentido.",
+     "“Embora” cria concessão.",
+     "“Caso” cria hipótese e não combina com “passaram”.",
+     "“Contudo” cria oposição sem sentido."
+    ],
+    "com": "O “como” causal abre o período. Pode ser trocado por “visto que”, “já que” ou “uma vez que”."
+   },
+   {
+    "id": "causais-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a diferença entre orações causais e explicativas, é correto afirmar que",
+    "alts": [
+     "a causal apresenta o motivo do fato; a explicativa justifica o que foi dito ou pedido.",
+     "ambas exigem verbo no subjuntivo.",
+     "a explicativa sempre vem antes da oração principal.",
+     "o “como” causal pode vir depois da oração principal.",
+     "não há diferença entre elas, pois ambas podem ser introduzidas por “porque” e indicam o mesmo tipo de relação."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a causa provoca o fato; a explicação justifica a afirmação.",
+     "As duas usam, em regra, o indicativo.",
+     "A explicativa costuma vir depois de uma ordem, opinião ou suposição.",
+     "O “como” causal vem antes da principal.",
+     "Usar o mesmo “porque” não as torna iguais: o sentido é diferente."
+    ],
+    "com": "“O jogo parou porque choveu” (causa real). “Choveu, porque o chão está molhado” (justifica a afirmação: o chão molhado não causou a chuva)."
+   }
+  ]
+ },
+ {
+  "id": "concessivas",
+  "titulo": "Concessivas",
+  "exp": "<p>Apresentam um fato contrário que <b>não impede</b> o que se diz na oração principal: <i>embora, conquanto, ainda que, mesmo que, se bem que, posto que, por mais que, nem que</i>.</p><p>O verbo vai para o <b>subjuntivo</b>: “<b>Embora</b> estivesse cansado, continuou”. Com <i>apesar de</i>, usa-se substantivo ou infinitivo: “<b>Apesar de</b> estar cansado, continuou”.</p>",
+  "con": [
+   "embora",
+   "conquanto",
+   "ainda que",
+   "mesmo que",
+   "se bem que",
+   "posto que",
+   "por mais que",
+   "apesar de"
+  ],
+  "ex": [
+   [
+    "<b>Embora</b> o prazo fosse curto, a equipe entregou tudo.",
+    "concessão"
+   ],
+   [
+    "<b>Mesmo que</b> chova, a prova será mantida.",
+    "concessão"
+   ],
+   [
+    "<b>Apesar do</b> cansaço, ele revisou o texto.",
+    "concessão com locução prepositiva"
+   ]
+  ],
+  "at": "“Posto que” é concessivo na norma-padrão (= embora), não causal. E a troca por “mas” exige reescrita: “O prazo era curto, mas a equipe entregou tudo”.",
+  "qs": [
+   {
+    "id": "concessivas",
+    "trecho": "<b>Embora</b> o prazo fosse curto, a equipe entregou o relatório completo.",
+    "en": "Analise as reescritas a seguir quanto à manutenção do sentido original e à correção gramatical.",
+    "itens": [
+     "Porque o prazo era curto, a equipe entregou o relatório completo.",
+     "Apesar de o prazo ser curto, a equipe entregou o relatório completo.",
+     "Ainda que o prazo fosse curto, a equipe entregou o relatório completo.",
+     "O prazo era curto, mas a equipe entregou o relatório completo."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2, 3 e 4, apenas.",
+     "2 e 4, apenas.",
+     "1 e 2, apenas.",
+     "4, apenas.",
+     "3 e 4, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: só a 1 está errada.",
+     "Faltou a 3, que também está correta.",
+     "A 1 está errada. Faltaram a 3 e a 4, que também estão corretas.",
+     "Faltaram a 2 e a 3, que também estão corretas.",
+     "Faltou a 2, que também está correta."
+    ],
+    "com": "1) Errado: “Porque” transforma o prazo curto em causa da entrega e muda o sentido. 2) Certo: “Apesar de” + infinitivo mantém a concessão. 3) Certo: “Ainda que” é concessivo. 4) Certo: “Mas” mantém o contraste, com o período reescrito."
+   },
+   {
+    "id": "concessivas-2",
+    "trecho": null,
+    "en": "Assinale a alternativa que preenche corretamente a lacuna: “_____ o sistema apresentasse instabilidade, todos os candidatos conseguiram enviar os documentos.”",
+    "alts": [
+     "Porque",
+     "Visto que",
+     "Desde que",
+     "Ainda que",
+     "Logo que"
+    ],
+    "c": 3,
+    "notas": [
+     "“Porque” é causal: a instabilidade não explicaria o envio bem-sucedido.",
+     "“Visto que” é causal e também não faz sentido aqui.",
+     "“Desde que” + subjuntivo indicaria condição, sem lógica no trecho.",
+     "Correta: “ainda que” é concessivo e pede subjuntivo.",
+     "“Logo que” é temporal e pediria indicativo (“apresentou”)."
+    ],
+    "com": "A instabilidade era um obstáculo que não impediu o envio: relação de concessão. “Embora” e “mesmo que” também caberiam."
+   },
+   {
+    "id": "concessivas-3",
+    "trecho": "<b>Posto que</b> o prazo fosse curto, a comissão analisou todos os recursos.",
+    "en": "No trecho, a expressão destacada expressa:",
+    "alts": [
+     "causa, equivalendo a “porque”.",
+     "concessão, equivalendo a “embora”.",
+     "condição, equivalendo a “caso”.",
+     "tempo, equivalendo a “assim que”.",
+     "conclusão, equivalendo a “portanto”."
+    ],
+    "c": 1,
+    "notas": [
+     "Erro comum: na norma-padrão, “posto que” não é causal.",
+     "Correta: “posto que” é concessivo, com verbo no subjuntivo.",
+     "Não há hipótese.",
+     "Não há relação de tempo.",
+     "Não há conclusão."
+    ],
+    "com": "O prazo curto era um obstáculo, e mesmo assim a comissão analisou tudo. Teste: “Embora o prazo fosse curto...”."
+   },
+   {
+    "id": "concessivas-4",
+    "tipo": "Substituição",
+    "trecho": "<b>Apesar de o prazo ser curto</b>, a equipe entregou o relatório completo.",
+    "en": "O trecho destacado pode ser substituído, mantendo o sentido e a correção gramatical, por:",
+    "alts": [
+     "Porque o prazo era curto",
+     "Caso o prazo seja curto",
+     "Visto que o prazo era curto",
+     "Embora o prazo fosse curto",
+     "Para que o prazo fosse curto"
+    ],
+    "c": 3,
+    "notas": [
+     "“Porque” cria causa.",
+     "“Caso” cria hipótese.",
+     "“Visto que” cria causa.",
+     "Correta: “embora” + subjuntivo mantém a concessão.",
+     "“Para que” cria finalidade."
+    ],
+    "com": "“Apesar de” + infinitivo equivale a “embora” + subjuntivo: o prazo curto não impediu a entrega."
+   },
+   {
+    "id": "concessivas-5",
+    "tipo": "Classificação",
+    "trecho": null,
+    "en": "Assinale a alternativa em que a oração destacada expressa concessão.",
+    "alts": [
+     "<b>Como choveu muito</b>, a reunião foi remota.",
+     "<b>Se houver vagas</b>, o curso será ampliado.",
+     "<b>Por mais que a fila estivesse grande</b>, o atendimento foi ágil.",
+     "<b>Quando o sistema voltou</b>, os pedidos foram enviados.",
+     "<b>À medida que praticava</b>, ganhava velocidade."
+    ],
+    "c": 2,
+    "notas": [
+     "“Como”, no início, é causal.",
+     "“Se” é condicional.",
+     "Correta: “por mais que” é concessivo e pede subjuntivo.",
+     "“Quando” é temporal.",
+     "“À medida que” é proporcional."
+    ],
+    "com": "Concessão: um fato que poderia impedir o outro, mas não impede. “Por mais que”, “embora”, “ainda que” e “mesmo que” são concessivos."
+   }
+  ]
+ },
+ {
+  "id": "condicionais",
+  "titulo": "Condicionais",
+  "exp": "<p>Expressam uma <b>hipótese ou condição</b>: <i>se, caso, desde que, contanto que, a menos que, a não ser que, salvo se</i>.</p><p>Atenção aos tempos verbais: “<b>se</b> chover” (futuro do subjuntivo) e “<b>caso</b> chova” (presente do subjuntivo). “A menos que” e “a não ser que” expressam condição negativa: “a menos que chova” = se não chover.</p>",
+  "con": [
+   "se",
+   "caso",
+   "desde que",
+   "contanto que",
+   "a menos que",
+   "a não ser que",
+   "salvo se"
+  ],
+  "ex": [
+   [
+    "<b>Caso</b> chova, a prova será adiada.",
+    "condição"
+   ],
+   [
+    "Você terá isenção <b>desde que</b> comprove a renda.",
+    "condição"
+   ],
+   [
+    "O evento ocorrerá, <b>a menos que</b> falte energia.",
+    "condição negativa"
+   ]
+  ],
+  "at": "“Desde que” + subjuntivo indica condição (“desde que estude”). “Desde que” + indicativo indica tempo (“desde que chegou”).",
+  "qs": [
+   {
+    "id": "condicionais",
+    "trecho": "O candidato poderá solicitar a isenção da taxa <b>desde que</b> comprove a inscrição no programa social exigido no edital.",
+    "en": "No trecho, a expressão destacada introduz ideia de:",
+    "alts": [
+     "tempo, equivalendo a “a partir do momento em que”.",
+     "condição, equivalendo a “contanto que”.",
+     "causa, equivalendo a “visto que”.",
+     "concessão, equivalendo a “ainda que”.",
+     "finalidade, equivalendo a “para que”."
+    ],
+    "c": 1,
+    "notas": [
+     "Seria tempo com verbo no indicativo (“desde que comprovou”).",
+     "Correta: o verbo no subjuntivo (“comprove”) indica condição.",
+     "A comprovação é uma exigência, não o motivo do pedido.",
+     "Não há ideia de obstáculo que não impede o fato.",
+     "A comprovação não é o objetivo da solicitação."
+    ],
+    "com": "A isenção só ocorre se houver a comprovação. Teste: “contanto que comprove” ou “se comprovar”."
+   },
+   {
+    "id": "condicionais-2",
+    "trecho": "<b>Se</b> o candidato apresentar os documentos no prazo, será empossado.",
+    "en": "Assinale a reescrita que mantém o sentido original e a correção gramatical.",
+    "alts": [
+     "Caso o candidato apresente os documentos no prazo, será empossado.",
+     "Caso o candidato apresentar os documentos no prazo, será empossado.",
+     "Embora o candidato apresente os documentos no prazo, será empossado.",
+     "Porque o candidato apresenta os documentos no prazo, será empossado.",
+     "Contanto que o candidato não apresente os documentos no prazo, será empossado."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: “caso” + presente do subjuntivo (“apresente”).",
+     "“Caso” não se usa com o futuro do subjuntivo (“apresentar”).",
+     "“Embora” cria concessão e muda o sentido.",
+     "“Porque” transforma a hipótese em fato.",
+     "Inverte o sentido: a posse passaria a depender de não apresentar os documentos."
+    ],
+    "com": "Na troca de “se” por “caso”, o verbo passa do futuro do subjuntivo (“apresentar”) para o presente do subjuntivo (“apresente”)."
+   },
+   {
+    "id": "condicionais-3",
+    "trecho": "O recurso será indeferido, <b>a menos que</b> o candidato apresente novos documentos.",
+    "en": "A expressão destacada pode ser substituída, sem alteração do sentido e com os devidos ajustes no verbo, por:",
+    "alts": [
+     "desde que",
+     "ainda que",
+     "visto que",
+     "para que",
+     "salvo se"
+    ],
+    "c": 4,
+    "notas": [
+     "“Desde que” indicaria condição positiva e inverteria o sentido.",
+     "“Ainda que” é concessivo.",
+     "“Visto que” é causal.",
+     "“Para que” é final.",
+     "Correta: “salvo se” também expressa condição negativa."
+    ],
+    "com": "“A menos que apresente” = “salvo se apresentar” = “se não apresentar”. Atenção ao ajuste do tempo verbal na troca."
+   },
+   {
+    "id": "condicionais-4",
+    "tipo": "Classificação",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o conectivo destacado expressa condição.",
+    "alts": [
+     "<b>Desde que</b> entrou no setor, ela organiza os arquivos.",
+     "Você terá acesso ao sistema <b>contanto que</b> conclua o cadastro.",
+     "<b>Conforme</b> o edital determina, a prova terá 60 questões.",
+     "<b>Embora</b> o prazo seja curto, a meta é possível.",
+     "<b>Como</b> o sistema voltou, os pedidos foram enviados."
+    ],
+    "c": 1,
+    "notas": [
+     "“Desde que” + indicativo é temporal.",
+     "Correta: “contanto que” é condicional.",
+     "“Conforme” é conformativo.",
+     "“Embora” é concessivo.",
+     "“Como”, no início, é causal."
+    ],
+    "com": "“Desde que” muda de valor: com indicativo é tempo; com subjuntivo é condição (“desde que conclua o cadastro”)."
+   },
+   {
+    "id": "condicionais-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre as locuções “a menos que” e “a não ser que”, é correto afirmar que elas",
+    "alts": [
+     "expressam concessão, equivalendo a “embora” ou “ainda que”.",
+     "exigem verbo no indicativo.",
+     "expressam causa, equivalendo a “visto que”.",
+     "expressam condição negativa, equivalendo a “se não”.",
+     "só podem aparecer no fim do período."
+    ],
+    "c": 3,
+    "notas": [
+     "Não são concessivas.",
+     "Exigem subjuntivo: “a menos que chova”.",
+     "Não são causais.",
+     "Correta: “Sairemos às 18h, a menos que a reunião atrase” = se a reunião não atrasar.",
+     "Podem iniciar o período."
+    ],
+    "com": "“A menos que” e “a não ser que” são condicionais com ideia negativa e pedem subjuntivo."
+   }
+  ]
+ },
+ {
+  "id": "consecutivas",
+  "titulo": "Consecutivas e finais",
+  "exp": "<p><b>Consecutivas</b> indicam a <b>consequência</b> de algo, muitas vezes intensificado na oração anterior: <i>tão, tal, tanto, tamanho... que; de modo que; de forma que; de sorte que</i>.</p><p><b>Finais</b> indicam o <b>objetivo</b>: <i>para que, a fim de que</i>, com verbo no subjuntivo. Com infinitivo, usa-se <i>para</i> ou <i>a fim de</i>.</p>",
+  "con": [
+   "tão... que",
+   "tanto... que",
+   "de modo que",
+   "de forma que",
+   "para que",
+   "a fim de que"
+  ],
+  "ex": [
+   [
+    "Estudou <b>tanto que</b> passou em primeiro lugar.",
+    "consequência"
+   ],
+   [
+    "Choveu muito, <b>de modo que</b> a aula foi cancelada.",
+    "consequência"
+   ],
+   [
+    "Revisou o texto <b>a fim de que</b> não houvesse erros.",
+    "finalidade"
+   ]
+  ],
+  "at": "“De modo que” com subjuntivo e ideia de objetivo é final: “Fale baixo, de modo que ninguém acorde”. E “a fim de” (finalidade) é diferente de “afim” (semelhante).",
+  "qs": [
+   {
+    "id": "consecutivas",
+    "trecho": null,
+    "en": "Assinale a alternativa em que a oração destacada expressa finalidade.",
+    "alts": [
+     "Organize o material <b>a fim de que a revisão seja rápida</b>.",
+     "Estudou tanto <b>que passou em primeiro lugar</b>.",
+     "A chuva foi forte, <b>de modo que a aula foi cancelada</b>.",
+     "<b>Como o prazo acabou</b>, o sistema foi fechado.",
+     "<b>À medida que a prova se aproximava</b>, a ansiedade aumentava."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: “a fim de que” + subjuntivo indica o objetivo de organizar o material.",
+     "Consecutiva: há o intensificador “tanto”.",
+     "Consecutiva: o cancelamento é resultado da chuva.",
+     "Causal: “como” no início do período.",
+     "Proporcional."
+    ],
+    "com": "A revisão rápida é o propósito de organizar o material. Teste: “para que a revisão seja rápida”."
+   },
+   {
+    "id": "consecutivas-2",
+    "trecho": "A procura foi <b>tão</b> grande <b>que o site de inscrições ficou fora do ar</b>.",
+    "en": "A oração destacada expressa:",
+    "alts": [
+     "causa.",
+     "finalidade.",
+     "concessão.",
+     "consequência.",
+     "proporção."
+    ],
+    "c": 3,
+    "notas": [
+     "A procura é a causa; a oração destacada é o efeito.",
+     "Ninguém queria derrubar o site: não é um objetivo.",
+     "Não há obstáculo vencido.",
+     "Correta: “tão... que” indica consequência.",
+     "Não há variação proporcional."
+    ],
+    "com": "O intensificador “tão” na oração anterior e o “que” na seguinte formam a estrutura consecutiva: a queda do site foi consequência da grande procura."
+   },
+   {
+    "id": "consecutivas-3",
+    "trecho": null,
+    "en": "Analise as afirmações a seguir.",
+    "itens": [
+     "Em “Saiu cedo <b>para que</b> não pegasse trânsito”, a expressão indica causa.",
+     "Em “Choveu tanto, <b>de modo que</b> a estrada foi interditada”, a expressão indica consequência.",
+     "Em “Explique devagar, <b>de modo que</b> todos entendam”, a expressão indica finalidade.",
+     "Em “Ela estava <b>tão</b> concentrada <b>que</b> nem viu o tempo passar”, há ideia de comparação."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "4, apenas.",
+     "1, 2 e 3, apenas.",
+     "1, 2, 3 e 4.",
+     "2, 3 e 4, apenas.",
+     "2 e 3, apenas."
+    ],
+    "c": 4,
+    "notas": [
+     "A 4 está errada. Faltaram a 2 e a 3, que estão corretas.",
+     "A 1 está errada.",
+     "A 1 e a 4 estão erradas.",
+     "A 4 está errada.",
+     "Correta: a 2 e a 3 estão corretas; a 1 e a 4, não."
+    ],
+    "com": "1) Errado: “para que” indica finalidade. 2) Certo: a interdição resulta da chuva: consequência. 3) Certo: “de modo que” + subjuntivo, com ideia de objetivo: finalidade. 4) Errado: “tão... que” expressa consequência."
+   },
+   {
+    "id": "consecutivas-4",
+    "tipo": "Substituição",
+    "trecho": "Ela revisou o texto <b>a fim de que</b> não restassem dúvidas.",
+    "en": "A expressão destacada pode ser substituída, sem alteração do sentido, por:",
+    "alts": [
+     "visto que",
+     "embora",
+     "tanto que",
+     "contanto que",
+     "para que"
+    ],
+    "c": 4,
+    "notas": [
+     "“Visto que” é causal.",
+     "“Embora” é concessivo.",
+     "“Tanto que” é consecutivo.",
+     "“Contanto que” é condicional.",
+     "Correta: “para que” também expressa finalidade."
+    ],
+    "com": "“A fim de que” e “para que” são finais e pedem subjuntivo (“restassem”)."
+   },
+   {
+    "id": "consecutivas-5",
+    "tipo": "Classificação",
+    "trecho": null,
+    "en": "Assinale a alternativa em que há oração subordinada adverbial consecutiva.",
+    "alts": [
+     "Estudou desde cedo <b>para que pudesse revisar todo o conteúdo à tarde</b>.",
+     "A explicação foi tão clara <b>que todos entenderam o procedimento</b>.",
+     "Ela é tão dedicada <b>quanto o irmão</b>.",
+     "<b>Assim que chegou</b>, começou a resolver questões.",
+     "O documento <b>que você enviou</b> foi aprovado."
+    ],
+    "c": 1,
+    "notas": [
+     "Oração final (finalidade).",
+     "Correta: “tão... que” expressa consequência.",
+     "Oração comparativa.",
+     "Oração temporal.",
+     "Oração adjetiva (pronome relativo)."
+    ],
+    "com": "Na consecutiva há um intensificador na principal (tão, tanto, tal) e o “que” introduz a consequência."
+   }
+  ]
+ },
+ {
+  "id": "temporais",
+  "titulo": "Temporais e proporcionais",
+  "exp": "<p><b>Temporais</b> situam o fato no tempo: <i>quando, enquanto, assim que, logo que, mal, sempre que, até que, antes que, depois que, desde que</i> (com indicativo).</p><p><b>Proporcionais</b> mostram fatos que aumentam ou diminuem juntos: <i>à medida que, à proporção que, ao passo que, quanto mais... (mais)</i>.</p>",
+  "con": [
+   "quando",
+   "enquanto",
+   "assim que",
+   "mal",
+   "à medida que",
+   "à proporção que",
+   "quanto mais... mais"
+  ],
+  "ex": [
+   [
+    "<b>Mal</b> chegou, começou a prova.",
+    "tempo (= assim que)"
+   ],
+   [
+    "<b>À medida que</b> estudava, ganhava confiança.",
+    "proporção"
+   ],
+   [
+    "<b>Quanto mais</b> revisa, <b>mais</b> acerta.",
+    "proporção"
+   ]
+  ],
+  "at": "“À medida que” indica proporção; “na medida em que” indica causa. A forma “à medida em que” não é aceita na norma-padrão.",
+  "qs": [
+   {
+    "id": "temporais",
+    "trecho": "<b>À medida que</b> os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.",
+    "en": "Assinale a alternativa que reescreve o trecho mantendo o sentido original e a correção gramatical.",
+    "alts": [
+     "Na medida em que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.",
+     "À medida em que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.",
+     "Embora os servidores se familiarizassem com o novo sistema, o tempo de atendimento diminuía.",
+     "À proporção que os servidores se familiarizavam com o novo sistema, o tempo de atendimento diminuía.",
+     "Desde que os servidores se familiarizassem com o novo sistema, o tempo de atendimento diminuía."
+    ],
+    "c": 3,
+    "notas": [
+     "“Na medida em que” indica causa, não proporção.",
+     "“À medida em que” não é aceita na norma-padrão.",
+     "“Embora” cria concessão, sem sentido no trecho.",
+     "Correta: “à proporção que” é proporcional, como “à medida que”.",
+     "“Desde que” + subjuntivo cria condição."
+    ],
+    "com": "As duas ações variam juntas: quanto mais familiaridade, menor o tempo de atendimento. Só outro conectivo proporcional mantém o sentido."
+   },
+   {
+    "id": "temporais-2",
+    "trecho": "<b>Mal</b> o fiscal autorizou, os candidatos abriram o caderno de provas.",
+    "en": "No trecho, o conectivo destacado tem valor:",
+    "alts": [
+     "temporal, equivalendo a “assim que”.",
+     "concessivo, equivalendo a “embora”.",
+     "causal, equivalendo a “já que”.",
+     "proporcional, equivalendo a “à medida que”.",
+     "de modo, equivalendo a “de maneira ruim”."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: indica que uma ação ocorreu logo após a outra.",
+     "Não há obstáculo vencido.",
+     "A autorização marca o momento, não a causa.",
+     "Não há ações que variam juntas.",
+     "Aqui “mal” não é advérbio de modo: ele introduz uma oração."
+    ],
+    "com": "Quando inicia uma oração e equivale a “assim que” ou “logo que”, “mal” é conjunção temporal."
+   },
+   {
+    "id": "temporais-3",
+    "trecho": "A proposta foi rejeitada <b>na medida em que</b> não apresentava estimativa de custos.",
+    "en": "A expressão destacada pode ser substituída, sem alteração do sentido, por:",
+    "alts": [
+     "à medida que",
+     "à proporção que",
+     "assim que",
+     "ainda que",
+     "uma vez que"
+    ],
+    "c": 4,
+    "notas": [
+     "“À medida que” indica proporção.",
+     "“À proporção que” indica proporção.",
+     "“Assim que” indica tempo.",
+     "“Ainda que” é concessivo e pediria subjuntivo.",
+     "Correta: “na medida em que” é causal, como “uma vez que”."
+    ],
+    "com": "A falta de estimativa de custos foi a causa da rejeição. Não confunda “na medida em que” (causa) com “à medida que” (proporção)."
+   },
+   {
+    "id": "temporais-4",
+    "tipo": "Classificação",
+    "trecho": "<b>Mal</b> o sistema foi liberado, os servidores começaram a cadastrar os processos.",
+    "en": "No trecho, o conectivo destacado expressa:",
+    "alts": [
+     "modo, equivalendo a “de forma inadequada”.",
+     "concessão, equivalendo a “embora”.",
+     "tempo, equivalendo a “assim que”.",
+     "causa, equivalendo a “porque”.",
+     "proporção, equivalendo a “à medida que”."
+    ],
+    "c": 2,
+    "notas": [
+     "Aqui “mal” não é advérbio de modo.",
+     "Não há concessão.",
+     "Correta: “mal” conjunção temporal = assim que, logo que.",
+     "Não há causa.",
+     "Não há proporção."
+    ],
+    "com": "“Mal” pode ser advérbio (“dormiu mal”) ou conjunção temporal (“mal chegou, começou”). O contexto decide."
+   },
+   {
+    "id": "temporais-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre as expressões “à medida que” e “na medida em que”, é correto afirmar que",
+    "alts": [
+     "ambas expressam proporção e são sempre intercambiáveis.",
+     "a forma “à medida em que” é a recomendada pela norma-padrão.",
+     "“à medida que” expressa proporção, e “na medida em que” expressa causa.",
+     "“na medida em que” expressa tempo pontual.",
+     "ambas exigem verbo no subjuntivo."
+    ],
+    "c": 2,
+    "notas": [
+     "Elas têm valores diferentes.",
+     "“À medida em que” é forma não aceita pela norma-padrão.",
+     "Correta: proporção e causa, respectivamente.",
+     "“Na medida em que” não indica tempo.",
+     "Ambas costumam vir com indicativo."
+    ],
+    "com": "“À medida que estudava, ganhava confiança” (proporção). “Na medida em que o prazo foi cumprido, o projeto avançou” (causa)."
+   }
+  ]
+ },
+ {
+  "id": "comparativas",
+  "titulo": "Comparativas e conformativas",
+  "exp": "<p><b>Comparativas</b> comparam seres ou ações: <i>como, mais... (do) que, menos... (do) que, tão... quanto, tal qual, assim como</i>. O verbo costuma ficar subentendido: “Ela é tão dedicada quanto o irmão [é]”.</p><p><b>Conformativas</b> indicam acordo, conformidade: <i>conforme, consoante, segundo, como</i> (= conforme).</p>",
+  "con": [
+   "como",
+   "tão... quanto",
+   "mais... que",
+   "tal qual",
+   "assim como",
+   "conforme",
+   "consoante",
+   "segundo"
+  ],
+  "ex": [
+   [
+    "Ele escreve <b>como</b> um jornalista.",
+    "comparação"
+   ],
+   [
+    "Fiz a redação <b>conforme</b> o edital pedia.",
+    "conformidade"
+   ],
+   [
+    "O processo seguiu <b>como</b> manda a lei.",
+    "conformidade"
+   ]
+  ],
+  "at": "Para classificar o “como”, teste as trocas: por “já que” (causa), por “tal qual” (comparação) ou por “conforme” (conformidade).",
+  "qs": [
+   {
+    "id": "comparativas",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o vocábulo “como” tem valor conformativo.",
+    "alts": [
+     "Como estava doente, não compareceu à prova.",
+     "Ele escreve como um jornalista experiente.",
+     "Como faltavam documentos, o processo foi arquivado.",
+     "Ela é tão dedicada como o irmão.",
+     "O relatório foi elaborado como determina o regimento."
+    ],
+    "c": 4,
+    "notas": [
+     "Causal: “como” no início do período (= já que).",
+     "Comparativo (= tal qual).",
+     "Causal (= visto que).",
+     "Comparativo, em correlação com “tão”.",
+     "Correta: equivale a “conforme determina o regimento”."
+    ],
+    "com": "Em E, o relatório seguiu o que o regimento determina: relação de conformidade. Teste: “conforme determina” ou “segundo determina”."
+   },
+   {
+    "id": "comparativas-2",
+    "trecho": "<b>Segundo</b> informou a comissão, o resultado será divulgado na sexta-feira.",
+    "en": "No trecho, a palavra destacada estabelece relação de:",
+    "alts": [
+     "ordem, por ser um numeral ordinal.",
+     "conformidade.",
+     "tempo.",
+     "comparação.",
+     "causa."
+    ],
+    "c": 1,
+    "notas": [
+     "Aqui “segundo” não indica posição em uma série.",
+     "Correta: equivale a “conforme informou a comissão”.",
+     "Não indica quando o fato ocorreu.",
+     "Nada está sendo comparado.",
+     "A informação da comissão não causa a divulgação."
+    ],
+    "com": "“Segundo”, “conforme” e “consoante” são conformativos quando introduzem a fonte ou o modelo de algo."
+   },
+   {
+    "id": "comparativas-3",
+    "trecho": null,
+    "en": "Assinale a alternativa que apresenta oração subordinada adverbial comparativa.",
+    "alts": [
+     "Como chovia, ficamos em casa.",
+     "Fez tudo como o chefe pediu.",
+     "À medida que lia, entendia melhor.",
+     "Ele trabalha mais do que fala.",
+     "Embora fosse tarde, continuou."
+    ],
+    "c": 3,
+    "notas": [
+     "Causal.",
+     "Conformativa (= conforme o chefe pediu).",
+     "Proporcional.",
+     "Correta: compara o quanto ele trabalha com o quanto fala.",
+     "Concessiva."
+    ],
+    "com": "A estrutura “mais... do que” estabelece uma comparação de superioridade entre duas ações."
+   },
+   {
+    "id": "comparativas-4",
+    "tipo": "Classificação",
+    "trecho": "O relatório foi elaborado <b>consoante</b> as orientações da auditoria.",
+    "en": "No trecho, o conectivo destacado estabelece relação de:",
+    "alts": [
+     "comparação.",
+     "conformidade.",
+     "causa.",
+     "concessão.",
+     "proporção."
+    ],
+    "c": 1,
+    "notas": [
+     "Não há comparação entre termos.",
+     "Correta: “consoante” = conforme, segundo.",
+     "Não há causa.",
+     "Não há concessão.",
+     "Não há proporção."
+    ],
+    "com": "“Consoante”, “conforme”, “segundo” e “como” (= conforme) são conformativos: indicam que algo foi feito de acordo com outra coisa."
+   },
+   {
+    "id": "comparativas-5",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "O vocábulo “como” tem valor comparativo em todas as alternativas, EXCETO em:",
+    "alts": [
+     "O auditório ficou cheio <b>como</b> um estádio em dia de final.",
+     "Leve documento oficial com foto, <b>como</b> o edital orienta.",
+     "É tão organizada <b>como</b> a colega de setor.",
+     "Nada a motiva tanto <b>como</b> um bom desafio.",
+     "Ela resolve as questões <b>como</b> uma professora experiente."
+    ],
+    "c": 1,
+    "notas": [
+     "Compara o auditório a um estádio.",
+     "Correta: aqui “como” = conforme (valor conformativo).",
+     "“Tão... como” é comparativo.",
+     "“Tanto... como” é comparativo.",
+     "Compara o modo de resolver ao de uma professora."
+    ],
+    "com": "Teste da troca: se “como” puder virar “conforme” ou “segundo”, é conformativo; se virar “tal qual” ou “assim como”, é comparativo."
+   }
+  ]
+ },
+ {
+  "id": "polissemicos",
+  "titulo": "Conectivos polissêmicos",
+  "exp": "<p>Alguns conectivos têm <b>mais de um valor</b>, e só o contexto decide:</p><ul><li><b>como</b>: causa, comparação ou conformidade</li><li><b>desde que</b>: condição (subjuntivo) ou tempo (indicativo)</li><li><b>pois</b>: explicação (antes do verbo) ou conclusão (depois do verbo)</li><li><b>e</b>: adição ou oposição</li><li><b>que</b>: integrante, relativo, consecutivo, comparativo ou explicativo</li><li><b>enquanto</b>: tempo ou contraste</li><li><b>conforme</b>: conformidade ou proporção</li></ul>",
+  "con": [
+   "como",
+   "desde que",
+   "pois",
+   "porque",
+   "e",
+   "que",
+   "enquanto",
+   "conforme"
+  ],
+  "ex": [
+   [
+    "<b>Desde que</b> estude, passará.",
+    "condição"
+   ],
+   [
+    "<b>Desde que</b> estudou, melhorou.",
+    "tempo"
+   ],
+   [
+    "Uns trabalham, <b>enquanto</b> outros descansam.",
+    "contraste"
+   ]
+  ],
+  "at": "Nunca classifique pela palavra isolada. Faça o teste da substituição dentro da frase.",
+  "qs": [
+   {
+    "id": "polissemicos",
+    "trecho": null,
+    "en": "Analise as afirmações sobre o valor semântico dos conectivos destacados.",
+    "itens": [
+     "Em “Teve pouco tempo <b>e</b> concluiu toda a revisão”, o conectivo indica adição pura, sem contraste.",
+     "Em “<b>Conforme</b> os dias passavam, a obra avançava”, o conectivo indica conformidade.",
+     "Em “Uns pedem mais prazo, <b>enquanto</b> outros entregam antes”, o conectivo indica proporção.",
+     "Em “<b>Desde que</b> assumiu o cargo, ele reorganizou o setor”, a expressão indica tempo."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3 e 4, apenas.",
+     "1, 2 e 3, apenas.",
+     "2 e 4, apenas.",
+     "4, apenas.",
+     "1 e 3, apenas."
+    ],
+    "c": 3,
+    "notas": [
+     "A 3 está errada.",
+     "A 1, a 2 e a 3 estão erradas. Faltou a 4, que está correta.",
+     "A 2 está errada.",
+     "Correta: a 4 é a única correta.",
+     "A 1 e a 3 estão erradas. Faltou a 4, que está correta."
+    ],
+    "com": "1) Errado: o “e” liga ideias que se chocam e tem valor adversativo (= mas). 2) Errado: “conforme” acompanha o passar dos dias, com valor proporcional (= à medida que). 3) Errado: “enquanto” opõe dois grupos: contraste. 4) Certo: “desde que” + indicativo (“assumiu”) indica tempo."
+   },
+   {
+    "id": "polissemicos-2",
+    "trecho": null,
+    "en": "Em qual alternativa o “que” introduz oração consecutiva?",
+    "alts": [
+     "Espero que você venha à reunião.",
+     "O livro que comprei é ótimo.",
+     "Ele é mais alto que o irmão.",
+     "Corra, que o ônibus vai sair.",
+     "Falou tanto que ficou rouco."
+    ],
+    "c": 4,
+    "notas": [
+     "Integrante: a oração completa o verbo “espero” (= espero isso).",
+     "Pronome relativo: retoma “livro” (= o qual comprei).",
+     "Comparativo: forma par com “mais”.",
+     "Explicativo: justifica a ordem (= pois).",
+     "Correta: “tanto... que” indica consequência."
+    ],
+    "com": "O “que” consecutivo aparece depois de um intensificador (tão, tanto, tal, tamanho) na oração anterior."
+   },
+   {
+    "id": "polissemicos-3",
+    "trecho": null,
+    "en": "Assinale a alternativa em que “desde que” tem valor condicional.",
+    "alts": [
+     "Desde que chegou à cidade, trabalha no hospital.",
+     "Você pode sair mais cedo, desde que termine o relatório.",
+     "Não o vejo desde que se mudou.",
+     "Desde que o novo diretor assumiu, os prazos melhoraram.",
+     "Ela mudou muito desde que entrou na universidade."
+    ],
+    "c": 1,
+    "notas": [
+     "Temporal: verbo no indicativo (“chegou”).",
+     "Correta: o verbo no subjuntivo (“termine”) indica condição.",
+     "Temporal.",
+     "Temporal.",
+     "Temporal."
+    ],
+    "com": "A pista é o modo verbal: subjuntivo indica condição (= contanto que); indicativo indica tempo (= a partir do momento em que)."
+   },
+   {
+    "id": "polissemicos-4",
+    "tipo": "Classificação",
+    "trecho": "<b>Conforme</b> a data da prova se aproximava, a confiança da turma crescia.",
+    "en": "No trecho, o conectivo destacado tem valor:",
+    "alts": [
+     "conformativo.",
+     "proporcional.",
+     "causal.",
+     "concessivo.",
+     "condicional."
+    ],
+    "c": 1,
+    "notas": [
+     "Aqui não significa “de acordo com”.",
+     "Correta: “conforme” = à medida que; as duas coisas crescem juntas.",
+     "Não há causa.",
+     "Não há concessão.",
+     "Não há condição."
+    ],
+    "com": "“Conforme” é conformativo (“conforme o edital”) ou proporcional (“conforme o tempo passa”). A ideia de progressão indica proporção."
+   },
+   {
+    "id": "polissemicos-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre o valor dos conectivos destacados.",
+    "itens": [
+     "Em “Uns preferem estudar cedo, <b>enquanto</b> outros rendem mais à noite”, o conectivo expressa contraste.",
+     "Em “<b>Desde que</b> começou a revisar, melhorou muito”, o conectivo é temporal.",
+     "Em “Perguntei <b>se</b> havia vagas”, o “se” é conjunção integrante.",
+     "Em “<b>Como</b> estava bem preparada, terminou a prova com folga”, o “como” é causal."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2, 3 e 4, apenas.",
+     "1, 2, 3 e 4.",
+     "2 e 3, apenas.",
+     "1 e 4, apenas.",
+     "1, 3 e 4, apenas."
+    ],
+    "c": 1,
+    "notas": [
+     "Faltou a 1, que também está correta.",
+     "Correta: as quatro afirmativas estão corretas.",
+     "Faltaram a 1 e a 4, que também estão corretas.",
+     "Faltaram a 2 e a 3, que também estão corretas.",
+     "Faltou a 2, que também está correta."
+    ],
+    "com": "1) Certo: “enquanto” = ao passo que. 2) Certo: com o verbo no indicativo, “desde que” marca tempo; com subjuntivo, seria condicional. 3) Certo: a oração pode virar “isso”. 4) Certo: “como” no início = já que."
+   }
+  ]
+ },
+ {
+  "id": "pontuacao",
+  "titulo": "Pontuação com conectivos",
+  "exp": "<p>Conjunções como <i>porém, contudo, todavia, entretanto, no entanto, portanto</i> e <i>logo</i> podem mudar de lugar. <b>Deslocadas</b> para o meio da oração, ficam <b>entre vírgulas</b>: “Os recursos, <b>porém</b>, não chegaram”.</p><p>O <b>“mas”</b> não se desloca: vem no início da oração, com vírgula antes dele, e não depois.</p><p>A oração adverbial <b>antes</b> da principal é separada por vírgula: “<b>Embora</b> chovesse, saímos”. E nunca se separa o sujeito do verbo com vírgula.</p>",
+  "con": [
+   "porém",
+   "contudo",
+   "todavia",
+   "no entanto",
+   "portanto",
+   "mas",
+   "embora"
+  ],
+  "ex": [
+   [
+    "O plano, <b>contudo</b>, foi adiado.",
+    "conectivo deslocado entre vírgulas"
+   ],
+   [
+    "O plano foi aprovado; os recursos, <b>porém</b>, atrasaram.",
+    "ponto e vírgula + deslocamento"
+   ],
+   [
+    "<b>Embora</b> o plano tenha sido aprovado, os recursos atrasaram.",
+    "oração adverbial antes da principal"
+   ]
+  ],
+  "at": "O ponto e vírgula antes de uma oração com conectivo deslocado aparece muito em provas: “A matéria era extensa; ele conseguiu, contudo, revisar tudo”.",
+  "qs": [
+   {
+    "id": "pontuacao",
+    "trecho": null,
+    "en": "Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão.",
+    "alts": [
+     "O projeto, foi aprovado porém, sem recursos.",
+     "O projeto foi aprovado; os recursos, porém, ainda não foram liberados.",
+     "O projeto foi aprovado os recursos porém, ainda não foram liberados.",
+     "O projeto foi aprovado, mas, os recursos ainda não foram liberados.",
+     "Embora o projeto tenha sido aprovado os recursos, não foram liberados."
+    ],
+    "c": 1,
+    "notas": [
+     "A vírgula separa o sujeito (“O projeto”) do verbo, e “porém” não está isolado.",
+     "Correta: ponto e vírgula entre as orações e “porém” deslocado entre vírgulas.",
+     "Falta separar as orações, e o “porém” deslocado precisa de vírgula antes também.",
+     "Não se usa vírgula depois do “mas”.",
+     "Falta a vírgula depois da oração concessiva, e há vírgula entre sujeito e verbo."
+    ],
+    "com": "Conectivo deslocado fica entre vírgulas. Orações coordenadas podem ser separadas por ponto e vírgula."
+   },
+   {
+    "id": "pontuacao-2",
+    "trecho": null,
+    "en": "Assinale a alternativa em que há ERRO de pontuação.",
+    "alts": [
+     "Os candidatos, porém, não foram avisados.",
+     "O conteúdo é extenso, mas dá para revisar.",
+     "Se chover, a prova será adiada.",
+     "O diretor do campus, assinou a portaria.",
+     "A equipe terminou o relatório; precisa, contudo, revisá-lo."
+    ],
+    "c": 3,
+    "notas": [
+     "Pontuação adequada: conectivo deslocado entre vírgulas.",
+     "Pontuação adequada: vírgula antes do “mas”.",
+     "Pontuação adequada: oração condicional antes da principal, separada por vírgula.",
+     "Correta (há erro aqui): a vírgula separa o sujeito “O diretor do campus” do verbo.",
+     "Pontuação adequada: ponto e vírgula e conectivo deslocado entre vírgulas."
+    ],
+    "com": "Não se separa o sujeito do verbo por vírgula, mesmo quando o sujeito é longo."
+   },
+   {
+    "id": "pontuacao-3",
+    "trecho": null,
+    "en": "Assinale a alternativa corretamente pontuada em que o “pois” tem valor conclusivo.",
+    "alts": [
+     "O prazo terminou; o sistema foi, pois, fechado.",
+     "O prazo terminou o sistema foi pois fechado.",
+     "O prazo terminou; o sistema foi pois, fechado.",
+     "O prazo, terminou, pois o sistema foi fechado.",
+     "Pois, o prazo terminou o sistema foi fechado."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: “pois” depois do verbo e entre vírgulas equivale a “portanto”.",
+     "Faltam o sinal entre as orações e as vírgulas em torno de “pois”.",
+     "Falta a vírgula antes de “pois”.",
+     "A vírgula separa o sujeito “O prazo” do verbo, e o “pois” antes do verbo seria explicativo.",
+     "“Pois” no início e sem sinal entre as orações não forma um período correto."
+    ],
+    "com": "O “pois” conclusivo vem depois do verbo e isolado por vírgulas: “o sistema foi, pois, fechado” = “o sistema foi, portanto, fechado”."
+   },
+   {
+    "id": "pontuacao-4",
+    "tipo": "Pontuação",
+    "trecho": null,
+    "en": "Assinale a alternativa corretamente pontuada, de acordo com a norma-padrão.",
+    "alts": [
+     "A turma, revisou toda a matéria; há porém, tempo para mais um simulado.",
+     "A turma revisou toda a matéria; há porém tempo, para mais um simulado.",
+     "A turma revisou, toda a matéria, há, porém tempo para mais um simulado.",
+     "A turma revisou toda a matéria; há, porém, tempo para mais um simulado.",
+     "A turma revisou toda a matéria, há porém, tempo para mais um simulado."
+    ],
+    "c": 3,
+    "notas": [
+     "Não se separa o sujeito do verbo, e falta vírgula antes de “porém”.",
+     "“Porém” deslocado deve ficar entre vírgulas, e a vírgula antes de “para” é indevida.",
+     "Não se separa o verbo do objeto, e falta a segunda vírgula de “porém”.",
+     "Correta: ponto e vírgula entre as orações e “porém” entre vírgulas.",
+     "Falta a vírgula antes de “porém”."
+    ],
+    "com": "Conjunção adversativa deslocada (porém, contudo, todavia, entretanto) fica entre vírgulas. O ponto e vírgula separa bem as duas orações."
+   },
+   {
+    "id": "pontuacao-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a pontuação das conjunções adversativas, é correto afirmar que",
+    "alts": [
+     "o “mas” pode ser deslocado para o meio da oração, entre vírgulas.",
+     "o “mas” nunca pode ser precedido de vírgula.",
+     "é obrigatório o uso de ponto e vírgula antes de “porém”, mesmo quando ele inicia a oração.",
+     "“porém”, “contudo” e “todavia”, quando deslocados, ficam isolados por vírgulas.",
+     "“todavia” não pode iniciar período."
+    ],
+    "c": 3,
+    "notas": [
+     "O “mas” fica sempre no início da oração que introduz.",
+     "Em regra, usa-se vírgula antes do “mas”.",
+     "Pode-se usar vírgula, ponto e vírgula ou ponto, conforme a estrutura.",
+     "Correta: deslocadas, essas conjunções vêm entre vírgulas.",
+     "“Todavia” pode iniciar período: “Todavia, o prazo foi mantido.”"
+    ],
+    "com": "Só o “mas” é fixo no início da oração. As demais adversativas podem mudar de lugar e, deslocadas, ficam entre vírgulas."
+   }
+  ]
+ },
+ {
+  "id": "relativos",
+  "titulo": "Pronomes relativos",
+  "exp": "<p>Ligam orações <b>retomando um termo anterior</b> (o antecedente): <i>que, o qual</i> (e flexões), <i>cujo, onde, quem, quanto</i>.</p><p>A preposição exigida pelo verbo da oração vem <b>antes do relativo</b>: “o livro <b>de que</b> preciso” (precisar de); “o cargo <b>a que</b> me candidatei” (candidatar-se a).</p><ul><li><b>Cujo</b> indica posse, concorda com a coisa possuída e não aceita artigo depois: “cujo o” é erro.</li><li><b>Onde</b> só se usa para lugar físico; para tempo ou situação, use “em que”.</li></ul>",
+  "con": [
+   "que",
+   "o qual",
+   "a qual",
+   "cujo",
+   "cuja",
+   "onde",
+   "quem"
+  ],
+  "ex": [
+   [
+    "O sistema <b>de que</b> precisamos chegou.",
+    "preposição antes do relativo"
+   ],
+   [
+    "A servidora <b>cujo</b> trabalho foi premiado é daqui.",
+    "posse"
+   ],
+   [
+    "A cidade <b>onde</b> nasci fica no Agreste.",
+    "lugar físico"
+   ]
+  ],
+  "at": "“Aonde” só com verbos de movimento que pedem “a”: “a cidade aonde vou”. Em “a reunião em que decidimos”, nunca use “aonde”.",
+  "qs": [
+   {
+    "id": "relativos",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o pronome relativo está empregado de acordo com a norma-padrão.",
+    "alts": [
+     "Esta é a servidora cujo o trabalho foi premiado.",
+     "Foi uma época onde todos trabalhavam muito.",
+     "O candidato que eu me referi foi aprovado.",
+     "O sistema de que precisamos já foi instalado.",
+     "A reunião aonde decidimos o calendário durou duas horas."
+    ],
+    "c": 3,
+    "notas": [
+     "“Cujo” não admite artigo depois: “cujo trabalho”.",
+     "“Onde” só para lugar: “uma época em que”.",
+     "Falta a preposição: “a que eu me referi” (referir-se a).",
+     "Correta: “precisar de” exige a preposição antes do relativo.",
+     "“Aonde” indica movimento: “a reunião em que decidimos”."
+    ],
+    "com": "Quem precisa, precisa de algo: “o sistema de que precisamos”. A preposição do verbo vem antes do pronome relativo."
+   },
+   {
+    "id": "relativos-2",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o pronome relativo “cujo” está empregado de acordo com a norma-padrão.",
+    "alts": [
+     "O autor cujo o livro li ganhou um prêmio.",
+     "A empresa cujos os funcionários entraram em greve recuou.",
+     "O servidor cuja a sala foi reformada mudou de andar.",
+     "O projeto cujas metas foram cumpridas será ampliado.",
+     "O candidato cujo eu conheço o pai foi aprovado."
+    ],
+    "c": 3,
+    "notas": [
+     "Não há artigo depois de “cujo”: “cujo livro”.",
+     "Não há artigo depois de “cujos”: “cujos funcionários”.",
+     "Não há artigo depois de “cuja”: “cuja sala”.",
+     "Correta: “cujas” concorda com “metas”, sem artigo depois.",
+     "O “cujo” deve vir junto do possuído: “cujo pai eu conheço”."
+    ],
+    "com": "“Cujo” liga o possuidor (projeto) ao possuído (metas), concorda com o possuído e nunca vem seguido de artigo."
+   },
+   {
+    "id": "relativos-3",
+    "trecho": null,
+    "en": "Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “Este é o cargo _____ todos aspiram.”",
+    "alts": [
+     "que",
+     "de que",
+     "em que",
+     "cujo",
+     "a que"
+    ],
+    "c": 4,
+    "notas": [
+     "Falta a preposição exigida por “aspirar”.",
+     "“Aspirar”, no sentido de desejar, pede “a”, não “de”.",
+     "“Aspirar” não pede “em”.",
+     "“Cujo” indica posse, o que não ocorre aqui.",
+     "Correta: “aspirar a” (desejar) exige a preposição antes do relativo."
+    ],
+    "com": "Quem aspira (deseja), aspira a algo: “o cargo a que todos aspiram” ou “o cargo ao qual todos aspiram”."
+   },
+   {
+    "id": "relativos-4",
+    "tipo": "Lacuna",
+    "trecho": null,
+    "en": "Assinale a alternativa que preenche corretamente a lacuna, de acordo com a norma-padrão: “O cargo _____ ela concorre exige conhecimentos de gestão de pessoas.”",
+    "alts": [
+     "que",
+     "a que",
+     "onde",
+     "cujo",
+     "de que"
+    ],
+    "c": 1,
+    "notas": [
+     "Falta a preposição exigida por “concorrer”.",
+     "Correta: quem concorre, concorre a algo: “a que” (ou “ao qual”).",
+     "“Onde” só se usa para lugar físico.",
+     "“Cujo” indica posse.",
+     "“Concorrer” não pede a preposição “de”."
+    ],
+    "com": "A preposição do relativo vem da regência do verbo da oração adjetiva: concorrer a → “o cargo a que ela concorre”."
+   },
+   {
+    "id": "relativos-5",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o pronome relativo “onde” está empregado de acordo com a norma-padrão.",
+    "alts": [
+     "A reunião onde definimos o cronograma foi produtiva.",
+     "O critério onde a comissão se baseou foi divulgado.",
+     "A sala onde a prova será aplicada fica no térreo.",
+     "Houve um momento onde todos aplaudiram a equipe.",
+     "A situação onde o diálogo resolveu o impasse virou exemplo."
+    ],
+    "c": 2,
+    "notas": [
+     "Reunião não é lugar físico: “em que” ou “na qual”.",
+     "Critério não é lugar físico, e “basear-se” pede “em”: “em que” ou “no qual”.",
+     "Correta: “sala” é lugar físico.",
+     "Momento é tempo: “em que”.",
+     "Situação não é lugar físico: “em que” ou “na qual”."
+    ],
+    "com": "Na norma-padrão, “onde” retoma apenas lugar físico. Para tempo, situação ou ideia, use “em que” ou “no qual”."
+   }
+  ]
+ },
+ {
+  "id": "operadores",
+  "titulo": "Operadores argumentativos",
+  "exp": "<p>Advérbios e locuções também orientam o argumento do texto:</p><ul><li><b>acréscimo e reforço</b>: além disso, ademais, inclusive, até mesmo</li><li><b>reformulação</b>: isto é, ou seja, quer dizer</li><li><b>retificação</b>: aliás, ou melhor</li><li><b>conclusão</b>: em suma, enfim, em síntese</li><li><b>exemplificação</b>: por exemplo, como</li></ul><p>“Até” e “inclusive” introduzem o argumento <b>mais forte</b> de uma série.</p>",
+  "con": [
+   "além disso",
+   "inclusive",
+   "até mesmo",
+   "isto é",
+   "ou seja",
+   "aliás",
+   "ou melhor",
+   "em suma"
+  ],
+  "ex": [
+   [
+    "Todos aprovaram, <b>inclusive</b> os mais críticos.",
+    "argumento mais forte"
+   ],
+   [
+    "A decisão foi unânime, <b>ou seja</b>, todos votaram a favor.",
+    "reformulação"
+   ],
+   [
+    "Ele foi aprovado, <b>aliás</b>, em primeiro lugar.",
+    "acréscimo que corrige para mais"
+   ]
+  ],
+  "at": "“Aliás” pode acrescentar uma informação ou corrigir o que foi dito. Leia a frase toda antes de classificar.",
+  "qs": [
+   {
+    "id": "operadores",
+    "trecho": "A nova regra beneficia os estudantes; <b>aliás</b>, beneficia toda a comunidade acadêmica.",
+    "en": "No trecho, o operador destacado tem a função de:",
+    "alts": [
+     "introduzir uma conclusão do que foi dito.",
+     "apresentar uma oposição à ideia anterior.",
+     "retificar e ampliar a afirmação anterior com um argumento mais abrangente.",
+     "indicar a causa do fato mencionado.",
+     "estabelecer uma condição para que a afirmação anterior seja verdadeira em todos os casos."
+    ],
+    "c": 2,
+    "notas": [
+     "Não há conclusão: a segunda parte amplia a primeira.",
+     "As duas ideias vão na mesma direção.",
+     "Correta: “aliás” corrige para mais (não só os estudantes, mas toda a comunidade).",
+     "A segunda parte não explica por que a regra beneficia os estudantes.",
+     "Não há hipótese nem condição."
+    ],
+    "com": "O autor reformula a afirmação e amplia seu alcance: dos estudantes para toda a comunidade. “Ou melhor” teria efeito parecido."
+   },
+   {
+    "id": "operadores-2",
+    "trecho": "Todos os servidores aderiram à campanha, <b>até mesmo</b> os recém-empossados.",
+    "en": "Sobre a expressão destacada, é correto afirmar que ela",
+    "alts": [
+     "introduz o argumento mais forte de uma série.",
+     "indica um limite de tempo.",
+     "introduz uma conclusão.",
+     "marca oposição à ideia anterior, como faria “mas”.",
+     "expressa a causa da adesão."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: os recém-empossados seriam os menos esperados a aderir.",
+     "Aqui “até” não é preposição de tempo (como em “até sexta”).",
+     "Não há conclusão.",
+     "Não há contraste: reforça a ideia de adesão total.",
+     "Não explica por que houve adesão."
+    ],
+    "com": "“Até mesmo” e “inclusive” incluem o caso mais surpreendente da série e reforçam a afirmação."
+   },
+   {
+    "id": "operadores-3",
+    "trecho": "O prazo é improrrogável, <b>ou seja</b>, não haverá nova data para inscrição.",
+    "en": "No trecho, a expressão destacada tem a função de:",
+    "alts": [
+     "introduzir uma alternativa, por conter “ou”.",
+     "acrescentar um argumento contrário.",
+     "esclarecer, reformulando, o que foi dito.",
+     "expressar condição.",
+     "indicar finalidade."
+    ],
+    "c": 2,
+    "notas": [
+     "Apesar do “ou”, a expressão não apresenta uma escolha.",
+     "A segunda parte confirma a primeira.",
+     "Correta: “ou seja” reformula “improrrogável” em termos mais simples.",
+     "Não há hipótese.",
+     "Não há objetivo."
+    ],
+    "com": "“Ou seja”, “isto é” e “quer dizer” introduzem uma reformulação que explica o que veio antes."
+   },
+   {
+    "id": "operadores-4",
+    "tipo": "Função",
+    "trecho": "A meta foi atingida, <b>ou seja</b>, todos os processos foram concluídos no prazo.",
+    "en": "No trecho, a expressão destacada tem a função de:",
+    "alts": [
+     "introduzir uma ressalva ao que foi dito antes.",
+     "reformular ou esclarecer o que foi dito.",
+     "introduzir uma condição.",
+     "marcar oposição.",
+     "indicar finalidade."
+    ],
+    "c": 1,
+    "notas": [
+     "Não há ressalva.",
+     "Correta: “ou seja” = isto é; explica o que significa atingir a meta.",
+     "Não há condição.",
+     "Não há oposição.",
+     "Não há finalidade."
+    ],
+    "com": "“Ou seja”, “isto é” e “quer dizer” reformulam ou esclarecem uma ideia anterior."
+   },
+   {
+    "id": "operadores-5",
+    "tipo": "Função",
+    "trecho": "O projeto melhorou o atendimento e, <b>até mesmo</b>, reduziu os custos do setor.",
+    "en": "No trecho, a expressão destacada:",
+    "alts": [
+     "introduz uma conclusão.",
+     "marca uma concessão.",
+     "corrige uma informação anterior, substituindo-a por outra mais precisa.",
+     "introduz o argumento mais forte, na mesma direção dos anteriores.",
+     "estabelece uma comparação."
+    ],
+    "c": 3,
+    "notas": [
+     "Não há conclusão.",
+     "Não há concessão.",
+     "Não há correção (como faria “ou melhor”).",
+     "Correta: “até mesmo” acrescenta o argumento mais forte da escala.",
+     "Não há comparação."
+    ],
+    "com": "“Até”, “até mesmo” e “inclusive” marcam o argumento mais forte de uma série que aponta na mesma direção."
+   }
+  ]
+ }
 ];
 
 const CFG = {"id": "conectivos", "name": "Conectivos", "key": "conectivos-fade-v1", "h1": "Questões de conectivos", "chips": "Conectivos", "t20": "Como a prova", "note20": "A prova de Assistente em Administração da UFPE de 2023 teve 20 questões de Português", "video": {"src": "conectivos-intro.mp4", "poster": "conectivos-intro.jpg", "label": "Vídeo: o que são conectivos, em 3 minutos", "cap": "O que são conectivos, em 3 minutos. Vídeo com narração."}, "about": "São 70 questões inéditas, feitas para treino, no formato que a FADE-UFPE usou nas provas da UFPE: cinco alternativas (A a E), comandos como “Sobre o conectivo destacado, é correto afirmar que ele” e afirmativas numeradas com “Estão corretas, apenas”."};
@@ -1060,7 +2581,8 @@ Q.forEach(q => {
   q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
 });
 
-let st = { ans:{}, prova:null, provas:0, ord:{}, red:{} };
+const MIG = 'afirm-2026-12';
+let st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG };
 const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'', retry:new Set(), ganho:{} };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
 try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
@@ -1078,21 +2600,24 @@ function novaOrdem(q, antiga){
 function ordem(q){ if (!okPerm(st.ord[q.id], q.alts.length)) { st.ord[q.id] = novaOrdem(q); save(); } return st.ord[q.id]; }
 
 function normalize(s){
+  /* em 23/12/2026 as questões de afirmativas ganharam novas alternativas: respostas antigas delas são descartadas uma vez */
+  const velha = s.mig !== MIG;
+  const reset = k => velha && QI[k] && QI[k].tipo === 'Afirmativas';
   const ans = {};
-  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k]) && !reset(k)) ans[k] = s.ans[k];
   let p = s.prova || null;
   if (p && Array.isArray(p.order)) {
     if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id);
     p.order = p.order.filter(id => QI[id]);
-    if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+    if (!p.order.length) p = null; else { p.resp = p.resp || {}; for (const k in p.resp) if (reset(k)) delete p.resp[k]; p.i = Math.min(p.i || 0, p.order.length - 1); }
   } else p = null;
   const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
   const ord = {};
-  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length)) ord[k] = s.ord[k];
-  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length)) po[k] = p.ord[k]; p.ord = po; }
+  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length) && !reset(k)) ord[k] = s.ord[k];
+  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length) && !reset(k)) po[k] = p.ord[k]; p.ord = po; }
   const red = {};
   for (const k in (s.red || {})) { const v = s.red[k]; if (v && typeof v === 'object') red[k] = { txt:String(v.txt || ''), chk:(v.chk && typeof v.chk === 'object') ? v.chk : {}, nota:Number.isInteger(v.nota) ? v.nota : null, em:v.em || null }; }
-  return { ans, prova:p, provas, ord, red };
+  return { ans, prova:p, provas, ord, red, mig:MIG };
 }
 
 const stats = () => {
@@ -1162,7 +2687,7 @@ $('#aside').addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
   if (f) { e.preventDefault(); ui.status = f.dataset.f; ui.topic = 'all'; if (location.hash.length > 1) location.hash = ''; else home(); return; }
   if (e.target.closest('#reset')) { $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="pill" id="rsYes">Apagar</button><button type="button" class="opill" id="rsNo">Cancelar</button></div>'; return; }
-  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0 }; ui.open.clear(); save(); route(); return; }
+  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG }; ui.open.clear(); save(); route(); return; }
   if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
 });
 

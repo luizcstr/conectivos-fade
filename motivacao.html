@@ -508,345 +508,1469 @@ const JOGO = (() => {
 })();
 
 const T = [
-{ id:'mot-conceitos', titulo:'Conceitos e classificações',
-  exp:'<p>Motivação é o processo que <b>inicia, direciona e mantém</b> o comportamento de uma pessoa em direção a um objetivo. Três elementos aparecem na maioria das definições: <b>intensidade</b> (quanto esforço), <b>direção</b> (para onde o esforço vai) e <b>persistência</b> (por quanto tempo ele se mantém).</p><p>A <b>motivação intrínseca</b> vem da própria pessoa: interesse, desafio, prazer em realizar. A <b>motivação extrínseca</b> vem de fora: salário, prêmios, elogios, punições.</p><p>As teorias costumam ser divididas em dois grupos:</p><ul><li><b>Teorias de conteúdo</b>: explicam <b>o que</b> motiva, ou seja, quais necessidades movem as pessoas. Ex.: Maslow, Alderfer, Herzberg e McClelland.</li><li><b>Teorias de processo</b>: explicam <b>como</b> a motivação acontece. Ex.: Vroom (expectativa), Adams (equidade), Locke (metas) e Skinner (reforço).</li></ul><p>As Teorias X e Y, de McGregor, tratam das premissas do gestor sobre as pessoas e costumam ser estudadas junto com as teorias de conteúdo.</p>',
-  con:['intensidade','direção','persistência','motivação intrínseca','motivação extrínseca','teorias de conteúdo','teorias de processo'],
-  ex:[['Estudar porque gosta do assunto.','motivação intrínseca'],['Estudar para ganhar uma bonificação.','motivação extrínseca'],['Maslow explica o que motiva; Vroom explica como.','conteúdo × processo']],
-  at:'Associe: conteúdo = “o quê” (necessidades); processo = “como” (escolhas, comparações, metas e consequências).',
-  qs:[
-  { id:'mot-conceitos', tipo:'Conceito', trecho:null,
-    en:'Sobre a classificação das teorias motivacionais, é correto afirmar que',
-    alts:['a teoria da expectância de Vroom é uma teoria de conteúdo, pois identifica as necessidades humanas.','a teoria dos dois fatores de Herzberg é uma teoria de processo, pois descreve as etapas da escolha.','as teorias de conteúdo buscam explicar o que motiva as pessoas, enquanto as de processo explicam como a motivação ocorre.','a teoria da equidade de Adams é uma teoria de conteúdo baseada na hierarquia de necessidades.','as teorias de processo ignoram a percepção individual e tratam apenas de necessidades fisiológicas.'], c:2,
-    notas:['Vroom é teoria de processo: explica como a pessoa escolhe quanto esforço fazer.','Herzberg é teoria de conteúdo: identifica os fatores que geram satisfação e insatisfação.','Correta: conteúdo responde “o que motiva”; processo responde “como a motivação acontece”.','Adams é teoria de processo, baseada na comparação social.','As teorias de processo dão grande peso à percepção individual.'],
-    com:'Conteúdo: Maslow, Alderfer, Herzberg e McClelland. Processo: Vroom, Adams, Locke e Skinner. Essa divisão aparece com frequência nas provas.' },
-  { id:'mot-conceitos-2', tipo:'Situação', trecho:'Ana estuda para o concurso porque sente prazer em aprender e gosta de se desafiar. Bruno estuda principalmente pelo salário e pela estabilidade do cargo.',
-    en:'A situação ilustra, respectivamente, motivação:',
-    alts:['extrínseca e intrínseca.','intrínseca e extrínseca.','intrínseca nos dois casos.','extrínseca nos dois casos.','de processo e de conteúdo.'], c:1,
-    notas:['A ordem está invertida: Ana se move por fatores internos.','Correta: Ana tem motivação intrínseca (prazer, desafio) e Bruno, extrínseca (salário, estabilidade).','Bruno se move por recompensas externas.','Ana se move pelo prazer de aprender, que é interno.','“Processo” e “conteúdo” classificam teorias, não tipos de motivação de uma pessoa.'],
-    com:'Intrínseca: vem da própria atividade (interesse, desafio, prazer). Extrínseca: vem de recompensas ou pressões externas.' },
-  { id:'mot-conceitos-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações a seguir sobre motivação.',
-    itens:['A motivação envolve intensidade, direção e persistência do esforço.','Salário e prêmios são exemplos de fontes de motivação extrínseca.','A teoria do reforço de Skinner é classificada como teoria de conteúdo.','As teorias de processo explicam como as pessoas escolhem e mantêm comportamentos.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1, 2 e 4.','1 e 3.','2 e 3.','3 e 4.','1, 3 e 4.'], c:0,
-    notas:['Correta: só a afirmação 3 está errada.','A 3 está errada, e faltam a 2 e a 4.','A 3 está errada.','A 3 está errada.','A 3 está errada, e falta a 2.'],
-    com:'1) Certo: intensidade, direção e persistência. 2) Certo: recompensas externas. 3) Errado: Skinner é teoria de processo, focada nas consequências do comportamento. 4) Certo.' },
-  { id:"mot-conceitos-4", tipo:"Conceito", trecho:null,
-    en:"A motivação costuma ser descrita a partir de três elementos: intensidade, direção e persistência. Nesse contexto, a persistência refere-se:",
-    alts:["à quantidade de esforço que a pessoa emprega.","ao objetivo para o qual o esforço é canalizado.","ao tempo durante o qual a pessoa mantém o esforço.","à recompensa recebida ao final da tarefa.","à comparação da pessoa com os colegas."], c:2,
-    notas:["Quantidade de esforço é a intensidade.","O objetivo para onde vai o esforço é a direção.","Correta: persistência é por quanto tempo o esforço se mantém.","A recompensa não é um dos três elementos da motivação.","Comparar-se com colegas é tema da teoria da equidade."],
-    com:"Intensidade é quanto a pessoa se esforça; direção é para onde o esforço vai; persistência é por quanto tempo ele se mantém." },
-  { id:"mot-conceitos-5", tipo:"Associação", trecho:null,
-    en:"Classifique cada teoria, usando C para teoria de conteúdo e P para teoria de processo.",
-    itens:["Hierarquia das necessidades, de Maslow.","Teoria da expectância, de Vroom.","Teoria dos dois fatores, de Herzberg.","Teoria da equidade, de Adams."],
-    fecho:"A sequência correta, de cima para baixo, é:",
-    alts:["P, C, P, C.","C, C, P, P.","C, P, C, P.","P, P, C, C.","C, P, P, C."], c:2,
-    notas:["Inverte tudo: Maslow e Herzberg são de conteúdo.","Vroom é de processo, e Herzberg é de conteúdo.","Correta: Maslow e Herzberg explicam o que motiva; Vroom e Adams, como a motivação acontece.","Maslow e Herzberg são de conteúdo, não de processo.","Herzberg é de conteúdo, e Adams é de processo."],
-    com:"Teorias de conteúdo: Maslow, Alderfer, Herzberg e McClelland. Teorias de processo: Vroom, Adams, Locke e Skinner." } ] },
-
-{ id:'maslow', titulo:'Hierarquia de Maslow',
-  exp:'<p>Abraham Maslow organizou as necessidades humanas em uma <b>pirâmide de cinco níveis</b>, da base para o topo:</p><ol><li><b>Fisiológicas</b>: alimentação, sono, abrigo, descanso.</li><li><b>Segurança</b>: estabilidade, proteção, emprego seguro.</li><li><b>Sociais</b> (afeto, pertencimento): amizade, aceitação no grupo.</li><li><b>Estima</b>: reconhecimento, status, autoestima.</li><li><b>Autorrealização</b>: desenvolver o próprio potencial.</li></ol><p>Uma necessidade passa a motivar quando a anterior está razoavelmente atendida. <b>Necessidade satisfeita deixa de motivar</b>, e a do nível seguinte passa a agir.</p><p>As fisiológicas e de segurança são de <b>nível inferior</b>; as sociais, de estima e de autorrealização são de <b>nível superior</b>.</p>',
-  con:['fisiológicas','segurança','sociais','estima','autorrealização','pirâmide'],
-  ex:[['Plano de saúde e estabilidade no cargo.','segurança'],['Integração com a equipe e confraternizações.','sociais'],['Elogio público e promoção.','estima']],
-  at:'A banca costuma trocar a ordem dos níveis ou dizer que necessidade satisfeita continua motivando. Lembre: satisfeita, ela deixa de motivar e a próxima passa a agir.',
-  qs:[
-  { id:'maslow', tipo:'Situação', trecho:'Um servidor já tem salário compatível, estabilidade e bom relacionamento com os colegas. Agora ele busca reconhecimento e prestígio pelo trabalho que faz.',
-    en:'De acordo com a hierarquia de Maslow, a necessidade que motiva esse servidor no momento é a de:',
-    alts:['segurança.','autorrealização.','estima.','fisiológica.','afiliação.'], c:2,
-    notas:['Segurança (estabilidade) já está atendida.','Autorrealização é o desenvolvimento do potencial, não o reconhecimento dos outros.','Correta: reconhecimento e prestígio correspondem à estima.','As fisiológicas já estão atendidas pelo salário.','“Afiliação” é termo de McClelland, não um nível de Maslow.'],
-    com:'Com fisiológicas, segurança e sociais atendidas, a próxima necessidade a motivar é a de estima: reconhecimento, status e prestígio.' },
-  { id:'maslow-2', tipo:'Conceito', trecho:null,
-    en:'Sobre a teoria de Maslow, é correto afirmar que',
-    alts:['uma necessidade plenamente satisfeita continua sendo a principal fonte de motivação.','as necessidades de estima ficam na base da pirâmide.','as necessidades sociais ficam acima das de estima.','segundo o autor, todas as necessidades agem com a mesma força ao mesmo tempo.','a autorrealização se refere ao desenvolvimento do potencial da pessoa e fica no topo da pirâmide.'], c:4,
-    notas:['Necessidade satisfeita deixa de motivar.','Na base ficam as fisiológicas.','A ordem é sociais, depois estima.','Maslow propõe uma hierarquia: as necessidades atuam em sequência.','Correta: a autorrealização está no topo e envolve desenvolver o próprio potencial.'],
-    com:'Ordem da base para o topo: fisiológicas, segurança, sociais, estima e autorrealização.' },
-  { id:'maslow-3', tipo:'Ordem', trecho:null,
-    en:'Assinale a alternativa que apresenta a ordem correta da hierarquia de Maslow, da base para o topo.',
-    alts:['Fisiológicas, segurança, sociais, estima e autorrealização.','Segurança, fisiológicas, sociais, estima e autorrealização.','Fisiológicas, sociais, segurança, autorrealização e estima.','Fisiológicas, segurança, estima, sociais e autorrealização.','Sociais, fisiológicas, segurança, estima e autorrealização.'], c:0,
-    notas:['Correta: é a ordem da pirâmide, da base para o topo.','As fisiológicas vêm antes da segurança.','Segurança vem antes de sociais, e estima vem antes de autorrealização.','Sociais vêm antes de estima.','As fisiológicas estão na base.'],
-    com:'Uma forma de memorizar: primeiro o corpo (fisiológicas), depois a proteção (segurança), o grupo (sociais), o reconhecimento (estima) e, no topo, o potencial (autorrealização).' },
-  { id:"maslow-4", tipo:"Situação", trecho:"Depois de tomar posse no concurso, Renata já tem salário estável e plano de saúde. Agora, ela quer se integrar à equipe e fazer amizades no novo setor.",
-    en:"Segundo a hierarquia de Maslow, a necessidade que motiva Renata neste momento é a:",
-    alts:["fisiológica.","de segurança.","social.","de estima.","de autorrealização."], c:2,
-    notas:["As necessidades básicas, como alimentação e descanso, já estão atendidas.","Salário estável e plano de saúde indicam segurança já atendida.","Correta: integrar-se e fazer amizades são necessidades sociais (pertencimento).","Estima envolve reconhecimento e status, não amizade.","Autorrealização envolve desenvolver o próprio potencial."],
-    com:"Com segurança atendida, o próximo nível a motivar é o social: amizade, aceitação e pertencimento ao grupo." },
-  { id:"maslow-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a teoria de Maslow.",
-    itens:["As necessidades fisiológicas e de segurança são consideradas de nível mais baixo (primárias).","Para Maslow, uma necessidade já satisfeita deixa de ser fonte de motivação.","Status e reconhecimento estão ligados às necessidades de autorrealização.","Planos de carreira e trabalhos desafiadores podem atender a necessidades de nível mais alto."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","2 e 3.","3 e 4.","1, 2 e 4.","1, 2, 3 e 4."], c:3,
-    notas:["A 3 está errada, e faltam a 2 e a 4.","A 3 está errada.","A 3 está errada.","Correta: só a afirmação 3 está errada.","A 3 está errada: status e reconhecimento são estima."],
-    com:"1) Certo. 2) Certo: a necessidade satisfeita deixa de motivar. 3) Errado: status e reconhecimento são necessidades de estima. 4) Certo: desafios e crescimento atendem estima e autorrealização." } ] },
-
-{ id:'alderfer', titulo:'Teoria ERC de Alderfer',
-  exp:'<p>Clayton Alderfer reorganizou a pirâmide de Maslow em <b>três grupos</b> de necessidades, conhecidos como ERC (ou ERG, em inglês):</p><ul><li><b>Existência</b>: necessidades materiais e de segurança física (fisiológicas e segurança de Maslow).</li><li><b>Relacionamento</b>: vínculos com outras pessoas (sociais e parte da estima).</li><li><b>Crescimento</b>: desenvolvimento pessoal (parte da estima e autorrealização).</li></ul><p>Diferenças importantes em relação a Maslow: <b>mais de uma necessidade pode agir ao mesmo tempo</b>, não há uma ordem rígida e existe o princípio da <b>frustração-regressão</b>: quando uma necessidade superior é frustrada, a pessoa tende a reforçar a busca por uma necessidade inferior.</p>',
-  con:['existência','relacionamento','crescimento','frustração-regressão','necessidades simultâneas'],
-  ex:[['Sem chance de promoção, o servidor passa a valorizar mais o convívio com a equipe.','frustração-regressão'],['Buscar salário e, ao mesmo tempo, novos desafios.','necessidades simultâneas'],['Fazer um curso de especialização.','crescimento']],
-  at:'Maslow: progressão rígida, uma necessidade por vez. Alderfer: três grupos, necessidades simultâneas e possibilidade de regressão.',
-  qs:[
-  { id:'alderfer', tipo:'Conceito', trecho:null,
-    en:'Sobre a teoria ERC de Alderfer, é correto afirmar que',
-    alts:['mantém os cinco níveis de Maslow, mas inverte a ordem.','admite que mais de uma necessidade atue ao mesmo tempo e prevê a frustração-regressão.','exige que cada nível esteja totalmente satisfeito antes de o próximo motivar.','divide os fatores em higiênicos e motivacionais.','classifica os gestores em Teoria X e Teoria Y.'], c:1,
-    notas:['Alderfer reduz para três grupos: existência, relacionamento e crescimento.','Correta: necessidades simultâneas e frustração-regressão são as marcas da teoria.','Essa rigidez é justamente o que Alderfer flexibiliza.','Fatores higiênicos e motivacionais são de Herzberg.','Teorias X e Y são de McGregor.'],
-    com:'A ERC é uma revisão de Maslow: menos níveis, sem ordem rígida e com a possibilidade de “descer” quando uma necessidade superior é frustrada.' },
-  { id:'alderfer-2', tipo:'Situação', trecho:'Depois de ter um pedido de promoção negado, uma servidora passa a dedicar mais energia às amizades no setor e às atividades de integração da equipe.',
-    en:'A situação ilustra o princípio da teoria ERC conhecido como:',
-    alts:['satisfação-progressão.','equidade percebida.','reforço negativo.','expectância.','frustração-regressão.'], c:4,
-    notas:['Satisfação-progressão é subir de nível depois de atender uma necessidade; aqui houve frustração.','Equidade é conceito de Adams.','Reforço negativo é conceito de Skinner.','Expectância é conceito de Vroom.','Correta: frustrada no crescimento, ela reforça a busca por relacionamento.'],
-    com:'A promoção (crescimento) foi frustrada, e a servidora passou a investir em relacionamento, uma necessidade de nível inferior. Isso é frustração-regressão.' },
-  { id:'alderfer-3', tipo:'Associação', trecho:null,
-    en:'Na teoria ERC, a necessidade de desenvolvimento pessoal e de realização do próprio potencial corresponde ao grupo de:',
-    alts:['existência.','relacionamento.','segurança.','crescimento.','afiliação.'], c:3,
-    notas:['Existência reúne necessidades materiais e de segurança física.','Relacionamento envolve vínculos com outras pessoas.','Segurança é um nível de Maslow, não um grupo da ERC.','Correta: crescimento corresponde à autorrealização e a parte da estima.','Afiliação é termo de McClelland.'],
-    com:'Existência ≈ fisiológicas e segurança; relacionamento ≈ sociais e parte da estima; crescimento ≈ parte da estima e autorrealização.' },
-  { id:"alderfer-4", tipo:"Conceito", trecho:null,
-    en:"Uma diferença entre a teoria ERC, de Alderfer, e a hierarquia de Maslow é que, para Alderfer,",
-    alts:["as necessidades seguem uma ordem rígida, sem exceções.","mais de uma necessidade pode atuar ao mesmo tempo.","as necessidades são aprendidas ao longo da vida, como realização e poder.","o salário é sempre um fator motivacional.","a motivação depende da comparação com os colegas."], c:1,
-    notas:["A ordem rígida é justamente a crítica que Alderfer faz a Maslow.","Correta: na ERC, necessidades de níveis diferentes podem agir juntas.","Necessidades aprendidas de realização e poder são de McClelland.","Essa ideia não é da ERC; para Herzberg, salário é fator higiênico.","A comparação com colegas é a base da teoria de Adams."],
-    com:"Alderfer reduziu a pirâmide a três grupos (existência, relacionamento e crescimento), admitiu necessidades simultâneas e a frustração-regressão." },
-  { id:"alderfer-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a teoria ERC.",
-    itens:["A sigla corresponde a existência, relacionamento e crescimento.","As necessidades de relacionamento equivalem às fisiológicas de Maslow.","Mais de um nível de necessidade pode estar ativo ao mesmo tempo.","A frustração de uma necessidade superior pode intensificar a busca por uma inferior."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 2.","1, 3 e 4.","2 e 3.","2, 3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 2 está errada.","Correta: só a afirmação 2 está errada.","A 2 está errada.","A 2 está errada.","A 2 está errada: relacionamento equivale às necessidades sociais e a parte da estima."],
-    com:"1) Certo. 2) Errado: as fisiológicas e de segurança correspondem à existência. 3) Certo. 4) Certo: é a frustração-regressão." } ] },
-
-{ id:'herzberg', titulo:'Dois fatores de Herzberg',
-  exp:'<p>Frederick Herzberg pesquisou o que causa satisfação e insatisfação no trabalho e chegou a <b>dois grupos de fatores</b>:</p><ul><li><b>Fatores higiênicos</b> (extrínsecos, de manutenção): salário, condições físicas, políticas da organização, supervisão, relações com colegas, segurança. Quando faltam, geram <b>insatisfação</b>; quando estão presentes, apenas evitam a insatisfação, <b>sem motivar</b>.</li><li><b>Fatores motivacionais</b> (intrínsecos): o trabalho em si, responsabilidade, reconhecimento, realização, crescimento. Quando presentes, geram <b>satisfação e motivação</b>.</li></ul><p>Para Herzberg, o oposto de satisfação não é insatisfação, e sim <b>nenhuma satisfação</b>. E o oposto de insatisfação é <b>nenhuma insatisfação</b>. A aplicação prática proposta é o <b>enriquecimento do cargo</b>.</p>',
-  con:['fatores higiênicos','fatores motivacionais','contexto do cargo','conteúdo do cargo','enriquecimento do cargo'],
-  ex:[['Melhorar a climatização da sala.','higiênico: evita insatisfação'],['Dar mais autonomia e responsabilidade.','motivacional'],['Reajuste salarial.','higiênico']],
-  at:'Pegadinha clássica: salário é fator higiênico. Ele evita a insatisfação, mas sozinho não gera motivação duradoura.',
-  qs:[
-  { id:'herzberg', tipo:'Conceito', trecho:null,
-    en:'De acordo com a teoria dos dois fatores de Herzberg, é exemplo de fator motivacional:',
-    alts:['o salário.','as condições físicas do ambiente.','as políticas da organização.','o relacionamento com a chefia.','a responsabilidade pelo próprio trabalho.'], c:4,
-    notas:['Salário é fator higiênico.','Condições físicas são fator higiênico.','Políticas da organização são fator higiênico.','Relação com a chefia (supervisão) é fator higiênico.','Correta: responsabilidade está ligada ao conteúdo do cargo, um fator motivacional.'],
-    com:'Fatores motivacionais estão no conteúdo do trabalho: responsabilidade, reconhecimento, realização e crescimento. Os higiênicos estão no contexto.' },
-  { id:'herzberg-2', tipo:'Situação', trecho:'Uma diretoria trocou o mobiliário, climatizou as salas e reajustou os salários. A insatisfação da equipe diminuiu, mas o engajamento continuou o mesmo.',
-    en:'À luz da teoria de Herzberg, o resultado se explica porque as medidas atuaram sobre fatores:',
-    alts:['motivacionais, que geram satisfação apenas a longo prazo.','higiênicos, que evitam a insatisfação, mas não geram motivação.','higiênicos, que são a principal fonte de motivação duradoura.','de crescimento, segundo a teoria ERC.','de reforço positivo, segundo Skinner.'], c:1,
-    notas:['Mobiliário, clima e salário não são fatores motivacionais.','Correta: os fatores higiênicos reduzem a insatisfação, sem gerar motivação.','Para Herzberg, fatores higiênicos não geram motivação duradoura.','A situação trata dos dois fatores, não da ERC.','A situação trata dos dois fatores, não da teoria do reforço.'],
-    com:'Para aumentar o engajamento, a diretoria precisaria atuar nos fatores motivacionais, como responsabilidade, reconhecimento e desafios.' },
-  { id:'herzberg-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações sobre a teoria dos dois fatores.',
-    itens:['Fatores higiênicos estão ligados ao contexto do trabalho.','O salário, para Herzberg, é o principal fator motivacional.','Para Herzberg, o oposto da satisfação é a ausência de satisfação.','O enriquecimento do cargo atua sobre os fatores motivacionais.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1, 3 e 4.','1 e 2.','2 e 3.','2 e 4.','1, 2 e 3.'], c:0,
-    notas:['Correta: só a afirmação 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada, e falta a 4.'],
-    com:'1) Certo. 2) Errado: salário é fator higiênico. 3) Certo: o oposto da satisfação é “nenhuma satisfação”. 4) Certo: enriquecer o cargo aumenta responsabilidade e desafio.' },
-  { id:"herzberg-4", tipo:"Conceito", trecho:null,
-    en:"Segundo Herzberg, uma forma de promover motivação duradoura no trabalho é:",
-    alts:["conceder reajustes salariais periódicos.","melhorar as condições físicas do ambiente.","intensificar a supervisão direta.","enriquecer o cargo, com mais responsabilidade, autonomia e desafios.","padronizar as políticas da organização."], c:3,
-    notas:["Salário é fator higiênico: evita insatisfação, mas não motiva de forma duradoura.","Condições físicas são fator higiênico.","Supervisão é fator higiênico.","Correta: o enriquecimento do cargo atua sobre os fatores motivacionais.","Políticas da organização são fator higiênico."],
-    com:"Herzberg propõe o enriquecimento do cargo: ampliar responsabilidade, autonomia, desafio e reconhecimento, que estão no conteúdo do trabalho." },
-  { id:"herzberg-5", tipo:"Exceção", trecho:null,
-    en:"São fatores higiênicos, segundo Herzberg, EXCETO:",
-    alts:["salário e benefícios.","condições físicas de trabalho.","relacionamento com os colegas.","estilo de supervisão.","reconhecimento pelo trabalho realizado."], c:4,
-    notas:["Salário e benefícios são fatores higiênicos.","Condições físicas são fatores higiênicos.","Relacionamento com colegas é fator higiênico.","Supervisão é fator higiênico.","Correta: reconhecimento é fator motivacional, ligado ao conteúdo do cargo."],
-    com:"Higiênicos ficam no contexto do cargo (salário, condições, colegas, supervisão, políticas). Reconhecimento, realização e responsabilidade são motivacionais." } ] },
-
-{ id:'mcgregor', titulo:'Teorias X e Y de McGregor',
-  exp:'<p>Douglas McGregor descreveu <b>duas visões opostas</b> que os gestores podem ter sobre as pessoas:</p><ul><li><b>Teoria X</b> (visão tradicional, pessimista): as pessoas evitam o trabalho, não gostam de responsabilidade, precisam ser controladas, dirigidas e ameaçadas com punições. Leva a uma gestão autocrática.</li><li><b>Teoria Y</b> (visão moderna, otimista): o trabalho pode ser tão natural quanto o lazer, as pessoas buscam responsabilidade e exercem autocontrole e criatividade quando estão comprometidas com os objetivos. Leva a uma gestão participativa.</li></ul><p>As premissas do gestor tendem a se confirmar: quem trata a equipe pela Teoria X costuma gerar comportamentos da Teoria X.</p>',
-  con:['Teoria X','Teoria Y','controle','autocontrole','participação','delegação'],
-  ex:[['Ponto rígido e supervisão constante.','Teoria X'],['Metas combinadas e autonomia para decidir.','Teoria Y'],['Confiar que a equipe busca responsabilidade.','Teoria Y']],
-  at:'X e Y não são tipos de funcionários: são pressupostos do gestor sobre a natureza humana. A Teoria Y é a base de práticas como delegação e administração participativa.',
-  qs:[
-  { id:'mcgregor', tipo:'Conceito', trecho:null,
-    en:'Sobre as Teorias X e Y de McGregor, é correto afirmar que',
-    alts:['descrevem dois grupos de funcionários que existem em toda organização.','a Teoria X pressupõe que as pessoas buscam responsabilidade e têm autocontrole.','a Teoria Y pressupõe que as pessoas evitam o trabalho e precisam ser coagidas.','representam pressupostos dos gestores sobre a natureza humana, que influenciam seu estilo de gestão.','foram criadas para classificar necessidades em higiênicas e motivacionais.'], c:3,
-    notas:['X e Y são premissas do gestor, não tipos de empregado.','Essa é a visão da Teoria Y.','Essa é a visão da Teoria X.','Correta: são duas visões do gestor sobre as pessoas, que moldam a forma de gerir.','Fatores higiênicos e motivacionais são de Herzberg.'],
-    com:'Teoria X: pessimista, controle e punição. Teoria Y: otimista, autonomia e participação.' },
-  { id:'mcgregor-2', tipo:'Situação', trecho:'A nova chefe de um setor passou a definir metas junto com a equipe, delegar decisões e confiar que cada servidor organizaria o próprio trabalho.',
-    en:'O comportamento da chefe está alinhado à:',
-    alts:['Teoria X, de McGregor.','teoria dos traços.','liderança autocrática.','teoria do reforço.','Teoria Y, de McGregor.'], c:4,
-    notas:['A Teoria X levaria a controle rígido e pouca autonomia.','A teoria dos traços trata de características inatas do líder.','A autocracia centraliza decisões, o oposto do que ela faz.','A teoria do reforço trata de consequências do comportamento.','Correta: confiar, delegar e envolver a equipe são práticas da Teoria Y.'],
-    com:'Metas compartilhadas, delegação e confiança no autocontrole dos servidores refletem os pressupostos da Teoria Y.' },
-  { id:'mcgregor-3', tipo:'Exceção', trecho:null,
-    en:'São pressupostos da Teoria X, EXCETO:',
-    alts:['O ser humano, em geral, não gosta de trabalhar.','As pessoas precisam ser controladas e dirigidas.','A maioria prefere ser dirigida e evita responsabilidades.','As pessoas podem exercer autocontrole quando comprometidas com os objetivos.','A ameaça de punição é necessária para obter esforço.'], c:3,
-    notas:['Pressuposto da Teoria X.','Pressuposto da Teoria X.','Pressuposto da Teoria X.','Correta (é a exceção): autocontrole e comprometimento são pressupostos da Teoria Y.','Pressuposto da Teoria X.'],
-    com:'A ideia de autocontrole quando há comprometimento com os objetivos é da Teoria Y.' },
-  { id:"mcgregor-4", tipo:"Situação", trecho:"Um gerente exige o registro detalhado de cada tarefa, centraliza todas as decisões e afirma que, sem fiscalização constante, a equipe deixaria de trabalhar.",
-    en:"As ideias do gerente estão alinhadas à:",
-    alts:["Teoria Y, de McGregor.","Teoria X, de McGregor.","teoria dos dois fatores, de Herzberg.","teoria da equidade, de Adams.","teoria ERC, de Alderfer."], c:1,
-    notas:["A Teoria Y confia na autodireção das pessoas.","Correta: controle rígido e a crença de que as pessoas evitam o trabalho são pressupostos da Teoria X.","A situação fala da visão do gestor sobre as pessoas, não de fatores higiênicos.","Não há comparação entre colegas.","Não há referência a necessidades de existência, relacionamento ou crescimento."],
-    com:"Na Teoria X, o gestor parte da ideia de que as pessoas evitam o trabalho e precisam de controle e supervisão rígidos." },
-  { id:"mcgregor-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre as Teorias X e Y.",
-    itens:["A Teoria Y pressupõe que o autocontrole e a autodireção podem substituir o controle externo.","Para a Teoria X, as pessoas buscam naturalmente novas responsabilidades.","A Teoria Y favorece práticas como a delegação e a participação nas decisões.","McGregor classificou os trabalhadores em dois tipos fixos de personalidade, X e Y."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 2.","2 e 4.","1 e 3.","1, 3 e 4.","2, 3 e 4."], c:2,
-    notas:["A 2 está errada.","A 2 e a 4 estão erradas.","Correta: só as afirmações 1 e 3 estão certas.","A 4 está errada.","A 2 e a 4 estão erradas."],
-    com:"1) Certo. 2) Errado: buscar responsabilidade é pressuposto da Teoria Y. 3) Certo. 4) Errado: X e Y são pressupostos que os gestores têm sobre as pessoas, não tipos de trabalhador." } ] },
-
-{ id:'mcclelland', titulo:'Necessidades de McClelland',
-  exp:'<p>David McClelland defendeu que as necessidades são <b>adquiridas ao longo da vida</b>, aprendidas com a cultura e a experiência, e não inatas. Ele destacou três:</p><ul><li><b>Realização</b>: desejo de fazer melhor, superar padrões e assumir desafios com risco moderado, com retorno rápido sobre o desempenho.</li><li><b>Poder</b>: desejo de influenciar e controlar o comportamento de outras pessoas.</li><li><b>Afiliação</b>: desejo de relações próximas e amigáveis, de ser aceito.</li></ul><p>Todas as pessoas têm as três, em intensidades diferentes, e <b>não há hierarquia</b> entre elas.</p>',
-  con:['realização','poder','afiliação','necessidades adquiridas'],
-  ex:[['Pede metas desafiadoras e retorno rápido sobre o resultado.','realização'],['Quer coordenar a equipe e influenciar decisões.','poder'],['Valoriza o bom clima e evita conflitos.','afiliação']],
-  at:'Não confunda: “afiliação” é de McClelland, “sociais” é de Maslow e “relacionamento” é de Alderfer. As necessidades de McClelland são aprendidas e não seguem uma hierarquia.',
-  qs:[
-  { id:'mcclelland', tipo:'Conceito', trecho:null,
-    en:'A teoria das necessidades adquiridas, de McClelland, destaca as necessidades de:',
-    alts:['existência, relacionamento e crescimento.','realização, poder e afiliação.','segurança, estima e autorrealização.','expectativa, instrumentalidade e valência.','higiene, motivação e manutenção.'], c:1,
-    notas:['Esses são os grupos da teoria ERC, de Alderfer.','Correta: realização, poder e afiliação.','São níveis da pirâmide de Maslow.','São os componentes da teoria de Vroom.','Lembra a teoria de Herzberg, não a de McClelland.'],
-    com:'Para McClelland, as três necessidades são aprendidas ao longo da vida e aparecem em intensidades diferentes em cada pessoa.' },
-  { id:'mcclelland-2', tipo:'Situação', trecho:'Carla prefere tarefas desafiadoras, mas viáveis, gosta de assumir responsabilidade pessoal pelos resultados e pede retorno frequente sobre o seu desempenho.',
-    en:'Segundo McClelland, Carla demonstra elevada necessidade de:',
-    alts:['poder.','afiliação.','realização.','segurança.','estima.'], c:2,
-    notas:['Poder envolve influenciar outras pessoas, o que não aparece no caso.','Afiliação envolve relações amigáveis e aceitação.','Correta: desafio moderado, responsabilidade pessoal e feedback são marcas da realização.','Segurança é um nível de Maslow.','Estima é um nível de Maslow.'],
-    com:'Pessoas com alta necessidade de realização buscam metas desafiadoras, mas possíveis, e querem saber como estão indo.' },
-  { id:'mcclelland-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações sobre a teoria de McClelland.',
-    itens:['Para McClelland, as necessidades são aprendidas ao longo da vida.','A necessidade de poder está ligada ao desejo de influenciar outras pessoas.','As três necessidades seguem uma hierarquia rígida, como em Maslow.','Pessoas com alta necessidade de realização preferem tarefas de risco muito alto, com baixa chance de sucesso.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 3.','2 e 3.','3 e 4.','1 e 2.','1, 2 e 3.'], c:3,
-    notas:['A 3 está errada, e falta a 2.','A 3 está errada.','As duas estão erradas.','Correta: só as afirmações 1 e 2 estão certas.','A 3 está errada.'],
-    com:'1) Certo. 2) Certo. 3) Errado: não há hierarquia entre as necessidades. 4) Errado: quem tem alta realização prefere risco moderado.' },
-  { id:"mcclelland-4", tipo:"Situação", trecho:"Rodrigo valoriza o bom clima do setor, procura manter relações próximas com os colegas, evita conflitos e rende mais em tarefas feitas em equipe.",
-    en:"Segundo McClelland, Rodrigo demonstra elevada necessidade de:",
-    alts:["afiliação.","realização.","poder.","existência.","estima."], c:0,
-    notas:["Correta: afiliação é o desejo de relações próximas e de aceitação no grupo.","Realização envolve desafios e retorno sobre o desempenho.","Poder envolve o desejo de influenciar e controlar.","Existência é categoria da teoria ERC, de Alderfer.","Estima é nível da pirâmide de Maslow."],
-    com:"McClelland destaca três necessidades aprendidas: realização, poder e afiliação. Bom clima, relações próximas e trabalho em grupo indicam afiliação." },
-  { id:"mcclelland-5", tipo:"Conceito", trecho:null,
-    en:"Segundo McClelland, gestores eficazes em grandes organizações tendem a apresentar:",
-    alts:["alta necessidade de afiliação e baixa necessidade de poder.","necessidade de poder voltada ao próprio prestígio.","baixa necessidade de realização e de poder.","alta necessidade de poder institucional, voltado aos objetivos da organização, e afiliação mais baixa.","necessidades fisiológicas ainda não satisfeitas."], c:3,
-    notas:["Afiliação alta pode levar o gestor a evitar decisões impopulares.","O poder pessoal, voltado ao próprio prestígio, não é o associado à eficácia.","Os estudos não associam eficácia gerencial a baixas necessidades.","Correta: o poder socializado, usado em favor da organização, foi associado aos gestores eficazes.","Necessidades fisiológicas são tema de Maslow."],
-    com:"McClelland diferenciou poder pessoal e poder institucional (socializado). Este último, aliado a afiliação mais baixa, foi associado ao bom desempenho gerencial." } ] },
-
-{ id:'vroom', titulo:'Expectância de Vroom',
-  exp:'<p>Para Victor Vroom, a pessoa decide quanto esforço vai fazer com base em <b>três percepções</b>:</p><ul><li><b>Expectativa</b> (esforço → desempenho): “se eu me esforçar, vou conseguir atingir o resultado?”</li><li><b>Instrumentalidade</b> (desempenho → recompensa): “se eu atingir o resultado, vou receber a recompensa?”</li><li><b>Valência</b> (valor da recompensa): “essa recompensa é importante para mim?”</li></ul><p>A motivação é o <b>produto</b> dos três fatores: <b>M = E × I × V</b>. Se qualquer um deles for zero, a motivação tende a zero. É uma teoria de processo, centrada na escolha da pessoa.</p>',
-  con:['expectativa','instrumentalidade','valência','M = E × I × V','teoria de processo'],
-  ex:[['“Com estudo diário, eu consigo passar.”','expectativa alta'],['“A aprovação garante a nomeação.”','instrumentalidade'],['“Esse cargo é o que eu quero.”','valência alta']],
-  at:'Como o modelo é multiplicativo, um fator nulo zera a motivação, mesmo que os outros sejam altos.',
-  qs:[
-  { id:'vroom', tipo:'Situação', trecho:'Um servidor sabe que consegue bater a meta e gostaria muito do bônus prometido. Porém, ele não acredita que a chefia vá realmente pagar o bônus a quem atingir a meta.',
-    en:'Segundo Vroom, o componente da motivação que está comprometido é a:',
-    alts:['expectativa.','valência.','equidade.','instrumentalidade.','autoeficácia.'], c:3,
-    notas:['Ele acredita que consegue bater a meta: a expectativa está alta.','Ele valoriza o bônus: a valência está alta.','Equidade é conceito de Adams.','Correta: falta confiança de que o desempenho levará à recompensa.','Autoeficácia não é um dos três componentes de Vroom.'],
-    com:'Instrumentalidade é a ligação entre desempenho e recompensa. Sem ela, mesmo com expectativa e valência altas, a motivação cai.' },
-  { id:'vroom-2', tipo:'Conceito', trecho:null,
-    en:'Na teoria da expectância de Vroom, a valência corresponde:',
-    alts:['à crença de que o esforço levará ao desempenho desejado.','ao valor ou à importância que a pessoa atribui à recompensa.','à comparação entre os próprios resultados e os dos colegas.','à frequência com que um comportamento é reforçado.','à dificuldade e à especificidade das metas.'], c:1,
-    notas:['Essa é a expectativa.','Correta: valência é o quanto a recompensa vale para a pessoa.','Comparação com colegas é a teoria da equidade.','Frequência de reforço é tema da teoria do reforço.','Dificuldade e especificidade das metas são temas de Locke.'],
-    com:'Expectativa: esforço → desempenho. Instrumentalidade: desempenho → recompensa. Valência: valor da recompensa.' },
-  { id:'vroom-3', tipo:'Conceito', trecho:null,
-    en:'Sobre a teoria da expectância, é correto afirmar que',
-    alts:['é uma teoria de conteúdo, centrada nas necessidades inatas.','a motivação é a soma dos fatores, de modo que um valor alto compensa outro nulo.','propõe cinco níveis hierárquicos de necessidades.','a motivação resulta do produto entre expectativa, instrumentalidade e valência.','considera que todas as pessoas valorizam igualmente as mesmas recompensas.'], c:3,
-    notas:['É uma teoria de processo.','O modelo é multiplicativo: um fator nulo zera a motivação.','Cinco níveis é a pirâmide de Maslow.','Correta: M = E × I × V.','A valência varia de pessoa para pessoa.'],
-    com:'Por ser um produto, basta um componente perto de zero para a motivação cair, mesmo com os outros altos.' },
-  { id:"vroom-4", tipo:"Situação", trecho:"Para premiar o cumprimento das metas, o setor passou a oferecer um troféu de mesa. A equipe sabe que consegue atingir as metas e confia que o troféu será entregue, mas não dá importância a esse tipo de prêmio.",
-    en:"Segundo Vroom, o componente da motivação que está baixo é a:",
-    alts:["expectativa.","instrumentalidade.","valência.","equidade.","persistência."], c:2,
-    notas:["A equipe acredita que consegue atingir as metas: a expectativa está alta.","A equipe confia que o prêmio será entregue: a instrumentalidade está alta.","Correta: valência é o valor dado à recompensa, e o troféu não é valorizado.","Equidade é conceito da teoria de Adams.","Persistência é um elemento da motivação, não um componente da teoria de Vroom."],
-    com:"Motivação = expectativa × instrumentalidade × valência. Se a recompensa não tem valor para a pessoa, a motivação cai, mesmo com os outros fatores altos." },
-  { id:"vroom-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a teoria da expectância.",
-    itens:["Expectativa é a crença de que o esforço levará ao desempenho.","Instrumentalidade é a crença de que o desempenho levará à recompensa.","Valência é o valor que a pessoa atribui à recompensa.","Para Vroom, a motivação independe das percepções individuais."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 2.","1, 2 e 3.","2 e 4.","3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["Falta a 3, que também está certa.","Correta: só a afirmação 4 está errada.","A 4 está errada.","A 4 está errada.","A 4 está errada: a teoria se baseia justamente nas percepções de cada pessoa."],
-    com:"Vroom explica a motivação pelas percepções de cada pessoa sobre esforço, desempenho e recompensa. Por isso, a afirmação 4 está errada." } ] },
-
-{ id:'adams', titulo:'Equidade de Adams',
-  exp:'<p>J. Stacy Adams propôs que as pessoas <b>comparam</b> o que dão e o que recebem com o que outras pessoas (o <b>referencial</b>) dão e recebem:</p><p><b>meus resultados ÷ minhas contribuições</b> comparado com <b>resultados do outro ÷ contribuições do outro</b></p><ul><li><b>Contribuições</b> (entradas): esforço, tempo, experiência, formação.</li><li><b>Resultados</b> (saídas): salário, reconhecimento, promoções, benefícios.</li></ul><p>Se as razões forem iguais, há <b>equidade</b>. Se a pessoa se sentir em desvantagem, ou em vantagem, percebe <b>inequidade</b> e tende a agir para reduzi-la: diminuir o esforço, pedir aumento, distorcer a percepção, trocar o referencial ou até sair da organização.</p>',
-  con:['equidade','inequidade','contribuições','resultados','referencial','comparação social'],
-  ex:[['Ganhar o mesmo que um colega que trabalha bem menos.','inequidade percebida'],['Reduzir o esforço depois de perceber a diferença.','reação à inequidade'],['Comparar-se com servidores de outro órgão.','escolha do referencial']],
-  at:'O que importa é a percepção da pessoa, e não a justiça objetiva. E a comparação é sempre com um referencial.',
-  qs:[
-  { id:'adams', tipo:'Situação', trecho:'Um técnico descobre que um colega, com a mesma função e menos tempo de casa, recebe uma gratificação maior. A partir daí, ele passa a se esforçar menos.',
-    en:'A teoria que melhor explica o comportamento do técnico é a:',
-    alts:['hierarquia das necessidades, de Maslow.','teoria do reforço, de Skinner.','teoria da equidade, de Adams.','teoria dos dois fatores, de Herzberg.','teoria do estabelecimento de metas, de Locke.'], c:2,
-    notas:['Não há progressão de necessidades no caso.','O caso não trata de consequências de um comportamento.','Correta: ele se compara com o colega, percebe inequidade e reduz o esforço.','O foco é a comparação com o colega, não a presença de fatores higiênicos.','Não há definição de metas no caso.'],
-    com:'Comparação com um referencial, percepção de injustiça e ajuste do próprio esforço são a essência da teoria da equidade.' },
-  { id:'adams-2', tipo:'Conceito', trecho:null,
-    en:'Segundo a teoria da equidade, é correto afirmar que',
-    alts:['a pessoa compara a razão entre seus resultados e contribuições com a de um referencial.','a motivação depende apenas do valor absoluto do salário.','a percepção de inequidade só ocorre quando a pessoa recebe menos que os colegas.','a pessoa compara apenas o salário atual com o que recebia antes.','a justiça objetiva é mais importante do que a percepção individual.'], c:0,
-    notas:['Correta: a comparação é entre razões de resultados e contribuições.','O que importa é a relação com o referencial, não o valor absoluto.','Também há inequidade quando a pessoa se percebe em vantagem.','O referencial pode ser um colega, outro grupo ou outra organização.','A teoria se baseia na percepção individual.'],
-    com:'Equidade é uma questão de proporção percebida: quanto eu dou e recebo em relação a quanto o outro dá e recebe.' },
-  { id:'adams-3', tipo:'Exceção', trecho:null,
-    en:'Diante de uma inequidade percebida, a pessoa pode, segundo Adams, adotar as seguintes reações, EXCETO:',
-    alts:['reduzir o próprio esforço.','pedir aumento de salário.','mudar o referencial de comparação.','distorcer a percepção sobre si ou sobre o outro.','passar a buscar apenas necessidades fisiológicas, como prevê a hierarquia de Maslow.'], c:4,
-    notas:['Reação prevista: ajustar as contribuições.','Reação prevista: ajustar os resultados.','Reação prevista: trocar o referencial.','Reação prevista: distorcer percepções.','Correta (é a exceção): isso mistura a teoria de Maslow e não é uma reação prevista por Adams.'],
-    com:'As reações à inequidade mexem nas contribuições, nos resultados, nas percepções ou no referencial. Sair da organização também é uma possibilidade.' },
-  { id:"adams-4", tipo:"Conceito", trecho:null,
-    en:"Segundo a teoria da equidade, quando uma pessoa percebe que recebe mais do que um colega que tem contribuições equivalentes, ela tende a:",
-    alts:["não reagir, pois só a sub-recompensa gera tensão.","reduzir o esforço para equilibrar a relação.","aumentar as próprias contribuições ou a qualidade do trabalho para equilibrar a relação.","abandonar a organização imediatamente.","deixar de comparar-se com outras pessoas."], c:2,
-    notas:["Para Adams, a sobrerrecompensa também gera tensão, ainda que menor.","Reduzir o esforço aumentaria o desequilíbrio a seu favor.","Correta: a pessoa tende a se esforçar mais para justificar o que recebe.","Sair é uma reação possível em casos extremos, não a tendência descrita.","A comparação social é a base da teoria."],
-    com:"A inequidade pode ser por sub-recompensa (recebo menos) ou por sobrerrecompensa (recebo mais). Nesta, a pessoa tende a aumentar suas contribuições." },
-  { id:"adams-5", tipo:"Situação", trecho:"Ao saber que uma colega com as mesmas atribuições e o mesmo tempo de serviço recebe uma gratificação maior, Marta passou a se dedicar menos às tarefas extras do setor.",
-    en:"Segundo a teoria da equidade, a reação de Marta corresponde a:",
-    alts:["alterar as próprias entradas, reduzindo o esforço.","trocar o referencial de comparação.","alterar a percepção sobre a colega.","abandonar o campo, pedindo transferência.","buscar uma meta mais desafiadora."], c:0,
-    notas:["Correta: reduzir a dedicação é alterar as entradas (contribuições).","Marta continua se comparando com a mesma colega.","Ela não passou a ver a colega de outro modo.","Ela não pediu transferência nem deixou o setor.","Metas desafiadoras são tema da teoria de Locke."],
-    com:"Diante da inequidade, a pessoa pode alterar entradas ou resultados, distorcer percepções, trocar o referencial ou abandonar o campo." } ] },
-
-{ id:'locke', titulo:'Metas de Locke',
-  exp:'<p>Edwin Locke mostrou que <b>metas</b> são uma fonte importante de motivação. Segundo a teoria do estabelecimento de metas:</p><ul><li><b>Metas específicas</b> levam a desempenho melhor que metas vagas, como “faça o seu melhor”.</li><li><b>Metas difíceis, mas aceitas</b>, geram mais desempenho que metas fáceis.</li><li><b>Feedback</b> sobre o progresso melhora os resultados.</li><li>O <b>comprometimento</b> com a meta é essencial, e participar da definição pode aumentar a aceitação.</li></ul><p>Essas ideias inspiram práticas como a administração por objetivos.</p>',
-  con:['metas específicas','metas desafiadoras','feedback','comprometimento','administração por objetivos'],
-  ex:[['“Resolver 30 questões por dia” em vez de “estudar bastante”.','meta específica'],['Meta desafiadora, mas possível.','meta difícil e aceita'],['Relatório semanal de acertos.','feedback']],
-  at:'Meta difícil não é meta impossível: ela precisa ser aceita. E metas vagas, como “faça o seu melhor”, motivam menos que metas específicas.',
-  qs:[
-  { id:'locke', tipo:'Conceito', trecho:null,
-    en:'Segundo a teoria do estabelecimento de metas, de Locke, tende a gerar melhor desempenho a meta:',
-    alts:['vaga, como “faça o seu melhor”.','fácil, para garantir que todos a atinjam.','específica e desafiadora, desde que aceita pela pessoa.','definida sem retorno sobre o progresso.','impossível de atingir, para estimular o máximo esforço.'], c:2,
-    notas:['Metas vagas tendem a gerar desempenho menor.','Metas fáceis geram menos desempenho que as desafiadoras.','Correta: específica, desafiadora e aceita.','O feedback sobre o progresso melhora o desempenho.','Meta impossível tende a não ser aceita e desmotiva.'],
-    com:'A combinação que mais funciona: meta clara, desafiadora, aceita e acompanhada de feedback.' },
-  { id:'locke-2', tipo:'Situação', trecho:'Uma coordenadora trocou a orientação “melhorem o atendimento” por “reduzir o tempo médio de resposta para 48 horas até março”, combinou a meta com a equipe e passou a divulgar o resultado toda semana.',
-    en:'As medidas adotadas estão mais alinhadas à teoria:',
-    alts:['do estabelecimento de metas, de Locke.','dos dois fatores, de Herzberg.','X, de McGregor.','da equidade, de Adams.','ERC, de Alderfer.'], c:0,
-    notas:['Correta: meta específica, combinada com a equipe e com feedback semanal.','Não há foco em fatores higiênicos ou motivacionais.','A Teoria X levaria a controle e punição.','Não há comparação entre colegas.','Não há foco em grupos de necessidades.'],
-    com:'Especificar a meta, buscar o comprometimento da equipe e dar retorno sobre o progresso são os pilares da teoria de Locke.' },
-  { id:'locke-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações sobre a teoria do estabelecimento de metas.',
-    itens:['Quanto mais fácil a meta, maior o desempenho.','Metas específicas tendem a produzir desempenho superior ao de metas genéricas.','O feedback sobre o progresso contribui para o desempenho.','O comprometimento com a meta influencia seus efeitos.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 2.','1 e 3.','1, 2 e 4.','3 e 4.','2, 3 e 4.'], c:4,
-    notas:['A 1 está errada.','A 1 está errada.','A 1 está errada, e falta a 3.','Faltou a 2, que também está certa.','Correta: só a afirmação 1 está errada.'],
-    com:'1) Errado: metas desafiadoras e aceitas geram mais desempenho que as fáceis. 2) Certo. 3) Certo. 4) Certo.' },
-  { id:"locke-4", tipo:"Situação", trecho:"Um gestor trocou a orientação “façam o melhor possível” pela meta de concluir 95% dos processos em até dez dias, definida com a equipe e acompanhada por relatórios semanais.",
-    en:"Segundo Locke, a mudança tende a melhorar o desempenho porque a meta passou a ser:",
-    alts:["genérica e flexível, com retorno anual.","específica, aceita pela equipe e acompanhada de feedback.","fácil, para garantir que todos a atinjam.","imposta sem participação, para gerar pressão.","baseada somente em recompensas financeiras."], c:1,
-    notas:["A nova meta é o oposto de genérica, e o retorno é semanal.","Correta: especificidade, aceitação e feedback são elementos centrais da teoria.","Para Locke, metas desafiadoras rendem mais do que metas fáceis.","A meta foi definida com a equipe, o que favorece a aceitação.","A teoria não depende de recompensa financeira."],
-    com:"Metas específicas e desafiadoras, aceitas pela pessoa e acompanhadas de feedback, geram mais desempenho do que o vago “faça o seu melhor”." },
-  { id:"locke-5", tipo:"Exceção", trecho:null,
-    en:"Segundo a teoria do estabelecimento de metas, favorecem o desempenho, EXCETO:",
-    alts:["metas específicas.","metas desafiadoras, mas alcançáveis.","feedback sobre o progresso.","comprometimento da pessoa com a meta.","metas vagas, do tipo “faça o seu melhor”."], c:4,
-    notas:["Metas específicas favorecem o desempenho.","Metas desafiadoras e alcançáveis favorecem o desempenho.","Feedback favorece o desempenho.","O comprometimento com a meta favorece o desempenho.","Correta: metas vagas rendem menos do que metas específicas."],
-    com:"Para Locke, a meta clara direciona o esforço. O vago “faça o seu melhor” não diz onde chegar nem permite medir o progresso." } ] },
-
-{ id:'skinner', titulo:'Teoria do reforço (Skinner)',
-  exp:'<p>Baseada no behaviorismo de B. F. Skinner, essa teoria diz que o comportamento é moldado por suas <b>consequências</b>. Comportamentos seguidos de consequências agradáveis tendem a se repetir.</p><ul><li><b>Reforço positivo</b>: oferecer algo agradável após o comportamento desejado (elogio, prêmio).</li><li><b>Reforço negativo</b>: retirar algo desagradável quando o comportamento desejado ocorre.</li><li><b>Punição</b>: aplicar algo desagradável, ou retirar algo agradável, para reduzir um comportamento.</li><li><b>Extinção</b>: deixar de reforçar um comportamento para que ele desapareça.</li></ul><p>A teoria não trata de necessidades nem de sentimentos internos: foca no <b>comportamento observável</b> e no ambiente.</p>',
-  con:['reforço positivo','reforço negativo','punição','extinção','consequências'],
-  ex:[['Elogiar quem entregou o relatório no prazo.','reforço positivo'],['Liberar do plantão extra quem bateu a meta.','reforço negativo'],['Parar de dar atenção a brincadeiras fora de hora.','extinção']],
-  at:'Reforço negativo não é punição! Os dois reforços, positivo e negativo, aumentam o comportamento; punição e extinção reduzem.',
-  qs:[
-  { id:'skinner', tipo:'Situação', trecho:'Os servidores que zeram a fila de processos até quinta-feira ficam dispensados do plantão de sexta, uma tarefa que todos consideram cansativa.',
-    en:'Segundo a teoria do reforço, a dispensa do plantão é um exemplo de:',
-    alts:['reforço positivo.','reforço negativo.','punição.','extinção.','fator higiênico.'], c:1,
-    notas:['Reforço positivo acrescentaria algo agradável.','Correta: retira-se algo desagradável (o plantão) para aumentar o comportamento desejado.','A punição busca reduzir um comportamento.','Extinção é deixar de reforçar um comportamento.','Fator higiênico é conceito de Herzberg.'],
-    com:'Reforço negativo aumenta o comportamento pela retirada de algo desagradável. Não confunda com punição.' },
-  { id:'skinner-2', tipo:'Conceito', trecho:null,
-    en:'Sobre a teoria do reforço, é correto afirmar que',
-    alts:['o reforço negativo é uma forma de punição, pois reduz o comportamento.','a extinção consiste em premiar o comportamento desejado.','o comportamento é influenciado por suas consequências.','a teoria se baseia em necessidades internas, como a autorrealização.','a punição aumenta a frequência do comportamento punido.'], c:2,
-    notas:['O reforço negativo aumenta o comportamento.','Extinção é deixar de reforçar.','Correta: é a ideia central da teoria.','A teoria foca no comportamento observável, não em necessidades internas.','A punição busca reduzir o comportamento.'],
-    com:'Consequências agradáveis tendem a manter um comportamento; consequências desagradáveis, ou a falta de reforço, tendem a reduzi-lo.' },
-  { id:'skinner-3', tipo:'Associação', trecho:null,
-    en:'Associe as situações às técnicas da teoria do reforço.',
-    itens:['Elogio público a quem cumpriu o prazo.','Advertência por atraso recorrente.','Deixar de comentar brincadeiras inadequadas para que elas cessem.'],
-    fecho:'A associação correta é:',
-    alts:['1 – reforço positivo; 2 – punição; 3 – extinção.','1 – reforço negativo; 2 – punição; 3 – extinção.','1 – reforço positivo; 2 – extinção; 3 – punição.','1 – punição; 2 – reforço negativo; 3 – extinção.','1 – reforço positivo; 2 – reforço negativo; 3 – punição.'], c:0,
-    notas:['Correta: elogio é reforço positivo, advertência é punição e ignorar é extinção.','O elogio acrescenta algo agradável: é reforço positivo.','A advertência é punição, e deixar de dar atenção é extinção.','O elogio não é punição.','A advertência é punição, e deixar de dar atenção é extinção.'],
-    com:'Reforço positivo: acrescenta algo bom. Punição: aplica algo ruim. Extinção: retira o reforço para o comportamento sumir.' },
-  { id:"skinner-4", tipo:"Conceito", trecho:null,
-    en:"Na teoria do reforço, a extinção consiste em:",
-    alts:["aplicar uma consequência desagradável após o comportamento.","retirar algo desagradável para aumentar um comportamento.","deixar de reforçar um comportamento para que ele diminua.","oferecer uma recompensa após o comportamento desejado.","comparar as recompensas entre colegas."], c:2,
-    notas:["Isso é punição.","Isso é reforço negativo.","Correta: sem reforço, o comportamento tende a desaparecer.","Isso é reforço positivo.","Comparar recompensas é tema da teoria da equidade."],
-    com:"Reforço positivo e negativo aumentam um comportamento. Punição e extinção diminuem: a punição aplica algo desagradável, e a extinção retira o reforço." },
-  { id:"skinner-5", tipo:"Situação", trecho:"Para estimular a entrega de relatórios no prazo, a chefia passou a elogiar, na reunião semanal, os servidores que cumpriram as datas combinadas.",
-    en:"Segundo a teoria do reforço, a conduta da chefia é um exemplo de:",
-    alts:["reforço negativo, pois o elogio é feito em público.","reforço positivo.","punição.","extinção.","inequidade."], c:1,
-    notas:["Reforço negativo retira algo desagradável; aqui algo agradável é acrescentado.","Correta: o elogio é uma consequência agradável que aumenta o comportamento desejado.","Punição aplica algo desagradável para diminuir um comportamento.","Extinção é deixar de reforçar um comportamento.","Inequidade é conceito da teoria de Adams."],
-    com:"Reforço positivo: acrescentar uma consequência agradável (elogio, reconhecimento) logo após o comportamento que se quer repetir." } ] }
+ {
+  "id": "mot-conceitos",
+  "titulo": "Conceitos e classificações",
+  "exp": "<p>Motivação é o processo que <b>inicia, direciona e mantém</b> o comportamento de uma pessoa em direção a um objetivo. Três elementos aparecem na maioria das definições: <b>intensidade</b> (quanto esforço), <b>direção</b> (para onde o esforço vai) e <b>persistência</b> (por quanto tempo ele se mantém).</p><p>A <b>motivação intrínseca</b> vem da própria pessoa: interesse, desafio, prazer em realizar. A <b>motivação extrínseca</b> vem de fora: salário, prêmios, elogios, punições.</p><p>As teorias costumam ser divididas em dois grupos:</p><ul><li><b>Teorias de conteúdo</b>: explicam <b>o que</b> motiva, ou seja, quais necessidades movem as pessoas. Ex.: Maslow, Alderfer, Herzberg e McClelland.</li><li><b>Teorias de processo</b>: explicam <b>como</b> a motivação acontece. Ex.: Vroom (expectativa), Adams (equidade), Locke (metas) e Skinner (reforço).</li></ul><p>As Teorias X e Y, de McGregor, tratam das premissas do gestor sobre as pessoas e costumam ser estudadas junto com as teorias de conteúdo.</p>",
+  "con": [
+   "intensidade",
+   "direção",
+   "persistência",
+   "motivação intrínseca",
+   "motivação extrínseca",
+   "teorias de conteúdo",
+   "teorias de processo"
+  ],
+  "ex": [
+   [
+    "Estudar porque gosta do assunto.",
+    "motivação intrínseca"
+   ],
+   [
+    "Estudar para ganhar uma bonificação.",
+    "motivação extrínseca"
+   ],
+   [
+    "Maslow explica o que motiva; Vroom explica como.",
+    "conteúdo × processo"
+   ]
+  ],
+  "at": "Associe: conteúdo = “o quê” (necessidades); processo = “como” (escolhas, comparações, metas e consequências).",
+  "qs": [
+   {
+    "id": "mot-conceitos",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a classificação das teorias motivacionais, é correto afirmar que",
+    "alts": [
+     "a teoria da expectância de Vroom é uma teoria de conteúdo, pois identifica as necessidades humanas.",
+     "a teoria dos dois fatores de Herzberg é uma teoria de processo, pois descreve as etapas da escolha.",
+     "as teorias de conteúdo buscam explicar o que motiva as pessoas, enquanto as de processo explicam como a motivação ocorre.",
+     "a teoria da equidade de Adams é uma teoria de conteúdo baseada na hierarquia de necessidades.",
+     "as teorias de processo ignoram a percepção individual e tratam apenas de necessidades fisiológicas, como a fome e a sede, em ordem hierárquica."
+    ],
+    "c": 2,
+    "notas": [
+     "Vroom é teoria de processo: explica como a pessoa escolhe quanto esforço fazer.",
+     "Herzberg é teoria de conteúdo: identifica os fatores que geram satisfação e insatisfação.",
+     "Correta: conteúdo responde “o que motiva”; processo responde “como a motivação acontece”.",
+     "Adams é teoria de processo, baseada na comparação social.",
+     "As teorias de processo dão grande peso à percepção individual."
+    ],
+    "com": "Conteúdo: Maslow, Alderfer, Herzberg e McClelland. Processo: Vroom, Adams, Locke e Skinner. Essa divisão aparece com frequência nas provas."
+   },
+   {
+    "id": "mot-conceitos-2",
+    "tipo": "Situação",
+    "trecho": "Ana estuda para o concurso porque sente prazer em aprender e gosta de se desafiar. Bruno estuda principalmente pelo salário e pela estabilidade do cargo.",
+    "en": "A situação ilustra, respectivamente, motivação:",
+    "alts": [
+     "extrínseca e intrínseca.",
+     "intrínseca e extrínseca.",
+     "intrínseca nos dois casos.",
+     "extrínseca nos dois casos.",
+     "de processo e de conteúdo."
+    ],
+    "c": 1,
+    "notas": [
+     "A ordem está invertida: Ana se move por fatores internos.",
+     "Correta: Ana tem motivação intrínseca (prazer, desafio) e Bruno, extrínseca (salário, estabilidade).",
+     "Bruno se move por recompensas externas.",
+     "Ana se move pelo prazer de aprender, que é interno.",
+     "“Processo” e “conteúdo” classificam teorias, não tipos de motivação de uma pessoa."
+    ],
+    "com": "Intrínseca: vem da própria atividade (interesse, desafio, prazer). Extrínseca: vem de recompensas ou pressões externas."
+   },
+   {
+    "id": "mot-conceitos-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações a seguir sobre motivação.",
+    "itens": [
+     "As teorias de processo explicam como as pessoas escolhem e mantêm comportamentos.",
+     "A motivação depende apenas da intensidade do esforço, sem relação com a direção e a persistência.",
+     "A teoria do reforço de Skinner é classificada como teoria de conteúdo.",
+     "Salário e prêmios são exemplos de fontes de motivação extrínseca."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1 e 4, apenas.",
+     "3, apenas.",
+     "1, 3 e 4, apenas.",
+     "1, apenas.",
+     "1, 2 e 3, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a 1 e a 4 estão corretas; a 2 e a 3, não.",
+     "A 3 está errada. Faltaram a 1 e a 4, que estão corretas.",
+     "A 3 está errada.",
+     "Faltou a 4, que também está correta.",
+     "A 2 e a 3 estão erradas. Faltou a 4, que também está correta."
+    ],
+    "com": "1) Certo: explicam como o comportamento é escolhido e mantido. 2) Errado: a motivação envolve intensidade, direção e persistência. 3) Errado: Skinner é teoria de processo, focada nas consequências do comportamento. 4) Certo: são recompensas externas."
+   },
+   {
+    "id": "mot-conceitos-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A motivação costuma ser descrita a partir de três elementos: intensidade, direção e persistência. Nesse contexto, a persistência refere-se:",
+    "alts": [
+     "à quantidade de esforço que a pessoa emprega.",
+     "ao objetivo para o qual o esforço é canalizado.",
+     "ao tempo durante o qual a pessoa mantém o esforço.",
+     "à recompensa recebida ao final da tarefa.",
+     "à comparação da pessoa com os colegas."
+    ],
+    "c": 2,
+    "notas": [
+     "Quantidade de esforço é a intensidade.",
+     "O objetivo para onde vai o esforço é a direção.",
+     "Correta: persistência é por quanto tempo o esforço se mantém.",
+     "A recompensa não é um dos três elementos da motivação.",
+     "Comparar-se com colegas é tema da teoria da equidade."
+    ],
+    "com": "Intensidade é quanto a pessoa se esforça; direção é para onde o esforço vai; persistência é por quanto tempo ele se mantém."
+   },
+   {
+    "id": "mot-conceitos-5",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Classifique cada teoria, usando C para teoria de conteúdo e P para teoria de processo.",
+    "itens": [
+     "Hierarquia das necessidades, de Maslow.",
+     "Teoria da expectância, de Vroom.",
+     "Teoria dos dois fatores, de Herzberg.",
+     "Teoria da equidade, de Adams."
+    ],
+    "fecho": "A sequência correta, de cima para baixo, é:",
+    "alts": [
+     "P, C, P, C.",
+     "C, C, P, P.",
+     "C, P, C, P.",
+     "P, P, C, C.",
+     "C, P, P, C."
+    ],
+    "c": 2,
+    "notas": [
+     "Inverte tudo: Maslow e Herzberg são de conteúdo.",
+     "Vroom é de processo, e Herzberg é de conteúdo.",
+     "Correta: Maslow e Herzberg explicam o que motiva; Vroom e Adams, como a motivação acontece.",
+     "Maslow e Herzberg são de conteúdo, não de processo.",
+     "Herzberg é de conteúdo, e Adams é de processo."
+    ],
+    "com": "Teorias de conteúdo: Maslow, Alderfer, Herzberg e McClelland. Teorias de processo: Vroom, Adams, Locke e Skinner."
+   }
+  ]
+ },
+ {
+  "id": "maslow",
+  "titulo": "Hierarquia de Maslow",
+  "exp": "<p>Abraham Maslow organizou as necessidades humanas em uma <b>pirâmide de cinco níveis</b>, da base para o topo:</p><ol><li><b>Fisiológicas</b>: alimentação, sono, abrigo, descanso.</li><li><b>Segurança</b>: estabilidade, proteção, emprego seguro.</li><li><b>Sociais</b> (afeto, pertencimento): amizade, aceitação no grupo.</li><li><b>Estima</b>: reconhecimento, status, autoestima.</li><li><b>Autorrealização</b>: desenvolver o próprio potencial.</li></ol><p>Uma necessidade passa a motivar quando a anterior está razoavelmente atendida. <b>Necessidade satisfeita deixa de motivar</b>, e a do nível seguinte passa a agir.</p><p>As fisiológicas e de segurança são de <b>nível inferior</b>; as sociais, de estima e de autorrealização são de <b>nível superior</b>.</p>",
+  "con": [
+   "fisiológicas",
+   "segurança",
+   "sociais",
+   "estima",
+   "autorrealização",
+   "pirâmide"
+  ],
+  "ex": [
+   [
+    "Plano de saúde e estabilidade no cargo.",
+    "segurança"
+   ],
+   [
+    "Integração com a equipe e confraternizações.",
+    "sociais"
+   ],
+   [
+    "Elogio público e promoção.",
+    "estima"
+   ]
+  ],
+  "at": "A banca costuma trocar a ordem dos níveis ou dizer que necessidade satisfeita continua motivando. Lembre: satisfeita, ela deixa de motivar e a próxima passa a agir.",
+  "qs": [
+   {
+    "id": "maslow",
+    "tipo": "Situação",
+    "trecho": "Um servidor já tem salário compatível, estabilidade e bom relacionamento com os colegas. Agora ele busca reconhecimento e prestígio pelo trabalho que faz.",
+    "en": "De acordo com a hierarquia de Maslow, a necessidade que motiva esse servidor no momento é a de:",
+    "alts": [
+     "segurança.",
+     "autorrealização.",
+     "estima.",
+     "fisiológica.",
+     "afiliação."
+    ],
+    "c": 2,
+    "notas": [
+     "Segurança (estabilidade) já está atendida.",
+     "Autorrealização é o desenvolvimento do potencial, não o reconhecimento dos outros.",
+     "Correta: reconhecimento e prestígio correspondem à estima.",
+     "As fisiológicas já estão atendidas pelo salário.",
+     "“Afiliação” é termo de McClelland, não um nível de Maslow."
+    ],
+    "com": "Com fisiológicas, segurança e sociais atendidas, a próxima necessidade a motivar é a de estima: reconhecimento, status e prestígio."
+   },
+   {
+    "id": "maslow-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a teoria de Maslow, é correto afirmar que",
+    "alts": [
+     "uma necessidade plenamente satisfeita continua sendo a principal fonte de motivação.",
+     "as necessidades de estima ficam na base da pirâmide.",
+     "as necessidades sociais ficam acima das de estima.",
+     "segundo o autor, todas as necessidades agem com a mesma força ao mesmo tempo.",
+     "a autorrealização se refere ao desenvolvimento do potencial da pessoa e fica no topo da pirâmide."
+    ],
+    "c": 4,
+    "notas": [
+     "Necessidade satisfeita deixa de motivar.",
+     "Na base ficam as fisiológicas.",
+     "A ordem é sociais, depois estima.",
+     "Maslow propõe uma hierarquia: as necessidades atuam em sequência.",
+     "Correta: a autorrealização está no topo e envolve desenvolver o próprio potencial."
+    ],
+    "com": "Ordem da base para o topo: fisiológicas, segurança, sociais, estima e autorrealização."
+   },
+   {
+    "id": "maslow-3",
+    "tipo": "Ordem",
+    "trecho": null,
+    "en": "Assinale a alternativa que apresenta a ordem correta da hierarquia de Maslow, da base para o topo.",
+    "alts": [
+     "Fisiológicas, segurança, sociais, estima e autorrealização.",
+     "Segurança, fisiológicas, sociais, estima e autorrealização.",
+     "Fisiológicas, sociais, segurança, autorrealização e estima.",
+     "Fisiológicas, segurança, estima, sociais e autorrealização.",
+     "Sociais, fisiológicas, segurança, estima e autorrealização."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: é a ordem da pirâmide, da base para o topo.",
+     "As fisiológicas vêm antes da segurança.",
+     "Segurança vem antes de sociais, e estima vem antes de autorrealização.",
+     "Sociais vêm antes de estima.",
+     "As fisiológicas estão na base."
+    ],
+    "com": "Uma forma de memorizar: primeiro o corpo (fisiológicas), depois a proteção (segurança), o grupo (sociais), o reconhecimento (estima) e, no topo, o potencial (autorrealização)."
+   },
+   {
+    "id": "maslow-4",
+    "tipo": "Situação",
+    "trecho": "Depois de tomar posse no concurso, Renata já tem salário estável e plano de saúde. Agora, ela quer se integrar à equipe e fazer amizades no novo setor.",
+    "en": "Segundo a hierarquia de Maslow, a necessidade que motiva Renata neste momento é a:",
+    "alts": [
+     "fisiológica.",
+     "de segurança.",
+     "social.",
+     "de estima.",
+     "de autorrealização."
+    ],
+    "c": 2,
+    "notas": [
+     "As necessidades básicas, como alimentação e descanso, já estão atendidas.",
+     "Salário estável e plano de saúde indicam segurança já atendida.",
+     "Correta: integrar-se e fazer amizades são necessidades sociais (pertencimento).",
+     "Estima envolve reconhecimento e status, não amizade.",
+     "Autorrealização envolve desenvolver o próprio potencial."
+    ],
+    "com": "Com segurança atendida, o próximo nível a motivar é o social: amizade, aceitação e pertencimento ao grupo."
+   },
+   {
+    "id": "maslow-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a teoria de Maslow.",
+    "itens": [
+     "As necessidades fisiológicas e de segurança são consideradas de nível mais alto (secundárias).",
+     "Para Maslow, uma necessidade já satisfeita deixa de ser fonte de motivação.",
+     "Status e reconhecimento estão ligados às necessidades de estima.",
+     "Planos de carreira e trabalhos desafiadores podem atender a necessidades de nível mais alto."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2, 3 e 4, apenas.",
+     "3 e 4, apenas.",
+     "3, apenas.",
+     "1, 2, 3 e 4.",
+     "4, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: só a 1 está errada.",
+     "Faltou a 2, que também está correta.",
+     "Faltaram a 2 e a 4, que também estão corretas.",
+     "A 1 está errada.",
+     "Faltaram a 2 e a 3, que também estão corretas."
+    ],
+    "com": "1) Errado: elas são de nível mais baixo (primárias). 2) Certo: a necessidade satisfeita deixa de motivar. 3) Certo: estima envolve status, reconhecimento e respeito. 4) Certo: desafios e crescimento atendem estima e autorrealização."
+   }
+  ]
+ },
+ {
+  "id": "alderfer",
+  "titulo": "Teoria ERC de Alderfer",
+  "exp": "<p>Clayton Alderfer reorganizou a pirâmide de Maslow em <b>três grupos</b> de necessidades, conhecidos como ERC (ou ERG, em inglês):</p><ul><li><b>Existência</b>: necessidades materiais e de segurança física (fisiológicas e segurança de Maslow).</li><li><b>Relacionamento</b>: vínculos com outras pessoas (sociais e parte da estima).</li><li><b>Crescimento</b>: desenvolvimento pessoal (parte da estima e autorrealização).</li></ul><p>Diferenças importantes em relação a Maslow: <b>mais de uma necessidade pode agir ao mesmo tempo</b>, não há uma ordem rígida e existe o princípio da <b>frustração-regressão</b>: quando uma necessidade superior é frustrada, a pessoa tende a reforçar a busca por uma necessidade inferior.</p>",
+  "con": [
+   "existência",
+   "relacionamento",
+   "crescimento",
+   "frustração-regressão",
+   "necessidades simultâneas"
+  ],
+  "ex": [
+   [
+    "Sem chance de promoção, o servidor passa a valorizar mais o convívio com a equipe.",
+    "frustração-regressão"
+   ],
+   [
+    "Buscar salário e, ao mesmo tempo, novos desafios.",
+    "necessidades simultâneas"
+   ],
+   [
+    "Fazer um curso de especialização.",
+    "crescimento"
+   ]
+  ],
+  "at": "Maslow: progressão rígida, uma necessidade por vez. Alderfer: três grupos, necessidades simultâneas e possibilidade de regressão.",
+  "qs": [
+   {
+    "id": "alderfer",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a teoria ERC de Alderfer, é correto afirmar que",
+    "alts": [
+     "mantém os cinco níveis de Maslow, mas inverte a ordem.",
+     "admite que mais de uma necessidade atue ao mesmo tempo e prevê a frustração-regressão.",
+     "exige que cada nível esteja totalmente satisfeito antes de o próximo motivar.",
+     "divide os fatores em higiênicos e motivacionais.",
+     "classifica os gestores em Teoria X e Teoria Y."
+    ],
+    "c": 1,
+    "notas": [
+     "Alderfer reduz para três grupos: existência, relacionamento e crescimento.",
+     "Correta: necessidades simultâneas e frustração-regressão são as marcas da teoria.",
+     "Essa rigidez é justamente o que Alderfer flexibiliza.",
+     "Fatores higiênicos e motivacionais são de Herzberg.",
+     "Teorias X e Y são de McGregor."
+    ],
+    "com": "A ERC é uma revisão de Maslow: menos níveis, sem ordem rígida e com a possibilidade de “descer” quando uma necessidade superior é frustrada."
+   },
+   {
+    "id": "alderfer-2",
+    "tipo": "Situação",
+    "trecho": "Depois de ter um pedido de promoção negado, uma servidora passa a dedicar mais energia às amizades no setor e às atividades de integração da equipe.",
+    "en": "A situação ilustra o princípio da teoria ERC conhecido como:",
+    "alts": [
+     "satisfação-progressão.",
+     "equidade percebida.",
+     "reforço negativo.",
+     "expectância.",
+     "frustração-regressão."
+    ],
+    "c": 4,
+    "notas": [
+     "Satisfação-progressão é subir de nível depois de atender uma necessidade; aqui houve frustração.",
+     "Equidade é conceito de Adams.",
+     "Reforço negativo é conceito de Skinner.",
+     "Expectância é conceito de Vroom.",
+     "Correta: frustrada no crescimento, ela reforça a busca por relacionamento."
+    ],
+    "com": "A promoção (crescimento) foi frustrada, e a servidora passou a investir em relacionamento, uma necessidade de nível inferior. Isso é frustração-regressão."
+   },
+   {
+    "id": "alderfer-3",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Na teoria ERC, a necessidade de desenvolvimento pessoal e de realização do próprio potencial corresponde ao grupo de:",
+    "alts": [
+     "existência.",
+     "relacionamento.",
+     "segurança.",
+     "crescimento.",
+     "afiliação."
+    ],
+    "c": 3,
+    "notas": [
+     "Existência reúne necessidades materiais e de segurança física.",
+     "Relacionamento envolve vínculos com outras pessoas.",
+     "Segurança é um nível de Maslow, não um grupo da ERC.",
+     "Correta: crescimento corresponde à autorrealização e a parte da estima.",
+     "Afiliação é termo de McClelland."
+    ],
+    "com": "Existência ≈ fisiológicas e segurança; relacionamento ≈ sociais e parte da estima; crescimento ≈ parte da estima e autorrealização."
+   },
+   {
+    "id": "alderfer-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Uma diferença entre a teoria ERC, de Alderfer, e a hierarquia de Maslow é que, para Alderfer,",
+    "alts": [
+     "as necessidades seguem uma ordem rígida, sem exceções.",
+     "mais de uma necessidade pode atuar ao mesmo tempo.",
+     "as necessidades são aprendidas ao longo da vida, como realização e poder.",
+     "o salário é sempre um fator motivacional.",
+     "a motivação depende da comparação com os colegas."
+    ],
+    "c": 1,
+    "notas": [
+     "A ordem rígida é justamente a crítica que Alderfer faz a Maslow.",
+     "Correta: na ERC, necessidades de níveis diferentes podem agir juntas.",
+     "Necessidades aprendidas de realização e poder são de McClelland.",
+     "Essa ideia não é da ERC; para Herzberg, salário é fator higiênico.",
+     "A comparação com colegas é a base da teoria de Adams."
+    ],
+    "com": "Alderfer reduziu a pirâmide a três grupos (existência, relacionamento e crescimento), admitiu necessidades simultâneas e a frustração-regressão."
+   },
+   {
+    "id": "alderfer-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a teoria ERC.",
+    "itens": [
+     "A frustração de uma necessidade superior pode intensificar a busca por uma inferior.",
+     "A sigla corresponde a existência, relacionamento e crescimento.",
+     "As necessidades de relacionamento equivalem às fisiológicas de Maslow.",
+     "Para Alderfer, só um nível de necessidade fica ativo de cada vez."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1, 3 e 4, apenas.",
+     "1 e 2, apenas.",
+     "1, 2 e 4, apenas.",
+     "4, apenas.",
+     "2, apenas."
+    ],
+    "c": 1,
+    "notas": [
+     "A 3 e a 4 estão erradas. Faltou a 2, que também está correta.",
+     "Correta: a 1 e a 2 estão corretas; a 3 e a 4, não.",
+     "A 4 está errada.",
+     "A 4 está errada. Faltaram a 1 e a 2, que estão corretas.",
+     "Faltou a 1, que também está correta."
+    ],
+    "com": "1) Certo: é a frustração-regressão. 2) Certo: ERG: existência, relacionamento e crescimento. 3) Errado: as fisiológicas e de segurança correspondem à existência. 4) Errado: mais de um nível pode estar ativo ao mesmo tempo."
+   }
+  ]
+ },
+ {
+  "id": "herzberg",
+  "titulo": "Dois fatores de Herzberg",
+  "exp": "<p>Frederick Herzberg pesquisou o que causa satisfação e insatisfação no trabalho e chegou a <b>dois grupos de fatores</b>:</p><ul><li><b>Fatores higiênicos</b> (extrínsecos, de manutenção): salário, condições físicas, políticas da organização, supervisão, relações com colegas, segurança. Quando faltam, geram <b>insatisfação</b>; quando estão presentes, apenas evitam a insatisfação, <b>sem motivar</b>.</li><li><b>Fatores motivacionais</b> (intrínsecos): o trabalho em si, responsabilidade, reconhecimento, realização, crescimento. Quando presentes, geram <b>satisfação e motivação</b>.</li></ul><p>Para Herzberg, o oposto de satisfação não é insatisfação, e sim <b>nenhuma satisfação</b>. E o oposto de insatisfação é <b>nenhuma insatisfação</b>. A aplicação prática proposta é o <b>enriquecimento do cargo</b>.</p>",
+  "con": [
+   "fatores higiênicos",
+   "fatores motivacionais",
+   "contexto do cargo",
+   "conteúdo do cargo",
+   "enriquecimento do cargo"
+  ],
+  "ex": [
+   [
+    "Melhorar a climatização da sala.",
+    "higiênico: evita insatisfação"
+   ],
+   [
+    "Dar mais autonomia e responsabilidade.",
+    "motivacional"
+   ],
+   [
+    "Reajuste salarial.",
+    "higiênico"
+   ]
+  ],
+  "at": "Pegadinha clássica: salário é fator higiênico. Ele evita a insatisfação, mas sozinho não gera motivação duradoura.",
+  "qs": [
+   {
+    "id": "herzberg",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "De acordo com a teoria dos dois fatores de Herzberg, é exemplo de fator motivacional:",
+    "alts": [
+     "o salário.",
+     "as condições físicas e a segurança do ambiente de trabalho.",
+     "as políticas da organização.",
+     "o relacionamento com a chefia.",
+     "a responsabilidade pelo próprio trabalho."
+    ],
+    "c": 4,
+    "notas": [
+     "Salário é fator higiênico.",
+     "Condições físicas são fator higiênico.",
+     "Políticas da organização são fator higiênico.",
+     "Relação com a chefia (supervisão) é fator higiênico.",
+     "Correta: responsabilidade está ligada ao conteúdo do cargo, um fator motivacional."
+    ],
+    "com": "Fatores motivacionais estão no conteúdo do trabalho: responsabilidade, reconhecimento, realização e crescimento. Os higiênicos estão no contexto."
+   },
+   {
+    "id": "herzberg-2",
+    "tipo": "Situação",
+    "trecho": "Uma diretoria trocou o mobiliário, climatizou as salas e reajustou os salários. A insatisfação da equipe diminuiu, mas o engajamento continuou o mesmo.",
+    "en": "À luz da teoria de Herzberg, o resultado se explica porque as medidas atuaram sobre fatores:",
+    "alts": [
+     "motivacionais, que geram satisfação apenas a longo prazo.",
+     "higiênicos, que evitam a insatisfação, mas não geram motivação.",
+     "higiênicos, que são a principal fonte de motivação duradoura.",
+     "de crescimento, segundo a teoria ERC.",
+     "de reforço positivo, segundo Skinner."
+    ],
+    "c": 1,
+    "notas": [
+     "Mobiliário, clima e salário não são fatores motivacionais.",
+     "Correta: os fatores higiênicos reduzem a insatisfação, sem gerar motivação.",
+     "Para Herzberg, fatores higiênicos não geram motivação duradoura.",
+     "A situação trata dos dois fatores, não da ERC.",
+     "A situação trata dos dois fatores, não da teoria do reforço."
+    ],
+    "com": "Para aumentar o engajamento, a diretoria precisaria atuar nos fatores motivacionais, como responsabilidade, reconhecimento e desafios."
+   },
+   {
+    "id": "herzberg-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a teoria dos dois fatores.",
+    "itens": [
+     "Para Herzberg, o oposto da satisfação é a ausência de satisfação.",
+     "Fatores higiênicos estão ligados ao contexto do trabalho.",
+     "O enriquecimento do cargo atua sobre os fatores motivacionais.",
+     "O salário, para Herzberg, é o principal fator motivacional."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2 e 4, apenas.",
+     "1, 2 e 3, apenas.",
+     "2 e 3, apenas.",
+     "1 e 3, apenas.",
+     "2, apenas."
+    ],
+    "c": 1,
+    "notas": [
+     "A 4 está errada. Faltaram a 1 e a 3, que também estão corretas.",
+     "Correta: só a 4 está errada.",
+     "Faltou a 1, que também está correta.",
+     "Faltou a 2, que também está correta.",
+     "Faltaram a 1 e a 3, que também estão corretas."
+    ],
+    "com": "1) Certo: o oposto da satisfação é “nenhuma satisfação”. 2) Certo: higiênicos são do contexto (ambiente, salário, chefia). 3) Certo: enriquecer o cargo aumenta responsabilidade e desafio. 4) Errado: salário é fator higiênico."
+   },
+   {
+    "id": "herzberg-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo Herzberg, uma forma de promover motivação duradoura no trabalho é:",
+    "alts": [
+     "conceder reajustes salariais periódicos e benefícios adicionais, como forma de manter a equipe satisfeita.",
+     "melhorar as condições físicas do ambiente.",
+     "intensificar a supervisão direta.",
+     "enriquecer o cargo, com mais responsabilidade, autonomia e desafios.",
+     "padronizar as políticas da organização."
+    ],
+    "c": 3,
+    "notas": [
+     "Salário é fator higiênico: evita insatisfação, mas não motiva de forma duradoura.",
+     "Condições físicas são fator higiênico.",
+     "Supervisão é fator higiênico.",
+     "Correta: o enriquecimento do cargo atua sobre os fatores motivacionais.",
+     "Políticas da organização são fator higiênico."
+    ],
+    "com": "Herzberg propõe o enriquecimento do cargo: ampliar responsabilidade, autonomia, desafio e reconhecimento, que estão no conteúdo do trabalho."
+   },
+   {
+    "id": "herzberg-5",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "São fatores higiênicos, segundo Herzberg, EXCETO:",
+    "alts": [
+     "salário e benefícios.",
+     "condições físicas e de segurança do local de trabalho.",
+     "relacionamento com os colegas.",
+     "estilo de supervisão.",
+     "reconhecimento pelo trabalho realizado."
+    ],
+    "c": 4,
+    "notas": [
+     "Salário e benefícios são fatores higiênicos.",
+     "Condições físicas são fatores higiênicos.",
+     "Relacionamento com colegas é fator higiênico.",
+     "Supervisão é fator higiênico.",
+     "Correta: reconhecimento é fator motivacional, ligado ao conteúdo do cargo."
+    ],
+    "com": "Higiênicos ficam no contexto do cargo (salário, condições, colegas, supervisão, políticas). Reconhecimento, realização e responsabilidade são motivacionais."
+   }
+  ]
+ },
+ {
+  "id": "mcgregor",
+  "titulo": "Teorias X e Y de McGregor",
+  "exp": "<p>Douglas McGregor descreveu <b>duas visões opostas</b> que os gestores podem ter sobre as pessoas:</p><ul><li><b>Teoria X</b> (visão tradicional, pessimista): as pessoas evitam o trabalho, não gostam de responsabilidade, precisam ser controladas, dirigidas e ameaçadas com punições. Leva a uma gestão autocrática.</li><li><b>Teoria Y</b> (visão moderna, otimista): o trabalho pode ser tão natural quanto o lazer, as pessoas buscam responsabilidade e exercem autocontrole e criatividade quando estão comprometidas com os objetivos. Leva a uma gestão participativa.</li></ul><p>As premissas do gestor tendem a se confirmar: quem trata a equipe pela Teoria X costuma gerar comportamentos da Teoria X.</p>",
+  "con": [
+   "Teoria X",
+   "Teoria Y",
+   "controle",
+   "autocontrole",
+   "participação",
+   "delegação"
+  ],
+  "ex": [
+   [
+    "Ponto rígido e supervisão constante.",
+    "Teoria X"
+   ],
+   [
+    "Metas combinadas e autonomia para decidir.",
+    "Teoria Y"
+   ],
+   [
+    "Confiar que a equipe busca responsabilidade.",
+    "Teoria Y"
+   ]
+  ],
+  "at": "X e Y não são tipos de funcionários: são pressupostos do gestor sobre a natureza humana. A Teoria Y é a base de práticas como delegação e administração participativa.",
+  "qs": [
+   {
+    "id": "mcgregor",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre as Teorias X e Y de McGregor, é correto afirmar que",
+    "alts": [
+     "descrevem dois grupos de funcionários que existem em toda organização: os que gostam de trabalhar e os que precisam ser controlados.",
+     "a Teoria X pressupõe que as pessoas buscam responsabilidade e têm autocontrole.",
+     "a Teoria Y pressupõe que as pessoas evitam o trabalho e precisam ser coagidas.",
+     "representam pressupostos dos gestores sobre a natureza humana, que influenciam seu estilo de gestão.",
+     "foram criadas para classificar necessidades em higiênicas e motivacionais."
+    ],
+    "c": 3,
+    "notas": [
+     "X e Y são premissas do gestor, não tipos de empregado.",
+     "Essa é a visão da Teoria Y.",
+     "Essa é a visão da Teoria X.",
+     "Correta: são duas visões do gestor sobre as pessoas, que moldam a forma de gerir.",
+     "Fatores higiênicos e motivacionais são de Herzberg."
+    ],
+    "com": "Teoria X: pessimista, controle e punição. Teoria Y: otimista, autonomia e participação."
+   },
+   {
+    "id": "mcgregor-2",
+    "tipo": "Situação",
+    "trecho": "A nova chefe de um setor passou a definir metas junto com a equipe, delegar decisões e confiar que cada servidor organizaria o próprio trabalho.",
+    "en": "O comportamento da chefe está alinhado à:",
+    "alts": [
+     "Teoria X, de McGregor.",
+     "teoria dos traços.",
+     "liderança autocrática.",
+     "teoria do reforço.",
+     "Teoria Y, de McGregor."
+    ],
+    "c": 4,
+    "notas": [
+     "A Teoria X levaria a controle rígido e pouca autonomia.",
+     "A teoria dos traços trata de características inatas do líder.",
+     "A autocracia centraliza decisões, o oposto do que ela faz.",
+     "A teoria do reforço trata de consequências do comportamento.",
+     "Correta: confiar, delegar e envolver a equipe são práticas da Teoria Y."
+    ],
+    "com": "Metas compartilhadas, delegação e confiança no autocontrole dos servidores refletem os pressupostos da Teoria Y."
+   },
+   {
+    "id": "mcgregor-3",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "São pressupostos da Teoria X, EXCETO:",
+    "alts": [
+     "O ser humano, em geral, não gosta de trabalhar.",
+     "As pessoas precisam ser controladas e dirigidas.",
+     "A maioria das pessoas prefere ser dirigida, evita assumir responsabilidades e tem pouca ambição.",
+     "As pessoas podem exercer autocontrole quando comprometidas com os objetivos.",
+     "A ameaça de punição é necessária para obter esforço."
+    ],
+    "c": 3,
+    "notas": [
+     "Pressuposto da Teoria X.",
+     "Pressuposto da Teoria X.",
+     "Pressuposto da Teoria X.",
+     "Correta (é a exceção): autocontrole e comprometimento são pressupostos da Teoria Y.",
+     "Pressuposto da Teoria X."
+    ],
+    "com": "A ideia de autocontrole quando há comprometimento com os objetivos é da Teoria Y."
+   },
+   {
+    "id": "mcgregor-4",
+    "tipo": "Situação",
+    "trecho": "Um gerente exige o registro detalhado de cada tarefa, centraliza todas as decisões e afirma que, sem fiscalização constante, a equipe deixaria de trabalhar.",
+    "en": "As ideias do gerente estão alinhadas à:",
+    "alts": [
+     "Teoria Y, de McGregor.",
+     "Teoria X, de McGregor.",
+     "teoria dos dois fatores, de Herzberg.",
+     "teoria da equidade, de Adams.",
+     "teoria ERC, de Alderfer."
+    ],
+    "c": 1,
+    "notas": [
+     "A Teoria Y confia na autodireção das pessoas.",
+     "Correta: controle rígido e a crença de que as pessoas evitam o trabalho são pressupostos da Teoria X.",
+     "A situação fala da visão do gestor sobre as pessoas, não de fatores higiênicos.",
+     "Não há comparação entre colegas.",
+     "Não há referência a necessidades de existência, relacionamento ou crescimento."
+    ],
+    "com": "Na Teoria X, o gestor parte da ideia de que as pessoas evitam o trabalho e precisam de controle e supervisão rígidos."
+   },
+   {
+    "id": "mcgregor-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre as Teorias X e Y.",
+    "itens": [
+     "Para a Teoria X, as pessoas buscam naturalmente novas responsabilidades.",
+     "McGregor classificou os trabalhadores em dois tipos fixos de personalidade, X e Y.",
+     "A Teoria Y favorece práticas como a delegação e a participação nas decisões.",
+     "A Teoria Y pressupõe que as pessoas evitam o trabalho e precisam ser controladas."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3, apenas.",
+     "3 e 4, apenas.",
+     "1 e 4, apenas.",
+     "1, 3 e 4, apenas.",
+     "2 e 3, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a 3 é a única correta.",
+     "A 4 está errada.",
+     "A 1 e a 4 estão erradas. Faltou a 3, que está correta.",
+     "A 1 e a 4 estão erradas.",
+     "A 2 está errada."
+    ],
+    "com": "1) Errado: buscar responsabilidade é pressuposto da Teoria Y. 2) Errado: X e Y são pressupostos que os gestores têm sobre as pessoas, não tipos de trabalhador. 3) Certo: delegação e participação combinam com a Teoria Y. 4) Errado: esse é um pressuposto da Teoria X."
+   }
+  ]
+ },
+ {
+  "id": "mcclelland",
+  "titulo": "Necessidades de McClelland",
+  "exp": "<p>David McClelland defendeu que as necessidades são <b>adquiridas ao longo da vida</b>, aprendidas com a cultura e a experiência, e não inatas. Ele destacou três:</p><ul><li><b>Realização</b>: desejo de fazer melhor, superar padrões e assumir desafios com risco moderado, com retorno rápido sobre o desempenho.</li><li><b>Poder</b>: desejo de influenciar e controlar o comportamento de outras pessoas.</li><li><b>Afiliação</b>: desejo de relações próximas e amigáveis, de ser aceito.</li></ul><p>Todas as pessoas têm as três, em intensidades diferentes, e <b>não há hierarquia</b> entre elas.</p>",
+  "con": [
+   "realização",
+   "poder",
+   "afiliação",
+   "necessidades adquiridas"
+  ],
+  "ex": [
+   [
+    "Pede metas desafiadoras e retorno rápido sobre o resultado.",
+    "realização"
+   ],
+   [
+    "Quer coordenar a equipe e influenciar decisões.",
+    "poder"
+   ],
+   [
+    "Valoriza o bom clima e evita conflitos.",
+    "afiliação"
+   ]
+  ],
+  "at": "Não confunda: “afiliação” é de McClelland, “sociais” é de Maslow e “relacionamento” é de Alderfer. As necessidades de McClelland são aprendidas e não seguem uma hierarquia.",
+  "qs": [
+   {
+    "id": "mcclelland",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A teoria das necessidades adquiridas, de McClelland, destaca as necessidades de:",
+    "alts": [
+     "existência, relacionamento e crescimento.",
+     "realização, poder e afiliação.",
+     "segurança, estima e autorrealização.",
+     "expectativa, instrumentalidade e valência.",
+     "higiene, motivação e manutenção."
+    ],
+    "c": 1,
+    "notas": [
+     "Esses são os grupos da teoria ERC, de Alderfer.",
+     "Correta: realização, poder e afiliação.",
+     "São níveis da pirâmide de Maslow.",
+     "São os componentes da teoria de Vroom.",
+     "Lembra a teoria de Herzberg, não a de McClelland."
+    ],
+    "com": "Para McClelland, as três necessidades são aprendidas ao longo da vida e aparecem em intensidades diferentes em cada pessoa."
+   },
+   {
+    "id": "mcclelland-2",
+    "tipo": "Situação",
+    "trecho": "Carla prefere tarefas desafiadoras, mas viáveis, gosta de assumir responsabilidade pessoal pelos resultados e pede retorno frequente sobre o seu desempenho.",
+    "en": "Segundo McClelland, Carla demonstra elevada necessidade de:",
+    "alts": [
+     "poder.",
+     "afiliação.",
+     "realização.",
+     "segurança.",
+     "estima."
+    ],
+    "c": 2,
+    "notas": [
+     "Poder envolve influenciar outras pessoas, o que não aparece no caso.",
+     "Afiliação envolve relações amigáveis e aceitação.",
+     "Correta: desafio moderado, responsabilidade pessoal e feedback são marcas da realização.",
+     "Segurança é um nível de Maslow.",
+     "Estima é um nível de Maslow."
+    ],
+    "com": "Pessoas com alta necessidade de realização buscam metas desafiadoras, mas possíveis, e querem saber como estão indo."
+   },
+   {
+    "id": "mcclelland-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a teoria de McClelland.",
+    "itens": [
+     "Para McClelland, as necessidades são aprendidas ao longo da vida.",
+     "Pessoas com alta necessidade de realização preferem tarefas de risco muito alto, com baixa chance de sucesso.",
+     "A necessidade de poder está ligada ao desejo de influenciar outras pessoas.",
+     "As três necessidades não seguem uma hierarquia, ao contrário do que propõe Maslow."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3 e 4, apenas.",
+     "1, 3 e 4, apenas.",
+     "2, apenas.",
+     "3, apenas.",
+     "1 e 4, apenas."
+    ],
+    "c": 1,
+    "notas": [
+     "Faltou a 1, que também está correta.",
+     "Correta: só a 2 está errada.",
+     "A 2 está errada. Faltaram a 1, a 3 e a 4, que estão corretas.",
+     "Faltaram a 1 e a 4, que também estão corretas.",
+     "Faltou a 3, que também está correta."
+    ],
+    "com": "1) Certo: as necessidades são aprendidas. 2) Errado: quem tem alta necessidade de realização prefere risco moderado. 3) Certo: poder é o desejo de influenciar e controlar. 4) Certo: não há hierarquia entre elas."
+   },
+   {
+    "id": "mcclelland-4",
+    "tipo": "Situação",
+    "trecho": "Rodrigo valoriza o bom clima do setor, procura manter relações próximas com os colegas, evita conflitos e rende mais em tarefas feitas em equipe.",
+    "en": "Segundo McClelland, Rodrigo demonstra elevada necessidade de:",
+    "alts": [
+     "afiliação.",
+     "realização.",
+     "poder.",
+     "existência.",
+     "estima."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: afiliação é o desejo de relações próximas e de aceitação no grupo.",
+     "Realização envolve desafios e retorno sobre o desempenho.",
+     "Poder envolve o desejo de influenciar e controlar.",
+     "Existência é categoria da teoria ERC, de Alderfer.",
+     "Estima é nível da pirâmide de Maslow."
+    ],
+    "com": "McClelland destaca três necessidades aprendidas: realização, poder e afiliação. Bom clima, relações próximas e trabalho em grupo indicam afiliação."
+   },
+   {
+    "id": "mcclelland-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo McClelland, gestores eficazes em grandes organizações tendem a apresentar:",
+    "alts": [
+     "alta necessidade de afiliação, com busca constante de aprovação da equipe, e baixa necessidade de poder, inclusive do poder institucional.",
+     "necessidade de poder voltada ao próprio prestígio.",
+     "baixa necessidade de realização e de poder.",
+     "alta necessidade de poder institucional, voltado aos objetivos da organização, e afiliação mais baixa.",
+     "necessidades fisiológicas ainda não satisfeitas."
+    ],
+    "c": 3,
+    "notas": [
+     "Afiliação alta pode levar o gestor a evitar decisões impopulares.",
+     "O poder pessoal, voltado ao próprio prestígio, não é o associado à eficácia.",
+     "Os estudos não associam eficácia gerencial a baixas necessidades.",
+     "Correta: o poder socializado, usado em favor da organização, foi associado aos gestores eficazes.",
+     "Necessidades fisiológicas são tema de Maslow."
+    ],
+    "com": "McClelland diferenciou poder pessoal e poder institucional (socializado). Este último, aliado a afiliação mais baixa, foi associado ao bom desempenho gerencial."
+   }
+  ]
+ },
+ {
+  "id": "vroom",
+  "titulo": "Expectância de Vroom",
+  "exp": "<p>Para Victor Vroom, a pessoa decide quanto esforço vai fazer com base em <b>três percepções</b>:</p><ul><li><b>Expectativa</b> (esforço → desempenho): “se eu me esforçar, vou conseguir atingir o resultado?”</li><li><b>Instrumentalidade</b> (desempenho → recompensa): “se eu atingir o resultado, vou receber a recompensa?”</li><li><b>Valência</b> (valor da recompensa): “essa recompensa é importante para mim?”</li></ul><p>A motivação é o <b>produto</b> dos três fatores: <b>M = E × I × V</b>. Se qualquer um deles for zero, a motivação tende a zero. É uma teoria de processo, centrada na escolha da pessoa.</p>",
+  "con": [
+   "expectativa",
+   "instrumentalidade",
+   "valência",
+   "M = E × I × V",
+   "teoria de processo"
+  ],
+  "ex": [
+   [
+    "“Com estudo diário, eu consigo passar.”",
+    "expectativa alta"
+   ],
+   [
+    "“A aprovação garante a nomeação.”",
+    "instrumentalidade"
+   ],
+   [
+    "“Esse cargo é o que eu quero.”",
+    "valência alta"
+   ]
+  ],
+  "at": "Como o modelo é multiplicativo, um fator nulo zera a motivação, mesmo que os outros sejam altos.",
+  "qs": [
+   {
+    "id": "vroom",
+    "tipo": "Situação",
+    "trecho": "Um servidor sabe que consegue bater a meta e gostaria muito do bônus prometido. Porém, ele não acredita que a chefia vá realmente pagar o bônus a quem atingir a meta.",
+    "en": "Segundo Vroom, o componente da motivação que está comprometido é a:",
+    "alts": [
+     "expectativa.",
+     "valência.",
+     "equidade.",
+     "instrumentalidade.",
+     "autoeficácia percebida."
+    ],
+    "c": 3,
+    "notas": [
+     "Ele acredita que consegue bater a meta: a expectativa está alta.",
+     "Ele valoriza o bônus: a valência está alta.",
+     "Equidade é conceito de Adams.",
+     "Correta: falta confiança de que o desempenho levará à recompensa.",
+     "Autoeficácia não é um dos três componentes de Vroom."
+    ],
+    "com": "Instrumentalidade é a ligação entre desempenho e recompensa. Sem ela, mesmo com expectativa e valência altas, a motivação cai."
+   },
+   {
+    "id": "vroom-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Na teoria da expectância de Vroom, a valência corresponde:",
+    "alts": [
+     "à crença de que o esforço levará ao desempenho desejado.",
+     "ao valor ou à importância que a pessoa atribui à recompensa.",
+     "à comparação entre os próprios resultados e os dos colegas.",
+     "à frequência com que um comportamento é reforçado.",
+     "à dificuldade e à especificidade das metas."
+    ],
+    "c": 1,
+    "notas": [
+     "Essa é a expectativa.",
+     "Correta: valência é o quanto a recompensa vale para a pessoa.",
+     "Comparação com colegas é a teoria da equidade.",
+     "Frequência de reforço é tema da teoria do reforço.",
+     "Dificuldade e especificidade das metas são temas de Locke."
+    ],
+    "com": "Expectativa: esforço → desempenho. Instrumentalidade: desempenho → recompensa. Valência: valor da recompensa."
+   },
+   {
+    "id": "vroom-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a teoria da expectância, é correto afirmar que",
+    "alts": [
+     "é uma teoria de conteúdo, centrada nas necessidades inatas.",
+     "a motivação é a soma dos fatores, de modo que um valor alto compensa outro nulo.",
+     "propõe cinco níveis hierárquicos de necessidades.",
+     "a motivação resulta do produto entre expectativa, instrumentalidade e valência.",
+     "considera que todas as pessoas valorizam igualmente as mesmas recompensas."
+    ],
+    "c": 3,
+    "notas": [
+     "É uma teoria de processo.",
+     "O modelo é multiplicativo: um fator nulo zera a motivação.",
+     "Cinco níveis é a pirâmide de Maslow.",
+     "Correta: M = E × I × V.",
+     "A valência varia de pessoa para pessoa."
+    ],
+    "com": "Por ser um produto, basta um componente perto de zero para a motivação cair, mesmo com os outros altos."
+   },
+   {
+    "id": "vroom-4",
+    "tipo": "Situação",
+    "trecho": "Para premiar o cumprimento das metas, o setor passou a oferecer um troféu de mesa. A equipe sabe que consegue atingir as metas e confia que o troféu será entregue, mas não dá importância a esse tipo de prêmio.",
+    "en": "Segundo Vroom, o componente da motivação que está baixo é a:",
+    "alts": [
+     "expectativa.",
+     "instrumentalidade.",
+     "valência.",
+     "equidade.",
+     "persistência."
+    ],
+    "c": 2,
+    "notas": [
+     "A equipe acredita que consegue atingir as metas: a expectativa está alta.",
+     "A equipe confia que o prêmio será entregue: a instrumentalidade está alta.",
+     "Correta: valência é o valor dado à recompensa, e o troféu não é valorizado.",
+     "Equidade é conceito da teoria de Adams.",
+     "Persistência é um elemento da motivação, não um componente da teoria de Vroom."
+    ],
+    "com": "Motivação = expectativa × instrumentalidade × valência. Se a recompensa não tem valor para a pessoa, a motivação cai, mesmo com os outros fatores altos."
+   },
+   {
+    "id": "vroom-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a teoria da expectância.",
+    "itens": [
+     "Expectativa é a crença de que o esforço levará ao desempenho.",
+     "Instrumentalidade é a crença de que o desempenho levará à recompensa.",
+     "Valência é o valor que a pessoa atribui à recompensa.",
+     "Para Vroom, a motivação depende das percepções de cada pessoa sobre a relação entre esforço, desempenho e recompensa."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2 e 4, apenas.",
+     "1, 2 e 3, apenas.",
+     "2, 3 e 4, apenas.",
+     "1 e 4, apenas.",
+     "1, 2, 3 e 4."
+    ],
+    "c": 4,
+    "notas": [
+     "Faltaram a 1 e a 3, que também estão corretas.",
+     "Faltou a 4, que também está correta.",
+     "Faltou a 1, que também está correta.",
+     "Faltaram a 2 e a 3, que também estão corretas.",
+     "Correta: as quatro afirmativas estão corretas."
+    ],
+    "com": "1) Certo: esforço → desempenho. 2) Certo: desempenho → recompensa. 3) Certo: valor atribuído à recompensa. 4) Certo: a teoria é baseada nas percepções individuais."
+   }
+  ]
+ },
+ {
+  "id": "adams",
+  "titulo": "Equidade de Adams",
+  "exp": "<p>J. Stacy Adams propôs que as pessoas <b>comparam</b> o que dão e o que recebem com o que outras pessoas (o <b>referencial</b>) dão e recebem:</p><p><b>meus resultados ÷ minhas contribuições</b> comparado com <b>resultados do outro ÷ contribuições do outro</b></p><ul><li><b>Contribuições</b> (entradas): esforço, tempo, experiência, formação.</li><li><b>Resultados</b> (saídas): salário, reconhecimento, promoções, benefícios.</li></ul><p>Se as razões forem iguais, há <b>equidade</b>. Se a pessoa se sentir em desvantagem, ou em vantagem, percebe <b>inequidade</b> e tende a agir para reduzi-la: diminuir o esforço, pedir aumento, distorcer a percepção, trocar o referencial ou até sair da organização.</p>",
+  "con": [
+   "equidade",
+   "inequidade",
+   "contribuições",
+   "resultados",
+   "referencial",
+   "comparação social"
+  ],
+  "ex": [
+   [
+    "Ganhar o mesmo que um colega que trabalha bem menos.",
+    "inequidade percebida"
+   ],
+   [
+    "Reduzir o esforço depois de perceber a diferença.",
+    "reação à inequidade"
+   ],
+   [
+    "Comparar-se com servidores de outro órgão.",
+    "escolha do referencial"
+   ]
+  ],
+  "at": "O que importa é a percepção da pessoa, e não a justiça objetiva. E a comparação é sempre com um referencial.",
+  "qs": [
+   {
+    "id": "adams",
+    "tipo": "Situação",
+    "trecho": "Um técnico descobre que um colega, com a mesma função e menos tempo de casa, recebe uma gratificação maior. A partir daí, ele passa a se esforçar menos.",
+    "en": "A teoria que melhor explica o comportamento do técnico é a:",
+    "alts": [
+     "hierarquia das necessidades, de Maslow.",
+     "teoria do reforço, de Skinner.",
+     "teoria da equidade, de Adams.",
+     "teoria dos dois fatores, de Herzberg.",
+     "teoria do estabelecimento de metas, de Locke."
+    ],
+    "c": 2,
+    "notas": [
+     "Não há progressão de necessidades no caso.",
+     "O caso não trata de consequências de um comportamento.",
+     "Correta: ele se compara com o colega, percebe inequidade e reduz o esforço.",
+     "O foco é a comparação com o colega, não a presença de fatores higiênicos.",
+     "Não há definição de metas no caso."
+    ],
+    "com": "Comparação com um referencial, percepção de injustiça e ajuste do próprio esforço são a essência da teoria da equidade."
+   },
+   {
+    "id": "adams-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo a teoria da equidade, é correto afirmar que",
+    "alts": [
+     "a pessoa compara a razão entre seus resultados e contribuições com a de um referencial.",
+     "a motivação depende apenas do valor absoluto do salário.",
+     "a percepção de inequidade só ocorre quando a pessoa recebe menos que os colegas.",
+     "a pessoa compara apenas o salário atual com o que recebia antes.",
+     "a justiça objetiva é mais importante do que a percepção individual."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a comparação é entre razões de resultados e contribuições.",
+     "O que importa é a relação com o referencial, não o valor absoluto.",
+     "Também há inequidade quando a pessoa se percebe em vantagem.",
+     "O referencial pode ser um colega, outro grupo ou outra organização.",
+     "A teoria se baseia na percepção individual."
+    ],
+    "com": "Equidade é uma questão de proporção percebida: quanto eu dou e recebo em relação a quanto o outro dá e recebe."
+   },
+   {
+    "id": "adams-3",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Diante de uma inequidade percebida, a pessoa pode, segundo Adams, adotar as seguintes reações, EXCETO:",
+    "alts": [
+     "reduzir o próprio esforço.",
+     "pedir aumento de salário.",
+     "mudar o referencial de comparação.",
+     "distorcer a percepção sobre si mesma ou sobre o outro, passando a avaliar de modo diferente as contribuições de cada um.",
+     "passar a buscar apenas necessidades fisiológicas, como prevê a hierarquia de Maslow."
+    ],
+    "c": 4,
+    "notas": [
+     "Reação prevista: ajustar as contribuições.",
+     "Reação prevista: ajustar os resultados.",
+     "Reação prevista: trocar o referencial.",
+     "Reação prevista: distorcer percepções.",
+     "Correta (é a exceção): isso mistura a teoria de Maslow e não é uma reação prevista por Adams."
+    ],
+    "com": "As reações à inequidade mexem nas contribuições, nos resultados, nas percepções ou no referencial. Sair da organização também é uma possibilidade."
+   },
+   {
+    "id": "adams-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo a teoria da equidade, quando uma pessoa percebe que recebe mais do que um colega que tem contribuições equivalentes, ela tende a:",
+    "alts": [
+     "não reagir, pois só a sub-recompensa gera tensão.",
+     "reduzir o esforço para equilibrar a relação, já que passou a receber mais do que as próprias contribuições justificam.",
+     "aumentar as próprias contribuições ou a qualidade do trabalho para equilibrar a relação.",
+     "abandonar a organização imediatamente.",
+     "deixar de comparar-se com outras pessoas."
+    ],
+    "c": 2,
+    "notas": [
+     "Para Adams, a sobrerrecompensa também gera tensão, ainda que menor.",
+     "Reduzir o esforço aumentaria o desequilíbrio a seu favor.",
+     "Correta: a pessoa tende a se esforçar mais para justificar o que recebe.",
+     "Sair é uma reação possível em casos extremos, não a tendência descrita.",
+     "A comparação social é a base da teoria."
+    ],
+    "com": "A inequidade pode ser por sub-recompensa (recebo menos) ou por sobrerrecompensa (recebo mais). Nesta, a pessoa tende a aumentar suas contribuições."
+   },
+   {
+    "id": "adams-5",
+    "tipo": "Situação",
+    "trecho": "Ao saber que uma colega com as mesmas atribuições e o mesmo tempo de serviço recebe uma gratificação maior, Marta passou a se dedicar menos às tarefas extras do setor.",
+    "en": "Segundo a teoria da equidade, a reação de Marta corresponde a:",
+    "alts": [
+     "alterar as próprias entradas, reduzindo o esforço.",
+     "trocar o referencial de comparação.",
+     "alterar a percepção sobre a colega.",
+     "abandonar o campo, pedindo transferência para outro setor da organização.",
+     "buscar uma meta mais desafiadora."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: reduzir a dedicação é alterar as entradas (contribuições).",
+     "Marta continua se comparando com a mesma colega.",
+     "Ela não passou a ver a colega de outro modo.",
+     "Ela não pediu transferência nem deixou o setor.",
+     "Metas desafiadoras são tema da teoria de Locke."
+    ],
+    "com": "Diante da inequidade, a pessoa pode alterar entradas ou resultados, distorcer percepções, trocar o referencial ou abandonar o campo."
+   }
+  ]
+ },
+ {
+  "id": "locke",
+  "titulo": "Metas de Locke",
+  "exp": "<p>Edwin Locke mostrou que <b>metas</b> são uma fonte importante de motivação. Segundo a teoria do estabelecimento de metas:</p><ul><li><b>Metas específicas</b> levam a desempenho melhor que metas vagas, como “faça o seu melhor”.</li><li><b>Metas difíceis, mas aceitas</b>, geram mais desempenho que metas fáceis.</li><li><b>Feedback</b> sobre o progresso melhora os resultados.</li><li>O <b>comprometimento</b> com a meta é essencial, e participar da definição pode aumentar a aceitação.</li></ul><p>Essas ideias inspiram práticas como a administração por objetivos.</p>",
+  "con": [
+   "metas específicas",
+   "metas desafiadoras",
+   "feedback",
+   "comprometimento",
+   "administração por objetivos"
+  ],
+  "ex": [
+   [
+    "“Resolver 30 questões por dia” em vez de “estudar bastante”.",
+    "meta específica"
+   ],
+   [
+    "Meta desafiadora, mas possível.",
+    "meta difícil e aceita"
+   ],
+   [
+    "Relatório semanal de acertos.",
+    "feedback"
+   ]
+  ],
+  "at": "Meta difícil não é meta impossível: ela precisa ser aceita. E metas vagas, como “faça o seu melhor”, motivam menos que metas específicas.",
+  "qs": [
+   {
+    "id": "locke",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo a teoria do estabelecimento de metas, de Locke, tende a gerar melhor desempenho a meta:",
+    "alts": [
+     "vaga, como “faça o seu melhor”.",
+     "fácil, para garantir que todos a atinjam.",
+     "específica e desafiadora, desde que aceita pela pessoa.",
+     "definida sem retorno sobre o progresso.",
+     "impossível de atingir, para estimular o máximo esforço."
+    ],
+    "c": 2,
+    "notas": [
+     "Metas vagas tendem a gerar desempenho menor.",
+     "Metas fáceis geram menos desempenho que as desafiadoras.",
+     "Correta: específica, desafiadora e aceita.",
+     "O feedback sobre o progresso melhora o desempenho.",
+     "Meta impossível tende a não ser aceita e desmotiva."
+    ],
+    "com": "A combinação que mais funciona: meta clara, desafiadora, aceita e acompanhada de feedback."
+   },
+   {
+    "id": "locke-2",
+    "tipo": "Situação",
+    "trecho": "Uma coordenadora trocou a orientação “melhorem o atendimento” por “reduzir o tempo médio de resposta para 48 horas até março”, combinou a meta com a equipe e passou a divulgar o resultado toda semana.",
+    "en": "As medidas adotadas estão mais alinhadas à teoria:",
+    "alts": [
+     "do estabelecimento de metas, de Locke.",
+     "dos dois fatores, de Herzberg, com foco nos fatores higiênicos.",
+     "X, de McGregor.",
+     "da equidade, de Adams.",
+     "ERC, de Alderfer."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: meta específica, combinada com a equipe e com feedback semanal.",
+     "Não há foco em fatores higiênicos ou motivacionais.",
+     "A Teoria X levaria a controle e punição.",
+     "Não há comparação entre colegas.",
+     "Não há foco em grupos de necessidades."
+    ],
+    "com": "Especificar a meta, buscar o comprometimento da equipe e dar retorno sobre o progresso são os pilares da teoria de Locke."
+   },
+   {
+    "id": "locke-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a teoria do estabelecimento de metas.",
+    "itens": [
+     "Metas específicas tendem a produzir desempenho superior ao de metas genéricas.",
+     "Quanto mais fácil a meta, maior o desempenho.",
+     "O comprometimento com a meta influencia seus efeitos.",
+     "O feedback sobre o progresso tende a reduzir o desempenho, por aumentar a pressão."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "4, apenas.",
+     "1, apenas.",
+     "3, apenas.",
+     "1 e 3, apenas.",
+     "2 e 3, apenas."
+    ],
+    "c": 3,
+    "notas": [
+     "A 4 está errada. Faltaram a 1 e a 3, que estão corretas.",
+     "Faltou a 3, que também está correta.",
+     "Faltou a 1, que também está correta.",
+     "Correta: a 1 e a 3 estão corretas; a 2 e a 4, não.",
+     "A 2 está errada. Faltou a 1, que também está correta."
+    ],
+    "com": "1) Certo: metas específicas superam metas genéricas como “faça o seu melhor”. 2) Errado: metas desafiadoras e aceitas geram mais desempenho que as fáceis. 3) Certo: sem comprometimento, a meta perde efeito. 4) Errado: o feedback contribui para o desempenho."
+   },
+   {
+    "id": "locke-4",
+    "tipo": "Situação",
+    "trecho": "Um gestor trocou a orientação “façam o melhor possível” pela meta de concluir 95% dos processos em até dez dias, definida com a equipe e acompanhada por relatórios semanais.",
+    "en": "Segundo Locke, a mudança tende a melhorar o desempenho porque a meta passou a ser:",
+    "alts": [
+     "genérica e flexível, com retorno anual.",
+     "específica, aceita pela equipe e acompanhada de feedback.",
+     "fácil, para garantir que todos a atinjam.",
+     "imposta sem participação da equipe, para gerar pressão e senso de urgência.",
+     "baseada somente em recompensas financeiras."
+    ],
+    "c": 1,
+    "notas": [
+     "A nova meta é o oposto de genérica, e o retorno é semanal.",
+     "Correta: especificidade, aceitação e feedback são elementos centrais da teoria.",
+     "Para Locke, metas desafiadoras rendem mais do que metas fáceis.",
+     "A meta foi definida com a equipe, o que favorece a aceitação.",
+     "A teoria não depende de recompensa financeira."
+    ],
+    "com": "Metas específicas e desafiadoras, aceitas pela pessoa e acompanhadas de feedback, geram mais desempenho do que o vago “faça o seu melhor”."
+   },
+   {
+    "id": "locke-5",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Segundo a teoria do estabelecimento de metas, favorecem o desempenho, EXCETO:",
+    "alts": [
+     "metas específicas.",
+     "metas desafiadoras, mas alcançáveis.",
+     "feedback sobre o progresso.",
+     "comprometimento da pessoa com a meta.",
+     "metas vagas, do tipo “faça o seu melhor”."
+    ],
+    "c": 4,
+    "notas": [
+     "Metas específicas favorecem o desempenho.",
+     "Metas desafiadoras e alcançáveis favorecem o desempenho.",
+     "Feedback favorece o desempenho.",
+     "O comprometimento com a meta favorece o desempenho.",
+     "Correta: metas vagas rendem menos do que metas específicas."
+    ],
+    "com": "Para Locke, a meta clara direciona o esforço. O vago “faça o seu melhor” não diz onde chegar nem permite medir o progresso."
+   }
+  ]
+ },
+ {
+  "id": "skinner",
+  "titulo": "Teoria do reforço (Skinner)",
+  "exp": "<p>Baseada no behaviorismo de B. F. Skinner, essa teoria diz que o comportamento é moldado por suas <b>consequências</b>. Comportamentos seguidos de consequências agradáveis tendem a se repetir.</p><ul><li><b>Reforço positivo</b>: oferecer algo agradável após o comportamento desejado (elogio, prêmio).</li><li><b>Reforço negativo</b>: retirar algo desagradável quando o comportamento desejado ocorre.</li><li><b>Punição</b>: aplicar algo desagradável, ou retirar algo agradável, para reduzir um comportamento.</li><li><b>Extinção</b>: deixar de reforçar um comportamento para que ele desapareça.</li></ul><p>A teoria não trata de necessidades nem de sentimentos internos: foca no <b>comportamento observável</b> e no ambiente.</p>",
+  "con": [
+   "reforço positivo",
+   "reforço negativo",
+   "punição",
+   "extinção",
+   "consequências"
+  ],
+  "ex": [
+   [
+    "Elogiar quem entregou o relatório no prazo.",
+    "reforço positivo"
+   ],
+   [
+    "Liberar do plantão extra quem bateu a meta.",
+    "reforço negativo"
+   ],
+   [
+    "Parar de dar atenção a brincadeiras fora de hora.",
+    "extinção"
+   ]
+  ],
+  "at": "Reforço negativo não é punição! Os dois reforços, positivo e negativo, aumentam o comportamento; punição e extinção reduzem.",
+  "qs": [
+   {
+    "id": "skinner",
+    "tipo": "Situação",
+    "trecho": "Os servidores que zeram a fila de processos até quinta-feira ficam dispensados do plantão de sexta, uma tarefa que todos consideram cansativa.",
+    "en": "Segundo a teoria do reforço, a dispensa do plantão é um exemplo de:",
+    "alts": [
+     "reforço positivo.",
+     "reforço negativo.",
+     "punição.",
+     "extinção.",
+     "fator higiênico."
+    ],
+    "c": 1,
+    "notas": [
+     "Reforço positivo acrescentaria algo agradável.",
+     "Correta: retira-se algo desagradável (o plantão) para aumentar o comportamento desejado.",
+     "A punição busca reduzir um comportamento.",
+     "Extinção é deixar de reforçar um comportamento.",
+     "Fator higiênico é conceito de Herzberg."
+    ],
+    "com": "Reforço negativo aumenta o comportamento pela retirada de algo desagradável. Não confunda com punição."
+   },
+   {
+    "id": "skinner-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a teoria do reforço, é correto afirmar que",
+    "alts": [
+     "o reforço negativo é uma forma de punição, pois reduz o comportamento.",
+     "a extinção consiste em premiar o comportamento desejado.",
+     "o comportamento é influenciado por suas consequências.",
+     "a teoria se baseia em necessidades internas, como a autorrealização.",
+     "a punição aumenta a frequência do comportamento punido."
+    ],
+    "c": 2,
+    "notas": [
+     "O reforço negativo aumenta o comportamento.",
+     "Extinção é deixar de reforçar.",
+     "Correta: é a ideia central da teoria.",
+     "A teoria foca no comportamento observável, não em necessidades internas.",
+     "A punição busca reduzir o comportamento."
+    ],
+    "com": "Consequências agradáveis tendem a manter um comportamento; consequências desagradáveis, ou a falta de reforço, tendem a reduzi-lo."
+   },
+   {
+    "id": "skinner-3",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe as situações às técnicas da teoria do reforço.",
+    "itens": [
+     "Elogio público a quem cumpriu o prazo.",
+     "Advertência por atraso recorrente.",
+     "Deixar de comentar brincadeiras inadequadas para que elas cessem."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – reforço positivo; 2 – punição; 3 – extinção.",
+     "1 – reforço negativo; 2 – punição; 3 – extinção.",
+     "1 – reforço positivo; 2 – extinção; 3 – punição.",
+     "1 – punição; 2 – reforço negativo; 3 – extinção.",
+     "1 – reforço positivo; 2 – reforço negativo; 3 – punição."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: elogio é reforço positivo, advertência é punição e ignorar é extinção.",
+     "O elogio acrescenta algo agradável: é reforço positivo.",
+     "A advertência é punição, e deixar de dar atenção é extinção.",
+     "O elogio não é punição.",
+     "A advertência é punição, e deixar de dar atenção é extinção."
+    ],
+    "com": "Reforço positivo: acrescenta algo bom. Punição: aplica algo ruim. Extinção: retira o reforço para o comportamento sumir."
+   },
+   {
+    "id": "skinner-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Na teoria do reforço, a extinção consiste em:",
+    "alts": [
+     "aplicar uma consequência desagradável após o comportamento.",
+     "retirar algo desagradável para aumentar um comportamento.",
+     "deixar de reforçar um comportamento para que ele diminua.",
+     "oferecer uma recompensa após o comportamento desejado.",
+     "comparar as recompensas entre colegas."
+    ],
+    "c": 2,
+    "notas": [
+     "Isso é punição.",
+     "Isso é reforço negativo.",
+     "Correta: sem reforço, o comportamento tende a desaparecer.",
+     "Isso é reforço positivo.",
+     "Comparar recompensas é tema da teoria da equidade."
+    ],
+    "com": "Reforço positivo e negativo aumentam um comportamento. Punição e extinção diminuem: a punição aplica algo desagradável, e a extinção retira o reforço."
+   },
+   {
+    "id": "skinner-5",
+    "tipo": "Situação",
+    "trecho": "Para estimular a entrega de relatórios no prazo, a chefia passou a elogiar, na reunião semanal, os servidores que cumpriram as datas combinadas.",
+    "en": "Segundo a teoria do reforço, a conduta da chefia é um exemplo de:",
+    "alts": [
+     "reforço negativo, pois o elogio é feito em público.",
+     "reforço positivo.",
+     "punição.",
+     "extinção.",
+     "inequidade."
+    ],
+    "c": 1,
+    "notas": [
+     "Reforço negativo retira algo desagradável; aqui algo agradável é acrescentado.",
+     "Correta: o elogio é uma consequência agradável que aumenta o comportamento desejado.",
+     "Punição aplica algo desagradável para diminuir um comportamento.",
+     "Extinção é deixar de reforçar um comportamento.",
+     "Inequidade é conceito da teoria de Adams."
+    ],
+    "com": "Reforço positivo: acrescentar uma consequência agradável (elogio, reconhecimento) logo após o comportamento que se quer repetir."
+   }
+  ]
+ }
 ];
 
 const CFG = {"id": "motivacao", "name": "Motivação", "key": "motivacao-fade-v1", "h1": "Teorias da motivação", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": {"src": "motivacao-intro.mp4", "poster": "motivacao-intro.jpg", "label": "Vídeo: teorias da motivação, em 4 minutos", "cap": "As principais teorias da motivação, em 4 minutos. Vídeo com narração."}, "about": "São 50 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Motivação faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
@@ -940,7 +2064,8 @@ Q.forEach(q => {
   q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
 });
 
-let st = { ans:{}, prova:null, provas:0, ord:{}, red:{} };
+const MIG = 'afirm-2026-12';
+let st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG };
 const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'', retry:new Set(), ganho:{} };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
 try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
@@ -958,21 +2083,24 @@ function novaOrdem(q, antiga){
 function ordem(q){ if (!okPerm(st.ord[q.id], q.alts.length)) { st.ord[q.id] = novaOrdem(q); save(); } return st.ord[q.id]; }
 
 function normalize(s){
+  /* em 23/12/2026 as questões de afirmativas ganharam novas alternativas: respostas antigas delas são descartadas uma vez */
+  const velha = s.mig !== MIG;
+  const reset = k => velha && QI[k] && QI[k].tipo === 'Afirmativas';
   const ans = {};
-  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k]) && !reset(k)) ans[k] = s.ans[k];
   let p = s.prova || null;
   if (p && Array.isArray(p.order)) {
     if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id);
     p.order = p.order.filter(id => QI[id]);
-    if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+    if (!p.order.length) p = null; else { p.resp = p.resp || {}; for (const k in p.resp) if (reset(k)) delete p.resp[k]; p.i = Math.min(p.i || 0, p.order.length - 1); }
   } else p = null;
   const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
   const ord = {};
-  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length)) ord[k] = s.ord[k];
-  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length)) po[k] = p.ord[k]; p.ord = po; }
+  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length) && !reset(k)) ord[k] = s.ord[k];
+  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length) && !reset(k)) po[k] = p.ord[k]; p.ord = po; }
   const red = {};
   for (const k in (s.red || {})) { const v = s.red[k]; if (v && typeof v === 'object') red[k] = { txt:String(v.txt || ''), chk:(v.chk && typeof v.chk === 'object') ? v.chk : {}, nota:Number.isInteger(v.nota) ? v.nota : null, em:v.em || null }; }
-  return { ans, prova:p, provas, ord, red };
+  return { ans, prova:p, provas, ord, red, mig:MIG };
 }
 
 const stats = () => {
@@ -1042,7 +2170,7 @@ $('#aside').addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
   if (f) { e.preventDefault(); ui.status = f.dataset.f; ui.topic = 'all'; if (location.hash.length > 1) location.hash = ''; else home(); return; }
   if (e.target.closest('#reset')) { $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="pill" id="rsYes">Apagar</button><button type="button" class="opill" id="rsNo">Cancelar</button></div>'; return; }
-  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0 }; ui.open.clear(); save(); route(); return; }
+  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG }; ui.open.clear(); save(); route(); return; }
   if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
 });
 

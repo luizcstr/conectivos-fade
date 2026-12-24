@@ -508,347 +508,1478 @@ const JOGO = (() => {
 })();
 
 const T = [
-{ id:'lid-conceitos', titulo:'Liderança e poder',
-  exp:'<p>Liderança é a <b>capacidade de influenciar</b> pessoas para que alcancem objetivos. Ela não depende do cargo: há chefes que não lideram e líderes sem cargo formal, a chamada <b>liderança informal</b>.</p><p>John French e Bertram Raven identificaram cinco <b>bases de poder</b>:</p><ul><li><b>Legítimo</b>: vem do cargo ou da posição na hierarquia.</li><li><b>De recompensa</b>: capacidade de conceder benefícios.</li><li><b>Coercitivo</b>: capacidade de punir.</li><li><b>De competência</b> (ou de perícia): vem do conhecimento técnico.</li><li><b>De referência</b>: vem da admiração e da identificação com a pessoa.</li></ul><p>Os três primeiros são <b>poderes formais</b>, ligados à posição; competência e referência são <b>poderes pessoais</b>.</p>',
-  con:['influência','liderança formal','liderança informal','poder legítimo','coercitivo','de recompensa','de competência','de referência'],
-  ex:[['O colega mais experiente, que todos consultam.','poder de competência'],['Chefe que pode conceder folgas.','poder de recompensa'],['Servidor admirado que inspira a equipe.','poder de referência']],
-  at:'Autoridade (poder legítimo) vem do cargo; liderança vem da influência. A banca gosta de cobrar que a liderança pode existir sem cargo formal.',
-  qs:[
-  { id:'lid-conceitos', tipo:'Situação', trecho:'Em um setor, todos procuram João para resolver problemas no sistema, pois ele é quem mais domina o assunto, embora não ocupe cargo de chefia.',
-    en:'Segundo French e Raven, a influência de João se baseia no poder:',
-    alts:['legítimo.','coercitivo.','de recompensa.','de competência.','de posição.'], c:3,
-    notas:['Poder legítimo vem do cargo, e João não tem cargo de chefia.','João não tem capacidade de punir.','João não concede benefícios.','Correta: a influência vem do conhecimento técnico.','“Poder de posição” se refere ao cargo, que João não ocupa.'],
-    com:'Conhecimento técnico gera poder de competência (ou de perícia), um poder pessoal que independe do cargo.' },
-  { id:'lid-conceitos-2', tipo:'Conceito', trecho:null,
-    en:'Sobre liderança e poder, é correto afirmar que',
-    alts:['só exerce liderança quem ocupa cargo formal de chefia.','o poder de referência decorre da admiração e da identificação dos liderados com o líder.','o poder coercitivo se baseia no conhecimento técnico.','poder legítimo e poder de competência são sinônimos.','liderança e autoridade formal são exatamente o mesmo conceito.'], c:1,
-    notas:['Existe liderança informal, sem cargo.','Correta: é a definição de poder de referência.','O coercitivo se baseia na capacidade de punir.','O legítimo vem do cargo; o de competência, do conhecimento.','A autoridade vem do cargo; a liderança, da influência.'],
-    com:'Poderes de posição: legítimo, de recompensa e coercitivo. Poderes pessoais: de competência e de referência.' },
-  { id:'lid-conceitos-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações sobre liderança e bases de poder.',
-    itens:['Os poderes legítimo, de recompensa e coercitivo estão ligados à posição.','O poder de competência decorre exclusivamente do cargo ocupado.','A liderança pode ser exercida por quem não ocupa cargo de chefia.','O poder de recompensa consiste na capacidade de conceder benefícios.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1, 3 e 4.','1 e 2.','2 e 3.','2 e 4.','1, 2 e 3.'], c:0,
-    notas:['Correta: só a afirmação 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada.','A 2 está errada, e falta a 4.'],
-    com:'1) Certo. 2) Errado: o poder de competência vem do conhecimento, não do cargo. 3) Certo: é a liderança informal. 4) Certo.' },
-  { id:"lid-conceitos-4", tipo:"Associação", trecho:null,
-    en:"Associe as situações às bases de poder descritas por French e Raven.",
-    itens:["A equipe segue a coordenadora porque a admira e se identifica com ela.","O diretor define a escala de férias porque essa é uma atribuição do seu cargo.","A chefia aplica advertência formal a quem descumpre as normas do setor."],
-    fecho:"A associação correta é:",
-    alts:["1 – legítimo; 2 – referência; 3 – coercitivo.","1 – referência; 2 – legítimo; 3 – coercitivo.","1 – referência; 2 – coercitivo; 3 – legítimo.","1 – competência; 2 – legítimo; 3 – recompensa.","1 – recompensa; 2 – legítimo; 3 – coercitivo."], c:1,
-    notas:["Admiração é poder de referência, e a atribuição do cargo é poder legítimo.","Correta: admiração = referência; atribuição do cargo = legítimo; advertência = coercitivo.","A atribuição do cargo é poder legítimo, e a advertência é coercitivo.","Admiração não é competência, e advertência não é recompensa.","Admiração não é recompensa."],
-    com:"Referência vem da admiração; legítimo vem do cargo; coercitivo vem da capacidade de punir; recompensa, de conceder benefícios; competência, do conhecimento." },
-  { id:"lid-conceitos-5", tipo:"Situação", trecho:"A diretora passou a autorizar horas de capacitação e a indicar para gratificações os servidores que cumprem as metas. Desde então, a equipe segue suas orientações com mais empenho.",
-    en:"Segundo French e Raven, a influência da diretora se apoia principalmente no poder:",
-    alts:["de competência.","de referência.","coercitivo.","de recompensa.","informal."], c:3,
-    notas:["A situação não fala do conhecimento técnico da diretora.","A situação não fala de admiração ou identificação.","Não há ameaça de punição.","Correta: ela influencia por meio da concessão de benefícios.","“Informal” não é uma das cinco bases de poder."],
-    com:"As cinco bases de French e Raven: legítimo, de recompensa, coercitivo, de competência (ou perito) e de referência." } ] },
-
-{ id:'tracos', titulo:'Teoria dos traços',
-  exp:'<p>É a abordagem mais antiga. Parte da ideia de que os líderes <b>nascem com características pessoais</b> que os diferenciam: inteligência, autoconfiança, iniciativa, energia, sociabilidade, entre outras.</p><p>A teoria recebeu críticas porque:</p><ul><li>não há uma lista de traços que funcione em todas as situações;</li><li>ela ignora a <b>situação</b> e os <b>liderados</b>;</li><li>não explica como formar líderes, já que supõe que o líder “nasce pronto”.</li></ul><p>As críticas abriram caminho para as teorias comportamentais, que olham o que o líder <b>faz</b>, e depois para as situacionais.</p>',
-  con:['traços de personalidade','características inatas','“o líder nasce feito”'],
-  ex:[['“Ele tem perfil de líder: é confiante e carismático.”','visão de traços'],['Escolher chefes só pela personalidade.','aplicação da teoria'],['A mesma pessoa lidera bem um setor e mal outro.','limite da teoria']],
-  at:'Traços = quem o líder é. Comportamentais = o que o líder faz. Situacionais = depende do contexto.',
-  qs:[
-  { id:'tracos', tipo:'Conceito', trecho:null,
-    en:'A teoria dos traços de liderança sustenta que',
-    alts:['o estilo ideal de liderança depende da maturidade dos liderados.','o líder deve escolher entre os estilos autocrático, democrático e liberal.','a eficácia do líder depende da favorabilidade da situação.','os líderes possuem características pessoais, em geral inatas, que os distinguem dos demais.','a liderança se baseia na troca de recompensas por desempenho.'], c:3,
-    notas:['Essa é a ideia da liderança situacional, de Hersey e Blanchard.','Esses estilos são dos estudos de Lewin.','Favorabilidade da situação é conceito de Fiedler.','Correta: a teoria dos traços busca características que diferenciam os líderes.','Essa é a liderança transacional.'],
-    com:'A teoria dos traços olha para “quem o líder é”: características de personalidade, muitas vezes vistas como inatas.' },
-  { id:'tracos-2', tipo:'Conceito', trecho:null,
-    en:'É uma crítica comumente feita à teoria dos traços:',
-    alts:['considerar demais a situação e os liderados.','defender que qualquer pessoa pode ser treinada para liderar.','desconsiderar a influência da situação na eficácia do líder.','focar apenas no comportamento observável do líder.','propor uma grade com cinco estilos de liderança.'], c:2,
-    notas:['É o contrário: a teoria ignora a situação e os liderados.','A teoria supõe que o líder nasce pronto, e não que pode ser formado.','Correta: ela não considera que o contexto muda a eficácia do líder.','O foco no comportamento é das teorias comportamentais.','A grade com estilos é o grid gerencial.'],
-    com:'O mesmo líder pode ir bem em uma situação e mal em outra. É por isso que vieram as abordagens comportamentais e situacionais.' },
-  { id:'tracos-3', tipo:'Associação', trecho:null,
-    en:'Assinale a alternativa que associa corretamente a abordagem de liderança ao seu foco principal.',
-    alts:['Traços: o que o líder faz; comportamental: quem o líder é.','Traços: quem o líder é; comportamental: o que o líder faz; situacional: o contexto.','Situacional: características inatas do líder.','Comportamental: maturidade dos liderados.','Traços: troca de recompensas entre líder e liderado.'], c:1,
-    notas:['A ordem está invertida.','Correta: é a evolução clássica das abordagens.','Características inatas são o foco da teoria dos traços.','Maturidade dos liderados é tema da liderança situacional.','Troca de recompensas é a liderança transacional.'],
-    com:'Traços → comportamentais → situacionais (contingenciais): essa é a sequência histórica mais cobrada.' },
-  { id:"tracos-4", tipo:"Situação", trecho:"Para escolher coordenadores, um órgão passou a buscar apenas pessoas autoconfiantes, carismáticas e com boa oratória, por entender que essas qualidades bastam para liderar em qualquer contexto.",
-    en:"Esse critério de escolha está alinhado à:",
-    alts:["liderança situacional, de Hersey e Blanchard.","teoria dos traços.","teoria do caminho-meta.","abordagem contingencial de Fiedler.","teoria comportamental de Ohio."], c:1,
-    notas:["A liderança situacional ajusta o estilo à maturidade da equipe.","Correta: a ideia de que certas características pessoais bastam para liderar é a base da teoria dos traços.","O caminho-meta trata de como o líder esclarece metas e remove obstáculos.","Fiedler considera a combinação entre estilo e situação.","Ohio estuda comportamentos do líder, não características inatas."],
-    com:"A teoria dos traços procura características pessoais que distinguiriam os líderes. A crítica principal é que ela desconsidera a situação." },
-  { id:"tracos-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a evolução das teorias de liderança.",
-    itens:["A teoria dos traços parte da ideia de que o líder nasce com características especiais.","Uma limitação apontada na teoria dos traços é desconsiderar a influência da situação.","Para a teoria dos traços, o estilo do líder deve mudar conforme a maturidade da equipe.","As teorias comportamentais deslocaram o foco do que o líder é para o que o líder faz."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","1, 2 e 4.","2 e 3.","2, 3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 3 está errada.","Correta: só a afirmação 3 está errada.","A 3 está errada.","A 3 está errada.","A 3 está errada: ajustar o estilo à maturidade é ideia de Hersey e Blanchard."],
-    com:"1) Certo. 2) Certo. 3) Errado: é a liderança situacional que ajusta o estilo à maturidade. 4) Certo: as comportamentais observam o que o líder faz." } ] },
-
-{ id:'estilos', titulo:'Autocrático, democrático e liberal',
-  exp:'<p>Os estudos de Kurt Lewin, com White e Lippitt, descreveram três estilos de liderança:</p><ul><li><b>Autocrático</b>: o líder decide sozinho, define tarefas e métodos e fiscaliza. Tende a gerar volume de produção com o líder presente, mas também tensão e dependência.</li><li><b>Democrático</b> (participativo): o grupo debate e decide com a orientação do líder. Tende a gerar comprometimento e trabalho de boa qualidade.</li><li><b>Liberal</b> (<i>laissez-faire</i>): o líder participa pouco e o grupo tem total liberdade. Tende a gerar desorganização e baixa produtividade.</li></ul><p>Na prática, um líder pode usar os três estilos, conforme a tarefa, a situação e as pessoas.</p>',
-  con:['autocrático','democrático','liberal','laissez-faire','participação'],
-  ex:[['“Eu decidi a escala, e vocês cumprem.”','autocrático'],['Reunião para a equipe escolher o fluxo de trabalho.','democrático'],['“Façam como acharem melhor.”','liberal']],
-  at:'Liberal não é o mesmo que democrático: no liberal, o líder praticamente não participa das decisões. Em emergências, o estilo autocrático pode ser o mais adequado.',
-  qs:[
-  { id:'estilos', tipo:'Situação', trecho:'Diante de uma mudança no fluxo de atendimento, o chefe reuniu a equipe, apresentou as opções, ouviu sugestões e conduziu a decisão em conjunto.',
-    en:'O estilo de liderança adotado foi o:',
-    alts:['autocrático.','liberal.','democrático.','laissez-faire.','coercitivo.'], c:2,
-    notas:['No autocrático, o chefe decidiria sozinho.','No liberal, o chefe deixaria o grupo decidir sem participar.','Correta: o grupo participa da decisão com a orientação do líder.','Laissez-faire é o mesmo que liberal.','“Coercitivo” é uma base de poder, não um dos três estilos.'],
-    com:'Ouvir a equipe e decidir junto, com o líder conduzindo o processo, é a marca do estilo democrático.' },
-  { id:'estilos-2', tipo:'Conceito', trecho:null,
-    en:'Sobre a liderança liberal (laissez-faire), é correto afirmar que',
-    alts:['o líder centraliza as decisões e fiscaliza de perto.','o grupo debate e decide com a orientação ativa do líder.','foi o estilo que, nos estudos de Lewin, gerou o melhor desempenho.','o líder participa minimamente, e o grupo tem total liberdade para decidir.','é sinônimo de liderança democrática.'], c:3,
-    notas:['Isso descreve o estilo autocrático.','Isso descreve o estilo democrático.','O liberal teve os piores resultados nos estudos.','Correta: é a definição do estilo liberal.','No democrático, o líder orienta ativamente.'],
-    com:'No estilo liberal, a liberdade é total e a participação do líder é mínima. Isso costuma gerar desorganização.' },
-  { id:'estilos-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações sobre os estilos de liderança.',
-    itens:['No estilo autocrático, o líder fixa as diretrizes sem participação do grupo.','No estilo democrático, as decisões são debatidas pelo grupo.','O estilo liberal é sempre o mais indicado, por estimular a autonomia.','Um mesmo líder pode usar estilos diferentes conforme a situação.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1 e 3.','2 e 3.','3 e 4.','1, 3 e 4.','1, 2 e 4.'], c:4,
-    notas:['A 3 está errada, e faltam a 2 e a 4.','A 3 está errada.','A 3 está errada.','A 3 está errada, e falta a 2.','Correta: só a afirmação 3 está errada.'],
-    com:'1) Certo. 2) Certo. 3) Errado: nenhum estilo é sempre o melhor, e o liberal teve os piores resultados nos estudos. 4) Certo.' },
-  { id:"estilos-4", tipo:"Situação", trecho:"Ao receber um novo projeto, o chefe definiu sozinho as tarefas, a ordem de execução e os responsáveis, e passou a acompanhar de perto cada entrega.",
-    en:"O estilo de liderança adotado foi o:",
-    alts:["democrático.","liberal.","autocrático.","laissez-faire.","situacional."], c:2,
-    notas:["No democrático, o grupo debate e participa das decisões.","No liberal, o grupo decide quase tudo sozinho.","Correta: o líder decide sozinho e fiscaliza.","Laissez-faire é outro nome do estilo liberal.","Situacional não é um dos três estilos estudados por Lewin."],
-    com:"Nos estudos de Lewin: autocrático (o líder decide e fiscaliza), democrático (o grupo decide com orientação) e liberal (liberdade total do grupo)." },
-  { id:"estilos-5", tipo:"Conceito", trecho:null,
-    en:"Nos estudos de Lewin, o estilo democrático caracteriza-se por:",
-    alts:["decisões centralizadas no líder, sem participação do grupo.","liberdade total do grupo, com mínima participação do líder.","debate das diretrizes pelo grupo, com estímulo e orientação do líder.","ênfase exclusiva na produção, sem atenção às pessoas.","troca de recompensas por desempenho."], c:2,
-    notas:["Isso descreve o estilo autocrático.","Isso descreve o estilo liberal.","Correta: o grupo participa e o líder orienta e estimula.","Isso se aproxima do estilo 9.1 do grid gerencial.","Isso descreve a liderança transacional."],
-    com:"No democrático, as diretrizes são debatidas pelo grupo, que divide tarefas e escolhe parceiros com a orientação do líder." } ] },
-
-{ id:'ohio', titulo:'Estudos de Ohio e Michigan',
-  exp:'<p>As teorias comportamentais procuraram identificar o que os líderes eficazes <b>fazem</b>. Dois estudos se destacaram:</p><ul><li><b>Universidade Estadual de Ohio</b>: duas dimensões independentes. <b>Estrutura de iniciação</b>: definir tarefas, papéis e prazos. <b>Consideração</b>: confiança, respeito e atenção aos sentimentos da equipe. Um líder pode ser alto nas duas.</li><li><b>Universidade de Michigan</b>: líderes <b>orientados para a produção</b> (ênfase na tarefa) e <b>orientados para as pessoas</b> (ênfase nas relações). Os resultados favoreceram os orientados para as pessoas.</li></ul><p>Essas duas dimensões, tarefa e pessoas, inspiraram o grid gerencial de Blake e Mouton.</p>',
-  con:['estrutura de iniciação','consideração','orientação para a produção','orientação para as pessoas','teorias comportamentais'],
-  ex:[['Define prazos e distribui tarefas com clareza.','estrutura de iniciação'],['Ouve a equipe e se preocupa com o bem-estar.','consideração'],['Foco total em metas e produção.','orientado para a produção']],
-  at:'Em Ohio, as dimensões são independentes: o líder pode ser alto ou baixo em cada uma. Michigan comparou duas orientações e associou melhores resultados à orientação para as pessoas.',
-  qs:[
-  { id:'ohio', tipo:'Conceito', trecho:null,
-    en:'Nos estudos da Universidade Estadual de Ohio, as duas dimensões do comportamento do líder foram denominadas:',
-    alts:['realização e afiliação.','estrutura de iniciação e consideração.','tarefa e maturidade.','transação e transformação.','autocracia e democracia.'], c:1,
-    notas:['Realização e afiliação são necessidades de McClelland.','Correta: são as dimensões de Ohio.','Maturidade é tema da liderança situacional.','Transacional e transformacional são abordagens mais recentes.','Autocracia e democracia vêm dos estudos de Lewin.'],
-    com:'Estrutura de iniciação = foco na tarefa. Consideração = foco nas relações. As duas são independentes.' },
-  { id:'ohio-2', tipo:'Situação', trecho:'A coordenadora define com clareza as tarefas e os prazos de cada servidor e, ao mesmo tempo, demonstra confiança, respeito e atenção ao bem-estar da equipe.',
-    en:'Segundo os estudos de Ohio, essa coordenadora apresenta:',
-    alts:['alta estrutura de iniciação e baixa consideração.','baixa estrutura de iniciação e alta consideração.','alta estrutura de iniciação e alta consideração.','baixa estrutura de iniciação e baixa consideração.','estilo liberal.'], c:2,
-    notas:['Ela também demonstra alta consideração.','Ela também define tarefas e prazos com clareza.','Correta: ela é alta nas duas dimensões.','Ela é alta nas duas dimensões.','Ela participa ativamente, o oposto do estilo liberal.'],
-    com:'Como as dimensões são independentes, um líder pode ser alto nas duas ao mesmo tempo, que é o caso da coordenadora.' },
-  { id:'ohio-3', tipo:'Conceito', trecho:null,
-    en:'Sobre os estudos da Universidade de Michigan, é correto afirmar que',
-    alts:['identificaram líderes orientados para a produção e líderes orientados para as pessoas.','concluíram que a liderança depende apenas de traços inatos.','propuseram cinco estilos dispostos em uma grade 9 × 9.','relacionaram o estilo à maturidade dos liderados.','defendem que o líder deve se basear em recompensas e punições.'], c:0,
-    notas:['Correta: são as duas orientações descritas em Michigan.','É um estudo comportamental, não de traços.','A grade 9 × 9 é o grid de Blake e Mouton.','Maturidade é tema de Hersey e Blanchard.','Recompensas por desempenho lembram a liderança transacional.'],
-    com:'Michigan comparou a orientação para a produção com a orientação para as pessoas e encontrou melhores resultados nesta última.' },
-  { id:"ohio-4", tipo:"Conceito", trecho:null,
-    en:"Nos estudos de Ohio, a dimensão “consideração” refere-se:",
-    alts:["à definição de papéis, metas e procedimentos da equipe.","ao grau em que o líder constrói relações de confiança e respeito e se atenta às necessidades dos liderados.","à capacidade de punir comportamentos indesejados.","à orientação para a produção, como nos estudos de Michigan.","ao poder da posição ocupada pelo líder."], c:1,
-    notas:["Isso é estrutura de iniciação.","Correta: consideração é a dimensão voltada às pessoas.","Punir é poder coercitivo, não uma dimensão de Ohio.","Orientação para a produção corresponde à tarefa, não à consideração.","Poder da posição é variável do modelo de Fiedler."],
-    com:"Ohio identificou duas dimensões independentes: estrutura de iniciação (tarefa) e consideração (pessoas). O líder pode ser alto nas duas." },
-  { id:"ohio-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre os estudos de Ohio e de Michigan.",
-    itens:["Em Ohio, um líder pode ser alto em estrutura de iniciação e em consideração ao mesmo tempo.","Em Michigan, foram identificados líderes orientados para a produção e líderes orientados para os empregados.","Os estudos de Michigan associaram os líderes orientados para os empregados a maior produtividade e satisfação.","Ohio e Michigan são exemplos de teorias situacionais."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 4.","2 e 4.","1, 2 e 3.","1, 3 e 4.","1, 2, 3 e 4."], c:2,
-    notas:["A 4 está errada, e faltam a 2 e a 3.","A 4 está errada.","Correta: só a afirmação 4 está errada.","A 4 está errada.","A 4 está errada: Ohio e Michigan são teorias comportamentais."],
-    com:"1) Certo. 2) Certo. 3) Certo. 4) Errado: os estudos de Ohio e Michigan são comportamentais, pois observam o que o líder faz." } ] },
-
-{ id:'grid', titulo:'Grid gerencial (Blake e Mouton)',
-  exp:'<p>Robert Blake e Jane Mouton cruzaram duas dimensões em uma grade de 9 × 9: <b>preocupação com a produção</b> (eixo horizontal) e <b>preocupação com as pessoas</b> (eixo vertical). Cinco estilos se destacam:</p><ul><li><b>1.1 – Empobrecido</b>: pouca preocupação com ambos.</li><li><b>9.1 – Tarefa</b> (autoridade-obediência): máxima produção, pouca atenção às pessoas.</li><li><b>1.9 – Clube de campo</b>: máxima atenção às pessoas, pouca à produção.</li><li><b>5.5 – Meio-termo</b>: equilíbrio moderado entre os dois.</li><li><b>9.9 – Equipe</b>: alta preocupação com a produção e com as pessoas, considerado o estilo ideal pelos autores.</li></ul>',
-  con:['preocupação com a produção','preocupação com as pessoas','1.1','9.1','1.9','5.5','9.9'],
-  ex:[['Cobra resultados e ignora o clima da equipe.','9.1'],['Prioriza o bom ambiente, mesmo com atrasos.','1.9'],['Busca resultados altos com a equipe engajada.','9.9']],
-  at:'O primeiro número é a produção e o segundo, as pessoas. 9.1 é tarefa; 1.9 é clube de campo. Inverter os números é a pegadinha mais comum.',
-  qs:[
-  { id:'grid', tipo:'Conceito', trecho:null,
-    en:'No grid gerencial de Blake e Mouton, o estilo 9.9 corresponde à liderança:',
-    alts:['empobrecida.','de clube de campo.','de meio-termo.','orientada apenas para a tarefa.','de equipe, com alta preocupação com a produção e com as pessoas.'], c:4,
-    notas:['Empobrecido é o 1.1.','Clube de campo é o 1.9.','Meio-termo é o 5.5.','Orientado para a tarefa é o 9.1.','Correta: 9.9 é o estilo de equipe, considerado ideal pelos autores.'],
-    com:'Os cinco estilos principais: 1.1 empobrecido, 9.1 tarefa, 1.9 clube de campo, 5.5 meio-termo e 9.9 equipe.' },
-  { id:'grid-2', tipo:'Situação', trecho:'Um gerente se preocupa em manter um clima agradável e evita qualquer conflito, mesmo que isso faça os prazos atrasarem e os resultados caírem.',
-    en:'No grid gerencial, esse estilo corresponde à posição:',
-    alts:['9.1.','1.9.','5.5.','9.9.','1.1.'], c:1,
-    notas:['9.1 é o oposto: muita produção e pouca atenção às pessoas.','Correta: muita preocupação com as pessoas e pouca com a produção.','5.5 é equilíbrio moderado.','9.9 é alto nos dois.','1.1 é baixo nos dois.'],
-    com:'Primeiro número: produção (baixa, 1). Segundo número: pessoas (alta, 9). Resultado: 1.9, o clube de campo.' },
-  { id:'grid-3', tipo:'Conceito', trecho:null,
-    en:'Sobre o grid gerencial, é correto afirmar que',
-    alts:['combina a preocupação com a produção e a preocupação com as pessoas em uma grade 9 × 9.','classifica os liderados conforme sua maturidade.','considera o estilo 5.5 o mais eficaz em qualquer situação.','se baseia nos traços inatos do líder.','descreve o estilo 1.1 como o ideal, por evitar conflitos.'], c:0,
-    notas:['Correta: são as duas dimensões do grid.','Maturidade é tema de Hersey e Blanchard.','Para os autores, o ideal é o 9.9.','O grid é comportamental, não de traços.','O 1.1 é o estilo empobrecido.'],
-    com:'O grid é uma abordagem comportamental que posiciona o estilo do líder em duas dimensões e aponta o 9.9 como ideal.' },
-  { id:"grid-4", tipo:"Associação", trecho:null,
-    en:"Associe os estilos do grid gerencial às descrições.",
-    itens:["Atenção máxima às pessoas e ao clima, com baixa preocupação com a produção.","Esforço mínimo, apenas o suficiente para se manter no cargo.","Foco na produção e na eficiência, com pouca atenção às pessoas."],
-    fecho:"A associação correta é:",
-    alts:["1 – 1.9; 2 – 1.1; 3 – 9.1.","1 – 9.1; 2 – 1.1; 3 – 1.9.","1 – 1.9; 2 – 5.5; 3 – 9.1.","1 – 9.9; 2 – 1.1; 3 – 9.1.","1 – 1.1; 2 – 1.9; 3 – 9.1."], c:0,
-    notas:["Correta: clube de campo (1.9), empobrecido (1.1) e tarefa (9.1).","No grid, o primeiro número é a produção: 9.1 é foco na tarefa.","5.5 é o meio-termo, não o esforço mínimo.","9.9 é alto nas duas dimensões.","1.1 é o esforço mínimo, e 1.9 é o foco nas pessoas."],
-    com:"No grid, o primeiro número é a preocupação com a produção, e o segundo, com as pessoas: 1.1 empobrecido, 9.1 tarefa, 1.9 clube de campo, 5.5 meio-termo, 9.9 equipe." },
-  { id:"grid-5", tipo:"Situação", trecho:"Um coordenador busca equilibrar as metas do setor e a satisfação da equipe, sem se comprometer totalmente com nenhuma das duas, e se dá por satisfeito com resultados razoáveis.",
-    en:"No grid gerencial, esse estilo corresponde ao:",
-    alts:["1.9 (clube de campo).","5.5 (meio-termo).","9.9 (equipe).","9.1 (tarefa).","1.1 (empobrecido)."], c:1,
-    notas:["O 1.9 prioriza as pessoas, com baixa atenção à produção.","Correta: o 5.5 busca um equilíbrio moderado entre produção e pessoas.","O 9.9 é alto nas duas dimensões, não moderado.","O 9.1 prioriza a produção.","O 1.1 tem baixa preocupação com as duas dimensões."],
-    com:"O 5.5 (meio-termo, ou organização) concilia produção e pessoas de forma moderada. Para Blake e Mouton, o ideal é o 9.9." } ] },
-
-{ id:'continuum', titulo:'Continuum de Tannenbaum e Schmidt',
-  exp:'<p>Robert Tannenbaum e Warren Schmidt representaram a liderança como uma <b>linha contínua</b>, o continuum. Em uma ponta está a <b>liderança centrada no chefe</b>, com uso intenso da autoridade; na outra, a <b>liderança centrada nos subordinados</b>, com ampla liberdade.</p><p>Ao longo da linha, o líder vai de “toma a decisão e comunica” até “permite que o grupo decida dentro de limites”. A escolha do ponto depende de <b>três forças</b>:</p><ul><li>forças no <b>gerente</b>: valores, confiança na equipe;</li><li>forças nos <b>subordinados</b>: experiência, interesse, preparo;</li><li>forças na <b>situação</b>: tipo de organização, problema, pressão do tempo.</li></ul>',
-  con:['centrado no chefe','centrado nos subordinados','forças no gerente','forças nos subordinados','forças na situação'],
-  ex:[['“Eu decido e informo a equipe.”','extremo centrado no chefe'],['“Apresento o problema e decidimos juntos.”','ponto intermediário'],['“Vocês decidem dentro destes limites.”','centrado nos subordinados']],
-  at:'Não são apenas três estilos fixos: é uma escala contínua. E a escolha depende de forças no gerente, nos subordinados e na situação.',
-  qs:[
-  { id:'continuum', tipo:'Conceito', trecho:null,
-    en:'O modelo de Tannenbaum e Schmidt representa a liderança como',
-    alts:['uma grade 9 × 9 entre tarefa e pessoas.','um conjunto de traços inatos.','uma troca de recompensas por desempenho.','uma escala de maturidade dos liderados.','um continuum que vai da liderança centrada no chefe à centrada nos subordinados.'], c:4,
-    notas:['Essa é a grade de Blake e Mouton.','Essa é a teoria dos traços.','Essa é a liderança transacional.','Maturidade é tema de Hersey e Blanchard.','Correta: é a ideia central do continuum.'],
-    com:'Quanto mais perto do chefe, maior o uso da autoridade; quanto mais perto dos subordinados, maior a liberdade da equipe.' },
-  { id:'continuum-2', tipo:'Conceito', trecho:null,
-    en:'Segundo Tannenbaum e Schmidt, a escolha do padrão de liderança depende de forças:',
-    alts:['higiênicas e motivacionais.','de existência, relacionamento e crescimento.','de expectativa, instrumentalidade e valência.','no gerente, nos subordinados e na situação.','legítimas, coercitivas e de recompensa.'], c:3,
-    notas:['São fatores de Herzberg.','São necessidades da teoria ERC.','São componentes da teoria de Vroom.','Correta: são as três forças do modelo.','São bases de poder de French e Raven.'],
-    com:'O líder escolhe o ponto do continuum olhando para si mesmo, para a equipe e para o contexto.' },
-  { id:'continuum-3', tipo:'Situação', trecho:'Diante de um problema urgente, uma diretora decide sozinha a solução e apenas comunica a decisão à equipe.',
-    en:'No continuum de Tannenbaum e Schmidt, a conduta da diretora se aproxima da:',
-    alts:['liderança centrada no chefe.','liderança centrada nos subordinados.','liderança liberal.','posição 1.9 do grid gerencial.','liderança transformacional.'], c:0,
-    notas:['Correta: decidir sozinho e comunicar fica no extremo centrado no chefe.','A equipe não participou da decisão.','No estilo liberal, o grupo decidiria.','O 1.9 é o clube de campo, focado em pessoas.','A transformacional envolve inspiração e visão, não aparece no caso.'],
-    com:'A pressão do tempo (força na situação) pode levar o líder para o extremo centrado no chefe.' },
-  { id:"continuum-4", tipo:"Conceito", trecho:null,
-    en:"No continuum de Tannenbaum e Schmidt, no extremo de maior liberdade dos subordinados, o gestor:",
-    alts:["toma a decisão e a comunica.","“vende” a decisão à equipe.","apresenta ideias e responde a perguntas.","apresenta o problema, ouve sugestões e decide.","permite que o grupo decida dentro de limites definidos."], c:4,
-    notas:["Esse é o extremo centrado no chefe.","Vender a decisão ainda é um padrão centrado no chefe.","O chefe ainda decide; apenas explica.","O grupo sugere, mas quem decide é o gestor.","Correta: é o extremo centrado nos subordinados."],
-    com:"O continuum vai do uso máximo da autoridade (o chefe decide e comunica) à máxima liberdade (o grupo decide dentro de limites)." },
-  { id:"continuum-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre o modelo de Tannenbaum e Schmidt.",
-    itens:["A liderança é apresentada como uma escala contínua entre o uso da autoridade e a liberdade dos subordinados.","A escolha do padrão depende de forças no gerente, nos subordinados e na situação.","Quanto mais o gestor usa sua autoridade, menor tende a ser a área de liberdade dos subordinados.","Segundo o modelo, existe um único estilo correto para qualquer situação."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1, 2 e 3.","2 e 4.","1 e 4.","3 e 4.","1, 2, 3 e 4."], c:0,
-    notas:["Correta: só a afirmação 4 está errada.","A 4 está errada.","A 4 está errada.","A 4 está errada.","A 4 está errada: o modelo é situacional."],
-    com:"O continuum é uma abordagem situacional: não há um estilo único, e a escolha depende das forças no gerente, nos subordinados e na situação." } ] },
-
-{ id:'fiedler', titulo:'Modelo contingencial de Fiedler',
-  exp:'<p>Fred Fiedler foi um dos primeiros a defender que <b>não existe um estilo único</b>: a eficácia depende do ajuste entre o estilo do líder e a situação. Para ele, o estilo é <b>relativamente fixo</b> e é medido pelo questionário do <b>colega de trabalho menos preferido</b> (LPC):</p><ul><li>LPC baixo: líder <b>orientado para a tarefa</b>.</li><li>LPC alto: líder <b>orientado para o relacionamento</b>.</li></ul><p>A <b>favorabilidade da situação</b> depende de três fatores: <b>relação líder-membros</b>, <b>estrutura da tarefa</b> e <b>poder da posição</b>. Os líderes orientados para a tarefa vão melhor em situações muito favoráveis ou muito desfavoráveis; os orientados para o relacionamento, em situações intermediárias.</p><p>Como o estilo não muda com facilidade, Fiedler sugere <b>mudar a situação ou trocar o líder</b>.</p>',
-  con:['LPC','orientação para a tarefa','orientação para o relacionamento','relação líder-membros','estrutura da tarefa','poder da posição'],
-  ex:[['Equipe unida, tarefa clara e chefe com poder formal.','situação muito favorável'],['Tarefa mal definida e grupo dividido.','situação desfavorável'],['Trocar o líder do setor para ajustar o estilo.','proposta de Fiedler']],
-  at:'Diferença central para Hersey e Blanchard: em Fiedler, o estilo do líder é fixo; na liderança situacional, o líder adapta o estilo.',
-  qs:[
-  { id:'fiedler', tipo:'Conceito', trecho:null,
-    en:'No modelo contingencial de Fiedler, a favorabilidade da situação é determinada por:',
-    alts:['maturidade, competência e motivação dos liderados.','expectativa, instrumentalidade e valência.','preocupação com a produção e com as pessoas.','estrutura de iniciação e consideração.','relação líder-membros, estrutura da tarefa e poder da posição.'], c:4,
-    notas:['Maturidade é tema de Hersey e Blanchard.','São componentes da teoria de Vroom.','São as dimensões do grid gerencial.','São as dimensões dos estudos de Ohio.','Correta: são os três fatores de Fiedler.'],
-    com:'Quanto melhor a relação com a equipe, mais estruturada a tarefa e maior o poder da posição, mais favorável é a situação.' },
-  { id:'fiedler-2', tipo:'Conceito', trecho:null,
-    en:'Sobre o modelo de Fiedler, é correto afirmar que',
-    alts:['o líder deve adaptar facilmente seu estilo a cada situação.','o estilo do líder é considerado relativamente fixo, e por isso se recomenda ajustar a situação ou trocar o líder.','existe um estilo ideal, válido para todas as situações.','o estilo é definido pela maturidade dos liderados.','é uma teoria de traços, pois ignora a situação.'], c:1,
-    notas:['Para Fiedler, o estilo não muda com facilidade.','Correta: é a consequência prática do modelo.','O modelo é contingencial: depende da situação.','Maturidade é tema de Hersey e Blanchard.','O modelo considera a situação; é contingencial.'],
-    com:'Fiedler é contingencial, mas com estilo fixo. Por isso a solução é encaixar o líder certo na situação certa.' },
-  { id:'fiedler-3', tipo:'Afirmativas', trecho:null,
-    en:'Analise as afirmações sobre o modelo de Fiedler.',
-    itens:['O questionário LPC é usado para identificar o estilo do líder.','Líderes orientados para a tarefa tendem a ir melhor em situações muito favoráveis ou muito desfavoráveis.','Para Fiedler, o líder deve variar o estilo conforme a maturidade da equipe.','O poder da posição é um dos fatores da favorabilidade da situação.'],
-    fecho:'Estão corretas, apenas:',
-    alts:['1, 2 e 4.','1 e 3.','2 e 3.','2, 3 e 4.','3 e 4.'], c:0,
-    notas:['Correta: só a afirmação 3 está errada.','A 3 está errada, e faltam a 2 e a 4.','A 3 está errada.','A 3 está errada, e falta a 1.','A 3 está errada.'],
-    com:'1) Certo. 2) Certo. 3) Errado: variar o estilo conforme a maturidade é ideia de Hersey e Blanchard. 4) Certo.' },
-  { id:"fiedler-4", tipo:"Conceito", trecho:null,
-    en:"No modelo de Fiedler, o estilo do líder é identificado por meio:",
-    alts:["da escala de maturidade dos liderados.","da posição no grid gerencial.","das bases de poder de French e Raven.","do questionário do colega de trabalho menos preferido (LPC).","do cálculo da expectância."], c:3,
-    notas:["Maturidade é variável de Hersey e Blanchard.","O grid é de Blake e Mouton.","As bases de poder são de French e Raven.","Correta: o LPC mostra se o líder é orientado para a tarefa ou para o relacionamento.","Expectância é teoria motivacional de Vroom."],
-    com:"Fiedler usa o LPC (least preferred coworker): quem descreve o colega menos preferido de forma positiva tende a ser orientado para o relacionamento." },
-  { id:"fiedler-5", tipo:"Situação", trecho:"O relacionamento entre o líder e a equipe é bom, a tarefa é altamente estruturada e o líder tem forte poder de posição.",
-    en:"Segundo Fiedler, essa situação é ______ e o estilo mais eficaz tende a ser o orientado para ______.",
-    alts:["muito favorável; a tarefa.","muito favorável; o relacionamento.","moderadamente favorável; a tarefa.","desfavorável; o relacionamento.","desfavorável; a delegação."], c:0,
-    notas:["Correta: as três variáveis são positivas, e nesse caso o líder orientado para a tarefa tende a render mais.","Em situações muito favoráveis, Fiedler indica o líder orientado para a tarefa.","Com as três variáveis positivas, a situação é muito favorável.","Com as três variáveis positivas, a situação não é desfavorável.","Delegação não é um dos estilos do modelo de Fiedler."],
-    com:"Para Fiedler, líderes orientados para a tarefa rendem mais em situações muito favoráveis ou muito desfavoráveis; os orientados para o relacionamento, nas moderadas." } ] },
-
-{ id:'situacional', titulo:'Liderança situacional (Hersey e Blanchard)',
-  exp:'<p>Paul Hersey e Ken Blanchard propuseram que o líder deve <b>adaptar o estilo</b> à <b>maturidade</b> (prontidão) dos liderados para uma tarefa específica. A maturidade combina <b>capacidade</b> (competência) e <b>disposição</b> (motivação e confiança).</p><ul><li><b>M1</b>: não tem capacidade e não tem disposição ou está inseguro → <b>Determinar</b> (E1): muita orientação para a tarefa, pouco relacionamento.</li><li><b>M2</b>: não tem capacidade, mas tem disposição → <b>Persuadir</b> (E2): muita tarefa e muito relacionamento.</li><li><b>M3</b>: tem capacidade, mas pouca disposição ou insegurança → <b>Compartilhar</b> (E3): pouca tarefa e muito relacionamento.</li><li><b>M4</b>: tem capacidade e disposição → <b>Delegar</b> (E4): pouca tarefa e pouco relacionamento.</li></ul>',
-  con:['maturidade','prontidão','determinar','persuadir','compartilhar','delegar'],
-  ex:[['Servidor novo e inseguro na função.','determinar (E1)'],['Servidor motivado, ainda aprendendo.','persuadir (E2)'],['Servidor experiente e comprometido.','delegar (E4)']],
-  at:'Quanto maior a maturidade, menor a necessidade de direção na tarefa. Na M3 (capaz, mas pouco disposto), o foco é o apoio e a participação, e não mais instruções.',
-  qs:[
-  { id:'situacional', tipo:'Situação', trecho:'Uma servidora recém-empossada está muito motivada, mas ainda não domina os procedimentos do setor.',
-    en:'Segundo a liderança situacional de Hersey e Blanchard, o estilo mais indicado para a chefia é:',
-    alts:['delegar.','compartilhar.','persuadir (orientar e apoiar).','liberal.','empobrecido.'], c:2,
-    notas:['Delegar é para quem tem capacidade e disposição.','Compartilhar é para quem tem capacidade, mas pouca disposição.','Correta: ela tem disposição, mas não capacidade (M2).','Liberal é um estilo dos estudos de Lewin.','Empobrecido é o 1.1 do grid gerencial.'],
-    com:'M2 (quer, mas ainda não sabe): o líder orienta a tarefa e também dá apoio, explicando o porquê das decisões.' },
-  { id:'situacional-2', tipo:'Conceito', trecho:null,
-    en:'Na liderança situacional, o estilo “delegar” é indicado para liderados com:',
-    alts:['baixa capacidade e baixa disposição.','baixa capacidade e alta disposição.','alta capacidade e baixa disposição.','qualquer nível de maturidade.','alta capacidade e alta disposição.'], c:4,
-    notas:['Para esse caso, o estilo é determinar.','Para esse caso, o estilo é persuadir.','Para esse caso, o estilo é compartilhar.','O estilo depende da maturidade.','Correta: maturidade alta (M4) pede delegação.'],
-    com:'Com capacidade e disposição altas, o liderado precisa de pouca orientação e pouco apoio: o líder delega.' },
-  { id:'situacional-3', tipo:'Conceito', trecho:null,
-    en:'Sobre o modelo de Hersey e Blanchard, é correto afirmar que',
-    alts:['o estilo do líder é fixo, e a situação é que deve mudar.','o líder deve ajustar o comportamento de tarefa e de relacionamento à maturidade dos liderados.','a maturidade é uma característica permanente do liderado, independente da tarefa.','propõe que o líder use sempre o estilo 9.9.','baseia-se na troca de recompensas, como a liderança transacional.'], c:1,
-    notas:['Essa é a visão de Fiedler.','Correta: é a essência da liderança situacional.','A maturidade é avaliada em relação a cada tarefa.','O 9.9 é do grid gerencial.','O modelo não trata de troca de recompensas.'],
-    com:'A mesma pessoa pode estar em M4 em uma tarefa e em M1 em outra. O líder ajusta o estilo para cada caso.' },
-  { id:"situacional-4", tipo:"Situação", trecho:"Um servidor experiente domina os procedimentos do setor, mas, após uma mudança de equipe, mostra-se inseguro para tomar decisões sozinho.",
-    en:"Segundo Hersey e Blanchard, o estilo mais indicado para a chefia é:",
-    alts:["determinar (E1).","persuadir (E2).","compartilhar (E3).","delegar (E4).","laissez-faire."], c:2,
-    notas:["Determinar é para quem ainda não sabe e está inseguro.","Persuadir é para quem ainda não sabe, mas está disposto.","Correta: quem sabe, mas está inseguro (M3), pede apoio e decisões compartilhadas.","Delegar é para quem sabe e está seguro (M4).","Laissez-faire não é um dos estilos do modelo."],
-    com:"M1: determinar. M2: persuadir. M3 (capaz, mas inseguro ou pouco motivado): compartilhar. M4 (capaz e disposto): delegar." },
-  { id:"situacional-5", tipo:"Associação", trecho:null,
-    en:"Associe cada nível de maturidade ao estilo indicado por Hersey e Blanchard.",
-    itens:["M1: o liderado ainda não sabe e está inseguro.","M3: o liderado sabe, mas está inseguro ou pouco motivado.","M4: o liderado sabe e está disposto."],
-    fecho:"A associação correta é:",
-    alts:["1 – delegar; 2 – compartilhar; 3 – determinar.","1 – determinar; 2 – compartilhar; 3 – delegar.","1 – persuadir; 2 – delegar; 3 – compartilhar.","1 – determinar; 2 – delegar; 3 – compartilhar.","1 – compartilhar; 2 – persuadir; 3 – delegar."], c:1,
-    notas:["Inverte M1 e M4.","Correta: M1 determinar, M3 compartilhar, M4 delegar.","Persuadir é para M2.","Inverte M3 e M4.","Compartilhar é para M3, e persuadir, para M2."],
-    com:"Quanto maior a maturidade, menos o líder direciona: determinar (M1), persuadir (M2), compartilhar (M3) e delegar (M4)." } ] },
-
-{ id:'caminho', titulo:'Caminho-meta (House)',
-  exp:'<p>Robert House propôs que o papel do líder é <b>ajudar os liderados a alcançar suas metas</b>: esclarecer o caminho, remover obstáculos e tornar as recompensas mais atraentes. A teoria se baseia na <b>teoria da expectância</b>, de Vroom.</p><p>House descreveu quatro comportamentos de liderança:</p><ul><li><b>Diretivo</b>: diz o que fazer e como fazer.</li><li><b>Apoiador</b>: é amigável e se preocupa com o bem-estar da equipe.</li><li><b>Participativo</b>: consulta a equipe antes de decidir.</li><li><b>Orientado para a realização</b>: define metas desafiadoras e confia na capacidade da equipe.</li></ul><p>O comportamento adequado depende das características dos liderados e do ambiente: tarefa, autoridade formal e grupo de trabalho.</p>',
-  con:['caminho','meta','diretivo','apoiador','participativo','orientado para a realização','expectância'],
-  ex:[['Explicar passo a passo uma tarefa nova e confusa.','diretivo'],['Apoiar a equipe em uma rotina estressante.','apoiador'],['Propor metas ousadas a uma equipe experiente.','orientado para a realização']],
-  at:'A teoria caminho-meta é contingencial e o líder pode variar o estilo, ao contrário de Fiedler. Sua base é a teoria da expectância.',
-  qs:[
-  { id:'caminho', tipo:'Conceito', trecho:null,
-    en:'A teoria do caminho-meta, de House, baseia-se principalmente na:',
-    alts:['hierarquia das necessidades, de Maslow.','teoria dos dois fatores, de Herzberg.','teoria da equidade, de Adams.','teoria da expectância, de Vroom.','teoria dos traços.'], c:3,
-    notas:['A base não é a hierarquia de necessidades.','A base não são os dois fatores.','A base não é a comparação social.','Correta: o líder atua sobre expectativas e recompensas, como em Vroom.','A teoria é contingencial, não de traços.'],
-    com:'Ao esclarecer o caminho e tornar as recompensas atraentes, o líder aumenta a expectativa, a instrumentalidade e a valência dos liderados.' },
-  { id:'caminho-2', tipo:'Situação', trecho:'Uma equipe recebeu uma tarefa nova, complexa e pouco estruturada. A chefe passou a explicar em detalhes o que fazer, como fazer e em que prazo.',
-    en:'Na teoria do caminho-meta, esse comportamento é classificado como:',
-    alts:['apoiador.','participativo.','diretivo.','orientado para a realização.','liberal.'], c:2,
-    notas:['O apoiador foca no bem-estar, não em instruções.','O participativo consulta a equipe antes de decidir.','Correta: dizer o que, como e quando fazer é o comportamento diretivo.','O orientado para a realização define metas desafiadoras e dá autonomia.','“Liberal” é um estilo de Lewin, não um comportamento de House.'],
-    com:'Em tarefas ambíguas e pouco estruturadas, o comportamento diretivo ajuda a esclarecer o caminho até a meta.' },
-  { id:'caminho-3', tipo:'Conceito', trecho:null,
-    en:'Sobre a teoria do caminho-meta, é correto afirmar que',
-    alts:['o líder deve esclarecer o caminho e remover obstáculos para que os liderados alcancem suas metas.','o estilo do líder é fixo e medido pelo questionário LPC.','propõe apenas dois estilos: autocrático e democrático.','considera que a eficácia do líder independe das características dos liderados.','classifica os líderes em uma grade 9 × 9.'], c:0,
-    notas:['Correta: é a ideia central da teoria.','LPC e estilo fixo são de Fiedler.','House descreve quatro comportamentos.','As características dos liderados influenciam o comportamento adequado.','A grade 9 × 9 é o grid gerencial.'],
-    com:'House vê o líder como facilitador: ele abre o caminho até a meta e ajusta o comportamento conforme a equipe e o ambiente.' },
-  { id:"caminho-4", tipo:"Associação", trecho:null,
-    en:"Associe as condutas aos comportamentos de liderança descritos por House.",
-    itens:["Esclarece o que se espera, programa o trabalho e orienta como fazê-lo.","Estabelece metas desafiadoras e demonstra confiança na capacidade da equipe.","Demonstra preocupação com o bem-estar e as necessidades dos liderados."],
-    fecho:"A associação correta é:",
-    alts:["1 – apoiador; 2 – diretivo; 3 – orientado para a realização.","1 – diretivo; 2 – participativo; 3 – apoiador.","1 – diretivo; 2 – orientado para a realização; 3 – apoiador.","1 – participativo; 2 – orientado para a realização; 3 – diretivo.","1 – orientado para a realização; 2 – diretivo; 3 – apoiador."], c:2,
-    notas:["Esclarecer e programar o trabalho é diretivo.","Metas desafiadoras indicam orientação para a realização, não participação.","Correta: diretivo, orientado para a realização e apoiador.","Esclarecer tarefas não é participativo, e cuidar do bem-estar não é diretivo.","Esclarecer tarefas é diretivo, não orientado para a realização."],
-    com:"House descreve quatro comportamentos: diretivo, apoiador, participativo e orientado para a realização. O líder escolhe conforme a equipe e a tarefa." },
-  { id:"caminho-5", tipo:"Conceito", trecho:null,
-    en:"Segundo a teoria do caminho-meta, o comportamento participativo do líder caracteriza-se por:",
-    alts:["definir sozinho as tarefas e os procedimentos.","consultar os liderados e considerar suas sugestões antes de decidir.","fixar metas desafiadoras e esperar alto desempenho.","deixar o grupo sem orientação.","trocar recompensas por desempenho."], c:1,
-    notas:["Isso é comportamento diretivo.","Correta: o participativo consulta a equipe e usa suas sugestões.","Isso é orientação para a realização.","Ausência de orientação não é um dos comportamentos de House.","Troca de recompensas é característica da liderança transacional."],
-    com:"No caminho-meta, o líder esclarece o caminho até a meta e remove obstáculos, usando o comportamento mais adequado à equipe e à tarefa." } ] },
-
-{ id:'transformacional', titulo:'Transacional e transformacional',
-  exp:'<p>As abordagens mais recentes, a partir de James MacGregor Burns e Bernard Bass, distinguem dois tipos de liderança:</p><ul><li><b>Transacional</b>: baseada em <b>trocas</b>. O líder define metas e papéis e oferece recompensas pelo desempenho, ou corrige desvios. Funciona bem para manter a rotina e os resultados combinados.</li><li><b>Transformacional</b>: o líder <b>inspira</b> os liderados a ir além dos próprios interesses em favor do grupo. Seus componentes são a <b>influência idealizada</b> (carisma), a <b>motivação inspiradora</b>, o <b>estímulo intelectual</b> e a <b>consideração individualizada</b>.</li></ul><p>As duas se complementam: a transformacional amplia os efeitos da transacional. Outra abordagem cobrada é a <b>liderança servidora</b>, de Robert Greenleaf, em que o líder coloca as necessidades da equipe em primeiro lugar.</p>',
-  con:['transacional','transformacional','carisma','motivação inspiradora','estímulo intelectual','consideração individualizada','liderança servidora'],
-  ex:[['Bônus para quem atingir a meta do mês.','transacional'],['Inspirar a equipe com uma visão de futuro do órgão.','transformacional'],['Incentivar novas ideias e questionar o jeito antigo de fazer.','estímulo intelectual']],
-  at:'Transacional = troca (recompensa por desempenho). Transformacional = inspiração e mudança. Elas não são opostas: a transformacional amplia os efeitos da transacional.',
-  qs:[
-  { id:'transformacional', tipo:'Conceito', trecho:null,
-    en:'A liderança transacional caracteriza-se por',
-    alts:['inspirar os liderados a superar os próprios interesses em nome de uma visão.','estimular o questionamento de práticas e a criatividade.','basear a relação com os liderados na troca de recompensas por desempenho.','colocar as necessidades da equipe acima das do líder, como na liderança servidora.','depender exclusivamente de traços inatos de carisma.'], c:2,
-    notas:['Isso descreve a liderança transformacional.','Estímulo intelectual é componente da transformacional.','Correta: a transacional se baseia em trocas.','Isso descreve a liderança servidora.','A transacional não depende de carisma.'],
-    com:'Na transacional, o acordo é claro: desempenho em troca de recompensa, com correção quando há desvios.' },
-  { id:'transformacional-2', tipo:'Situação', trecho:'Um novo diretor apresentou uma visão inspiradora para o futuro do órgão, incentivou a equipe a propor soluções criativas e passou a acompanhar o desenvolvimento de cada servidor.',
-    en:'As características descritas são típicas da liderança:',
-    alts:['transacional.','liberal.','empobrecida (1.1).','transformacional.','autocrática.'], c:3,
-    notas:['Não há troca de recompensas no caso.','O diretor participa ativamente.','O 1.1 tem pouca preocupação com produção e com pessoas.','Correta: visão inspiradora, estímulo intelectual e consideração individualizada.','Ele envolve a equipe em vez de centralizar.'],
-    com:'Visão inspiradora (motivação inspiradora), novas ideias (estímulo intelectual) e atenção a cada servidor (consideração individualizada) são componentes da liderança transformacional.' },
-  { id:'transformacional-3', tipo:'Exceção', trecho:null,
-    en:'São componentes da liderança transformacional, EXCETO:',
-    alts:['influência idealizada.','motivação inspiradora.','estímulo intelectual.','consideração individualizada.','recompensa contingente ao desempenho.'], c:4,
-    notas:['Componente da transformacional (carisma).','Componente da transformacional.','Componente da transformacional.','Componente da transformacional.','Correta (é a exceção): recompensa contingente é típica da liderança transacional.'],
-    com:'Os quatro componentes da transformacional: influência idealizada, motivação inspiradora, estímulo intelectual e consideração individualizada.' },
-  { id:"transformacional-4", tipo:"Situação", trecho:"A chefia combinou com a equipe que, atingida a meta mensal de atendimentos, cada servidor teria uma folga adicional. Quando a meta não era cumprida, a folga não era concedida.",
-    en:"A conduta da chefia é típica da liderança:",
-    alts:["transformacional.","transacional.","carismática.","liberal.","servidora."], c:1,
-    notas:["A transformacional inspira e desenvolve, indo além das trocas.","Correta: há troca de recompensa por desempenho (recompensa contingente).","A conduta não se baseia no carisma do líder.","No estilo liberal, o líder quase não participa.","A liderança servidora prioriza servir às necessidades da equipe."],
-    com:"A liderança transacional se baseia em trocas: recompensa contingente ao desempenho e acompanhamento de desvios." },
-  { id:"transformacional-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre as lideranças transacional e transformacional.",
-    itens:["A transformacional estimula os liderados a questionar pressupostos e buscar soluções criativas.","A transacional baseia-se em trocas e na recompensa contingente ao desempenho.","A consideração individualizada envolve atenção às necessidades de desenvolvimento de cada liderado.","A transformacional dispensa visão de futuro e inspiração."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 4.","1, 2 e 3.","2 e 4.","2, 3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 4 está errada, e faltam a 2 e a 3.","Correta: só a afirmação 4 está errada.","A 4 está errada.","A 4 está errada.","A 4 está errada: visão e inspiração são centrais na transformacional."],
-    com:"Os componentes da transformacional: influência idealizada (carisma), motivação inspiradora, estímulo intelectual e consideração individualizada." } ] }
+ {
+  "id": "lid-conceitos",
+  "titulo": "Liderança e poder",
+  "exp": "<p>Liderança é a <b>capacidade de influenciar</b> pessoas para que alcancem objetivos. Ela não depende do cargo: há chefes que não lideram e líderes sem cargo formal, a chamada <b>liderança informal</b>.</p><p>John French e Bertram Raven identificaram cinco <b>bases de poder</b>:</p><ul><li><b>Legítimo</b>: vem do cargo ou da posição na hierarquia.</li><li><b>De recompensa</b>: capacidade de conceder benefícios.</li><li><b>Coercitivo</b>: capacidade de punir.</li><li><b>De competência</b> (ou de perícia): vem do conhecimento técnico.</li><li><b>De referência</b>: vem da admiração e da identificação com a pessoa.</li></ul><p>Os três primeiros são <b>poderes formais</b>, ligados à posição; competência e referência são <b>poderes pessoais</b>.</p>",
+  "con": [
+   "influência",
+   "liderança formal",
+   "liderança informal",
+   "poder legítimo",
+   "coercitivo",
+   "de recompensa",
+   "de competência",
+   "de referência"
+  ],
+  "ex": [
+   [
+    "O colega mais experiente, que todos consultam.",
+    "poder de competência"
+   ],
+   [
+    "Chefe que pode conceder folgas.",
+    "poder de recompensa"
+   ],
+   [
+    "Servidor admirado que inspira a equipe.",
+    "poder de referência"
+   ]
+  ],
+  "at": "Autoridade (poder legítimo) vem do cargo; liderança vem da influência. A banca gosta de cobrar que a liderança pode existir sem cargo formal.",
+  "qs": [
+   {
+    "id": "lid-conceitos",
+    "tipo": "Situação",
+    "trecho": "Em um setor, todos procuram João para resolver problemas no sistema, pois ele é quem mais domina o assunto, embora não ocupe cargo de chefia.",
+    "en": "Segundo French e Raven, a influência de João se baseia no poder:",
+    "alts": [
+     "legítimo.",
+     "coercitivo.",
+     "de recompensa.",
+     "de competência.",
+     "de posição."
+    ],
+    "c": 3,
+    "notas": [
+     "Poder legítimo vem do cargo, e João não tem cargo de chefia.",
+     "João não tem capacidade de punir.",
+     "João não concede benefícios.",
+     "Correta: a influência vem do conhecimento técnico.",
+     "“Poder de posição” se refere ao cargo, que João não ocupa."
+    ],
+    "com": "Conhecimento técnico gera poder de competência (ou de perícia), um poder pessoal que independe do cargo."
+   },
+   {
+    "id": "lid-conceitos-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre liderança e poder, é correto afirmar que",
+    "alts": [
+     "só exerce liderança quem ocupa cargo formal de chefia.",
+     "o poder de referência decorre da admiração e da identificação dos liderados com o líder.",
+     "o poder coercitivo se baseia no conhecimento técnico.",
+     "poder legítimo e poder de competência são sinônimos.",
+     "liderança e autoridade formal são exatamente o mesmo conceito, pois ambas decorrem do cargo ocupado."
+    ],
+    "c": 1,
+    "notas": [
+     "Existe liderança informal, sem cargo.",
+     "Correta: é a definição de poder de referência.",
+     "O coercitivo se baseia na capacidade de punir.",
+     "O legítimo vem do cargo; o de competência, do conhecimento.",
+     "A autoridade vem do cargo; a liderança, da influência."
+    ],
+    "com": "Poderes de posição: legítimo, de recompensa e coercitivo. Poderes pessoais: de competência e de referência."
+   },
+   {
+    "id": "lid-conceitos-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre liderança e bases de poder.",
+    "itens": [
+     "O poder de competência decorre exclusivamente do cargo ocupado.",
+     "Os poderes legítimo, de recompensa e coercitivo estão ligados à posição.",
+     "A liderança pode ser exercida por quem não ocupa cargo de chefia.",
+     "O poder de recompensa consiste na capacidade de aplicar punições a quem não cumpre as ordens."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2 e 3, apenas.",
+     "2, apenas.",
+     "1, 3 e 4, apenas.",
+     "1, 2, 3 e 4.",
+     "1, 2 e 3, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a 2 e a 3 estão corretas; a 1 e a 4, não.",
+     "Faltou a 3, que também está correta.",
+     "A 1 e a 4 estão erradas. Faltou a 2, que também está correta.",
+     "A 1 e a 4 estão erradas.",
+     "A 1 está errada."
+    ],
+    "com": "1) Errado: o poder de competência vem do conhecimento, não do cargo. 2) Certo: são poderes ligados à posição. 3) Certo: é a liderança informal. 4) Errado: punir é o poder coercitivo; o de recompensa é conceder benefícios."
+   },
+   {
+    "id": "lid-conceitos-4",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe as situações às bases de poder descritas por French e Raven.",
+    "itens": [
+     "A equipe segue a coordenadora porque a admira e se identifica com ela.",
+     "O diretor define a escala de férias porque essa é uma atribuição do seu cargo.",
+     "A chefia aplica advertência formal a quem descumpre as normas do setor."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – legítimo; 2 – referência; 3 – coercitivo.",
+     "1 – referência; 2 – legítimo; 3 – coercitivo.",
+     "1 – referência; 2 – coercitivo; 3 – legítimo.",
+     "1 – competência; 2 – legítimo; 3 – recompensa.",
+     "1 – recompensa; 2 – legítimo; 3 – coercitivo."
+    ],
+    "c": 1,
+    "notas": [
+     "Admiração é poder de referência, e a atribuição do cargo é poder legítimo.",
+     "Correta: admiração = referência; atribuição do cargo = legítimo; advertência = coercitivo.",
+     "A atribuição do cargo é poder legítimo, e a advertência é coercitivo.",
+     "Admiração não é competência, e advertência não é recompensa.",
+     "Admiração não é recompensa."
+    ],
+    "com": "Referência vem da admiração; legítimo vem do cargo; coercitivo vem da capacidade de punir; recompensa, de conceder benefícios; competência, do conhecimento."
+   },
+   {
+    "id": "lid-conceitos-5",
+    "tipo": "Situação",
+    "trecho": "A diretora passou a autorizar horas de capacitação e a indicar para gratificações os servidores que cumprem as metas. Desde então, a equipe segue suas orientações com mais empenho.",
+    "en": "Segundo French e Raven, a influência da diretora se apoia principalmente no poder:",
+    "alts": [
+     "de competência.",
+     "de referência.",
+     "coercitivo.",
+     "de recompensa.",
+     "informal."
+    ],
+    "c": 3,
+    "notas": [
+     "A situação não fala do conhecimento técnico da diretora.",
+     "A situação não fala de admiração ou identificação.",
+     "Não há ameaça de punição.",
+     "Correta: ela influencia por meio da concessão de benefícios.",
+     "“Informal” não é uma das cinco bases de poder."
+    ],
+    "com": "As cinco bases de French e Raven: legítimo, de recompensa, coercitivo, de competência (ou perito) e de referência."
+   }
+  ]
+ },
+ {
+  "id": "tracos",
+  "titulo": "Teoria dos traços",
+  "exp": "<p>É a abordagem mais antiga. Parte da ideia de que os líderes <b>nascem com características pessoais</b> que os diferenciam: inteligência, autoconfiança, iniciativa, energia, sociabilidade, entre outras.</p><p>A teoria recebeu críticas porque:</p><ul><li>não há uma lista de traços que funcione em todas as situações;</li><li>ela ignora a <b>situação</b> e os <b>liderados</b>;</li><li>não explica como formar líderes, já que supõe que o líder “nasce pronto”.</li></ul><p>As críticas abriram caminho para as teorias comportamentais, que olham o que o líder <b>faz</b>, e depois para as situacionais.</p>",
+  "con": [
+   "traços de personalidade",
+   "características inatas",
+   "“o líder nasce feito”"
+  ],
+  "ex": [
+   [
+    "“Ele tem perfil de líder: é confiante e carismático.”",
+    "visão de traços"
+   ],
+   [
+    "Escolher chefes só pela personalidade.",
+    "aplicação da teoria"
+   ],
+   [
+    "A mesma pessoa lidera bem um setor e mal outro.",
+    "limite da teoria"
+   ]
+  ],
+  "at": "Traços = quem o líder é. Comportamentais = o que o líder faz. Situacionais = depende do contexto.",
+  "qs": [
+   {
+    "id": "tracos",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A teoria dos traços de liderança sustenta que",
+    "alts": [
+     "o estilo ideal de liderança depende da maturidade dos liderados.",
+     "o líder deve escolher entre os estilos autocrático, democrático e liberal.",
+     "a eficácia do líder depende da favorabilidade da situação.",
+     "os líderes possuem características pessoais, em geral inatas, que os distinguem dos demais.",
+     "a liderança se baseia na troca de recompensas por desempenho."
+    ],
+    "c": 3,
+    "notas": [
+     "Essa é a ideia da liderança situacional, de Hersey e Blanchard.",
+     "Esses estilos são dos estudos de Lewin.",
+     "Favorabilidade da situação é conceito de Fiedler.",
+     "Correta: a teoria dos traços busca características que diferenciam os líderes.",
+     "Essa é a liderança transacional."
+    ],
+    "com": "A teoria dos traços olha para “quem o líder é”: características de personalidade, muitas vezes vistas como inatas."
+   },
+   {
+    "id": "tracos-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "É uma crítica comumente feita à teoria dos traços:",
+    "alts": [
+     "considerar demais a situação e os liderados.",
+     "defender que qualquer pessoa pode ser treinada para liderar.",
+     "desconsiderar a influência da situação na eficácia do líder.",
+     "focar apenas no comportamento observável do líder.",
+     "propor uma grade com cinco estilos de liderança."
+    ],
+    "c": 2,
+    "notas": [
+     "É o contrário: a teoria ignora a situação e os liderados.",
+     "A teoria supõe que o líder nasce pronto, e não que pode ser formado.",
+     "Correta: ela não considera que o contexto muda a eficácia do líder.",
+     "O foco no comportamento é das teorias comportamentais.",
+     "A grade com estilos é o grid gerencial."
+    ],
+    "com": "O mesmo líder pode ir bem em uma situação e mal em outra. É por isso que vieram as abordagens comportamentais e situacionais."
+   },
+   {
+    "id": "tracos-3",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Assinale a alternativa que associa corretamente a abordagem de liderança ao seu foco principal.",
+    "alts": [
+     "Traços: o que o líder faz; comportamental: quem o líder é; situacional: o contexto da equipe.",
+     "Traços: quem o líder é; comportamental: o que o líder faz; situacional: o contexto.",
+     "Situacional: características inatas do líder.",
+     "Comportamental: maturidade dos liderados.",
+     "Traços: troca de recompensas entre líder e liderado."
+    ],
+    "c": 1,
+    "notas": [
+     "A ordem está invertida.",
+     "Correta: é a evolução clássica das abordagens.",
+     "Características inatas são o foco da teoria dos traços.",
+     "Maturidade dos liderados é tema da liderança situacional.",
+     "Troca de recompensas é a liderança transacional."
+    ],
+    "com": "Traços → comportamentais → situacionais (contingenciais): essa é a sequência histórica mais cobrada."
+   },
+   {
+    "id": "tracos-4",
+    "tipo": "Situação",
+    "trecho": "Para escolher coordenadores, um órgão passou a buscar apenas pessoas autoconfiantes, carismáticas e com boa oratória, por entender que essas qualidades bastam para liderar em qualquer contexto.",
+    "en": "Esse critério de escolha está alinhado à:",
+    "alts": [
+     "liderança situacional, de Hersey e Blanchard.",
+     "teoria dos traços.",
+     "teoria do caminho-meta.",
+     "abordagem contingencial de Fiedler.",
+     "teoria comportamental de Ohio."
+    ],
+    "c": 1,
+    "notas": [
+     "A liderança situacional ajusta o estilo à maturidade da equipe.",
+     "Correta: a ideia de que certas características pessoais bastam para liderar é a base da teoria dos traços.",
+     "O caminho-meta trata de como o líder esclarece metas e remove obstáculos.",
+     "Fiedler considera a combinação entre estilo e situação.",
+     "Ohio estuda comportamentos do líder, não características inatas."
+    ],
+    "com": "A teoria dos traços procura características pessoais que distinguiriam os líderes. A crítica principal é que ela desconsidera a situação."
+   },
+   {
+    "id": "tracos-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a evolução das teorias de liderança.",
+    "itens": [
+     "Para a teoria dos traços, o estilo do líder deve mudar conforme a maturidade da equipe.",
+     "As teorias comportamentais deslocaram o foco do que o líder é para o que o líder faz.",
+     "A teoria dos traços parte da ideia de que qualquer pessoa se torna líder apenas com treinamento.",
+     "Uma limitação apontada na teoria dos traços é desconsiderar a influência da situação."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1 e 2, apenas.",
+     "1 e 4, apenas.",
+     "2 e 4, apenas.",
+     "1, 2 e 4, apenas.",
+     "2, 3 e 4, apenas."
+    ],
+    "c": 2,
+    "notas": [
+     "A 1 está errada. Faltou a 4, que também está correta.",
+     "A 1 está errada. Faltou a 2, que também está correta.",
+     "Correta: a 2 e a 4 estão corretas; a 1 e a 3, não.",
+     "A 1 está errada.",
+     "A 3 está errada."
+    ],
+    "com": "1) Errado: é a liderança situacional que ajusta o estilo à maturidade. 2) Certo: as comportamentais observam o que o líder faz. 3) Errado: ela parte da ideia de que o líder nasce com características especiais. 4) Certo: é a principal crítica à teoria dos traços."
+   }
+  ]
+ },
+ {
+  "id": "estilos",
+  "titulo": "Autocrático, democrático e liberal",
+  "exp": "<p>Os estudos de Kurt Lewin, com White e Lippitt, descreveram três estilos de liderança:</p><ul><li><b>Autocrático</b>: o líder decide sozinho, define tarefas e métodos e fiscaliza. Tende a gerar volume de produção com o líder presente, mas também tensão e dependência.</li><li><b>Democrático</b> (participativo): o grupo debate e decide com a orientação do líder. Tende a gerar comprometimento e trabalho de boa qualidade.</li><li><b>Liberal</b> (<i>laissez-faire</i>): o líder participa pouco e o grupo tem total liberdade. Tende a gerar desorganização e baixa produtividade.</li></ul><p>Na prática, um líder pode usar os três estilos, conforme a tarefa, a situação e as pessoas.</p>",
+  "con": [
+   "autocrático",
+   "democrático",
+   "liberal",
+   "laissez-faire",
+   "participação"
+  ],
+  "ex": [
+   [
+    "“Eu decidi a escala, e vocês cumprem.”",
+    "autocrático"
+   ],
+   [
+    "Reunião para a equipe escolher o fluxo de trabalho.",
+    "democrático"
+   ],
+   [
+    "“Façam como acharem melhor.”",
+    "liberal"
+   ]
+  ],
+  "at": "Liberal não é o mesmo que democrático: no liberal, o líder praticamente não participa das decisões. Em emergências, o estilo autocrático pode ser o mais adequado.",
+  "qs": [
+   {
+    "id": "estilos",
+    "tipo": "Situação",
+    "trecho": "Diante de uma mudança no fluxo de atendimento, o chefe reuniu a equipe, apresentou as opções, ouviu sugestões e conduziu a decisão em conjunto.",
+    "en": "O estilo de liderança adotado foi o:",
+    "alts": [
+     "autocrático.",
+     "liberal.",
+     "democrático.",
+     "laissez-faire.",
+     "coercitivo."
+    ],
+    "c": 2,
+    "notas": [
+     "No autocrático, o chefe decidiria sozinho.",
+     "No liberal, o chefe deixaria o grupo decidir sem participar.",
+     "Correta: o grupo participa da decisão com a orientação do líder.",
+     "Laissez-faire é o mesmo que liberal.",
+     "“Coercitivo” é uma base de poder, não um dos três estilos."
+    ],
+    "com": "Ouvir a equipe e decidir junto, com o líder conduzindo o processo, é a marca do estilo democrático."
+   },
+   {
+    "id": "estilos-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a liderança liberal (laissez-faire), é correto afirmar que",
+    "alts": [
+     "o líder centraliza as decisões e fiscaliza de perto.",
+     "o grupo debate e decide com a orientação ativa do líder.",
+     "foi o estilo que, nos estudos de Lewin, gerou o melhor desempenho.",
+     "o líder participa minimamente, e o grupo tem total liberdade para decidir.",
+     "é sinônimo de liderança democrática."
+    ],
+    "c": 3,
+    "notas": [
+     "Isso descreve o estilo autocrático.",
+     "Isso descreve o estilo democrático.",
+     "O liberal teve os piores resultados nos estudos.",
+     "Correta: é a definição do estilo liberal.",
+     "No democrático, o líder orienta ativamente."
+    ],
+    "com": "No estilo liberal, a liberdade é total e a participação do líder é mínima. Isso costuma gerar desorganização."
+   },
+   {
+    "id": "estilos-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre os estilos de liderança.",
+    "itens": [
+     "Um mesmo líder pode usar estilos diferentes conforme a situação.",
+     "O estilo liberal é sempre o mais indicado, por estimular a autonomia.",
+     "No estilo autocrático, o líder fixa as diretrizes sem participação do grupo.",
+     "No estilo democrático, o líder decide sozinho e apenas comunica a decisão ao grupo."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1 e 4, apenas.",
+     "1 e 3, apenas.",
+     "1, 3 e 4, apenas.",
+     "2 e 4, apenas.",
+     "1, 2 e 3, apenas."
+    ],
+    "c": 1,
+    "notas": [
+     "A 4 está errada. Faltou a 3, que também está correta.",
+     "Correta: a 1 e a 3 estão corretas; a 2 e a 4, não.",
+     "A 4 está errada.",
+     "A 2 e a 4 estão erradas. Faltaram a 1 e a 3, que estão corretas.",
+     "A 2 está errada."
+    ],
+    "com": "1) Certo: o estilo pode variar conforme a situação. 2) Errado: nenhum estilo é sempre o melhor, e o liberal teve os piores resultados nos estudos. 3) Certo: no autocrático, o líder decide sozinho. 4) Errado: no democrático, as decisões são debatidas pelo grupo."
+   },
+   {
+    "id": "estilos-4",
+    "tipo": "Situação",
+    "trecho": "Ao receber um novo projeto, o chefe definiu sozinho as tarefas, a ordem de execução e os responsáveis, e passou a acompanhar de perto cada entrega.",
+    "en": "O estilo de liderança adotado foi o:",
+    "alts": [
+     "democrático.",
+     "liberal.",
+     "autocrático.",
+     "laissez-faire.",
+     "situacional."
+    ],
+    "c": 2,
+    "notas": [
+     "No democrático, o grupo debate e participa das decisões.",
+     "No liberal, o grupo decide quase tudo sozinho.",
+     "Correta: o líder decide sozinho e fiscaliza.",
+     "Laissez-faire é outro nome do estilo liberal.",
+     "Situacional não é um dos três estilos estudados por Lewin."
+    ],
+    "com": "Nos estudos de Lewin: autocrático (o líder decide e fiscaliza), democrático (o grupo decide com orientação) e liberal (liberdade total do grupo)."
+   },
+   {
+    "id": "estilos-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Nos estudos de Lewin, o estilo democrático caracteriza-se por:",
+    "alts": [
+     "decisões centralizadas no líder, sem participação do grupo.",
+     "liberdade total do grupo, com mínima participação do líder.",
+     "debate das diretrizes pelo grupo, com estímulo e orientação do líder.",
+     "ênfase exclusiva na produção, sem atenção às pessoas.",
+     "troca de recompensas por desempenho."
+    ],
+    "c": 2,
+    "notas": [
+     "Isso descreve o estilo autocrático.",
+     "Isso descreve o estilo liberal.",
+     "Correta: o grupo participa e o líder orienta e estimula.",
+     "Isso se aproxima do estilo 9.1 do grid gerencial.",
+     "Isso descreve a liderança transacional."
+    ],
+    "com": "No democrático, as diretrizes são debatidas pelo grupo, que divide tarefas e escolhe parceiros com a orientação do líder."
+   }
+  ]
+ },
+ {
+  "id": "ohio",
+  "titulo": "Estudos de Ohio e Michigan",
+  "exp": "<p>As teorias comportamentais procuraram identificar o que os líderes eficazes <b>fazem</b>. Dois estudos se destacaram:</p><ul><li><b>Universidade Estadual de Ohio</b>: duas dimensões independentes. <b>Estrutura de iniciação</b>: definir tarefas, papéis e prazos. <b>Consideração</b>: confiança, respeito e atenção aos sentimentos da equipe. Um líder pode ser alto nas duas.</li><li><b>Universidade de Michigan</b>: líderes <b>orientados para a produção</b> (ênfase na tarefa) e <b>orientados para as pessoas</b> (ênfase nas relações). Os resultados favoreceram os orientados para as pessoas.</li></ul><p>Essas duas dimensões, tarefa e pessoas, inspiraram o grid gerencial de Blake e Mouton.</p>",
+  "con": [
+   "estrutura de iniciação",
+   "consideração",
+   "orientação para a produção",
+   "orientação para as pessoas",
+   "teorias comportamentais"
+  ],
+  "ex": [
+   [
+    "Define prazos e distribui tarefas com clareza.",
+    "estrutura de iniciação"
+   ],
+   [
+    "Ouve a equipe e se preocupa com o bem-estar.",
+    "consideração"
+   ],
+   [
+    "Foco total em metas e produção.",
+    "orientado para a produção"
+   ]
+  ],
+  "at": "Em Ohio, as dimensões são independentes: o líder pode ser alto ou baixo em cada uma. Michigan comparou duas orientações e associou melhores resultados à orientação para as pessoas.",
+  "qs": [
+   {
+    "id": "ohio",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Nos estudos da Universidade Estadual de Ohio, as duas dimensões do comportamento do líder foram denominadas:",
+    "alts": [
+     "realização e afiliação.",
+     "estrutura de iniciação e consideração.",
+     "tarefa e maturidade.",
+     "liderança transacional e transformacional.",
+     "autocracia e democracia."
+    ],
+    "c": 1,
+    "notas": [
+     "Realização e afiliação são necessidades de McClelland.",
+     "Correta: são as dimensões de Ohio.",
+     "Maturidade é tema da liderança situacional.",
+     "Transacional e transformacional são abordagens mais recentes.",
+     "Autocracia e democracia vêm dos estudos de Lewin."
+    ],
+    "com": "Estrutura de iniciação = foco na tarefa. Consideração = foco nas relações. As duas são independentes."
+   },
+   {
+    "id": "ohio-2",
+    "tipo": "Situação",
+    "trecho": "A coordenadora define com clareza as tarefas e os prazos de cada servidor e, ao mesmo tempo, demonstra confiança, respeito e atenção ao bem-estar da equipe.",
+    "en": "Segundo os estudos de Ohio, essa coordenadora apresenta:",
+    "alts": [
+     "alta estrutura de iniciação e baixa consideração.",
+     "baixa estrutura de iniciação e alta consideração.",
+     "alta estrutura de iniciação e alta consideração.",
+     "baixa estrutura de iniciação e baixa consideração.",
+     "estilo liberal."
+    ],
+    "c": 2,
+    "notas": [
+     "Ela também demonstra alta consideração.",
+     "Ela também define tarefas e prazos com clareza.",
+     "Correta: ela é alta nas duas dimensões.",
+     "Ela é alta nas duas dimensões.",
+     "Ela participa ativamente, o oposto do estilo liberal."
+    ],
+    "com": "Como as dimensões são independentes, um líder pode ser alto nas duas ao mesmo tempo, que é o caso da coordenadora."
+   },
+   {
+    "id": "ohio-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre os estudos da Universidade de Michigan, é correto afirmar que",
+    "alts": [
+     "identificaram líderes orientados para a produção e líderes orientados para as pessoas.",
+     "concluíram que a liderança depende apenas de traços inatos.",
+     "propuseram cinco estilos dispostos em uma grade 9 × 9.",
+     "relacionaram o estilo à maturidade dos liderados.",
+     "defendem que o líder deve se basear em recompensas e punições para manter a equipe produtiva."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: são as duas orientações descritas em Michigan.",
+     "É um estudo comportamental, não de traços.",
+     "A grade 9 × 9 é o grid de Blake e Mouton.",
+     "Maturidade é tema de Hersey e Blanchard.",
+     "Recompensas por desempenho lembram a liderança transacional."
+    ],
+    "com": "Michigan comparou a orientação para a produção com a orientação para as pessoas e encontrou melhores resultados nesta última."
+   },
+   {
+    "id": "ohio-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Nos estudos de Ohio, a dimensão “consideração” refere-se:",
+    "alts": [
+     "à definição de papéis, metas e procedimentos da equipe, com cobrança de prazos e organização do trabalho de cada liderado.",
+     "ao grau em que o líder constrói relações de confiança e respeito e se atenta às necessidades dos liderados.",
+     "à capacidade de punir comportamentos indesejados.",
+     "à orientação para a produção, como nos estudos de Michigan.",
+     "ao poder da posição ocupada pelo líder."
+    ],
+    "c": 1,
+    "notas": [
+     "Isso é estrutura de iniciação.",
+     "Correta: consideração é a dimensão voltada às pessoas.",
+     "Punir é poder coercitivo, não uma dimensão de Ohio.",
+     "Orientação para a produção corresponde à tarefa, não à consideração.",
+     "Poder da posição é variável do modelo de Fiedler."
+    ],
+    "com": "Ohio identificou duas dimensões independentes: estrutura de iniciação (tarefa) e consideração (pessoas). O líder pode ser alto nas duas."
+   },
+   {
+    "id": "ohio-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre os estudos de Ohio e de Michigan.",
+    "itens": [
+     "Em Ohio, um líder pode ser alto em estrutura de iniciação e em consideração ao mesmo tempo.",
+     "Em Michigan, foram identificados líderes orientados para a produção e líderes orientados para os empregados.",
+     "Os estudos de Michigan associaram os líderes orientados para os empregados a maior produtividade e satisfação.",
+     "Os estudos de Ohio e de Michigan são exemplos de abordagens comportamentais da liderança."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2, 3 e 4, apenas.",
+     "2, apenas.",
+     "1, 3 e 4, apenas.",
+     "1, 2, 3 e 4.",
+     "1 e 3, apenas."
+    ],
+    "c": 3,
+    "notas": [
+     "Faltou a 1, que também está correta.",
+     "Faltaram a 1, a 3 e a 4, que também estão corretas.",
+     "Faltou a 2, que também está correta.",
+     "Correta: as quatro afirmativas estão corretas.",
+     "Faltaram a 2 e a 4, que também estão corretas."
+    ],
+    "com": "1) Certo: as duas dimensões são independentes. 2) Certo: produção e empregados. 3) Certo: os orientados para os empregados tiveram melhores resultados. 4) Certo: eles observam o que o líder faz."
+   }
+  ]
+ },
+ {
+  "id": "grid",
+  "titulo": "Grid gerencial (Blake e Mouton)",
+  "exp": "<p>Robert Blake e Jane Mouton cruzaram duas dimensões em uma grade de 9 × 9: <b>preocupação com a produção</b> (eixo horizontal) e <b>preocupação com as pessoas</b> (eixo vertical). Cinco estilos se destacam:</p><ul><li><b>1.1 – Empobrecido</b>: pouca preocupação com ambos.</li><li><b>9.1 – Tarefa</b> (autoridade-obediência): máxima produção, pouca atenção às pessoas.</li><li><b>1.9 – Clube de campo</b>: máxima atenção às pessoas, pouca à produção.</li><li><b>5.5 – Meio-termo</b>: equilíbrio moderado entre os dois.</li><li><b>9.9 – Equipe</b>: alta preocupação com a produção e com as pessoas, considerado o estilo ideal pelos autores.</li></ul>",
+  "con": [
+   "preocupação com a produção",
+   "preocupação com as pessoas",
+   "1.1",
+   "9.1",
+   "1.9",
+   "5.5",
+   "9.9"
+  ],
+  "ex": [
+   [
+    "Cobra resultados e ignora o clima da equipe.",
+    "9.1"
+   ],
+   [
+    "Prioriza o bom ambiente, mesmo com atrasos.",
+    "1.9"
+   ],
+   [
+    "Busca resultados altos com a equipe engajada.",
+    "9.9"
+   ]
+  ],
+  "at": "O primeiro número é a produção e o segundo, as pessoas. 9.1 é tarefa; 1.9 é clube de campo. Inverter os números é a pegadinha mais comum.",
+  "qs": [
+   {
+    "id": "grid",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "No grid gerencial de Blake e Mouton, o estilo 9.9 corresponde à liderança:",
+    "alts": [
+     "empobrecida.",
+     "de clube de campo.",
+     "de meio-termo.",
+     "orientada para a tarefa, com alta preocupação com a produção e baixa com as pessoas.",
+     "de equipe, com alta preocupação com a produção e com as pessoas."
+    ],
+    "c": 4,
+    "notas": [
+     "Empobrecido é o 1.1.",
+     "Clube de campo é o 1.9.",
+     "Meio-termo é o 5.5.",
+     "Orientado para a tarefa é o 9.1.",
+     "Correta: 9.9 é o estilo de equipe, considerado ideal pelos autores."
+    ],
+    "com": "Os cinco estilos principais: 1.1 empobrecido, 9.1 tarefa, 1.9 clube de campo, 5.5 meio-termo e 9.9 equipe."
+   },
+   {
+    "id": "grid-2",
+    "tipo": "Situação",
+    "trecho": "Um gerente se preocupa em manter um clima agradável e evita qualquer conflito, mesmo que isso faça os prazos atrasarem e os resultados caírem.",
+    "en": "No grid gerencial, esse estilo corresponde à posição:",
+    "alts": [
+     "9.1.",
+     "1.9.",
+     "5.5.",
+     "9.9.",
+     "1.1."
+    ],
+    "c": 1,
+    "notas": [
+     "9.1 é o oposto: muita produção e pouca atenção às pessoas.",
+     "Correta: muita preocupação com as pessoas e pouca com a produção.",
+     "5.5 é equilíbrio moderado.",
+     "9.9 é alto nos dois.",
+     "1.1 é baixo nos dois."
+    ],
+    "com": "Primeiro número: produção (baixa, 1). Segundo número: pessoas (alta, 9). Resultado: 1.9, o clube de campo."
+   },
+   {
+    "id": "grid-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre o grid gerencial, é correto afirmar que",
+    "alts": [
+     "combina a preocupação com a produção e a preocupação com as pessoas em uma grade 9 × 9.",
+     "classifica os liderados conforme sua maturidade.",
+     "considera o estilo 5.5, de meio-termo, o mais eficaz em qualquer situação, por equilibrar produção e pessoas.",
+     "se baseia nos traços inatos do líder.",
+     "descreve o estilo 1.1 como o ideal, por evitar conflitos."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: são as duas dimensões do grid.",
+     "Maturidade é tema de Hersey e Blanchard.",
+     "Para os autores, o ideal é o 9.9.",
+     "O grid é comportamental, não de traços.",
+     "O 1.1 é o estilo empobrecido."
+    ],
+    "com": "O grid é uma abordagem comportamental que posiciona o estilo do líder em duas dimensões e aponta o 9.9 como ideal."
+   },
+   {
+    "id": "grid-4",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe os estilos do grid gerencial às descrições.",
+    "itens": [
+     "Atenção máxima às pessoas e ao clima, com baixa preocupação com a produção.",
+     "Esforço mínimo, apenas o suficiente para se manter no cargo.",
+     "Foco na produção e na eficiência, com pouca atenção às pessoas."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – 1.9; 2 – 1.1; 3 – 9.1.",
+     "1 – 9.1; 2 – 1.1; 3 – 1.9.",
+     "1 – 1.9; 2 – 5.5; 3 – 9.1.",
+     "1 – 9.9; 2 – 1.1; 3 – 9.1.",
+     "1 – 1.1; 2 – 1.9; 3 – 9.1."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: clube de campo (1.9), empobrecido (1.1) e tarefa (9.1).",
+     "No grid, o primeiro número é a produção: 9.1 é foco na tarefa.",
+     "5.5 é o meio-termo, não o esforço mínimo.",
+     "9.9 é alto nas duas dimensões.",
+     "1.1 é o esforço mínimo, e 1.9 é o foco nas pessoas."
+    ],
+    "com": "No grid, o primeiro número é a preocupação com a produção, e o segundo, com as pessoas: 1.1 empobrecido, 9.1 tarefa, 1.9 clube de campo, 5.5 meio-termo, 9.9 equipe."
+   },
+   {
+    "id": "grid-5",
+    "tipo": "Situação",
+    "trecho": "Um coordenador busca equilibrar as metas do setor e a satisfação da equipe, sem se comprometer totalmente com nenhuma das duas, e se dá por satisfeito com resultados razoáveis.",
+    "en": "No grid gerencial, esse estilo corresponde ao:",
+    "alts": [
+     "1.9 (clube de campo).",
+     "5.5 (meio-termo).",
+     "9.9 (equipe).",
+     "9.1 (tarefa).",
+     "1.1 (empobrecido)."
+    ],
+    "c": 1,
+    "notas": [
+     "O 1.9 prioriza as pessoas, com baixa atenção à produção.",
+     "Correta: o 5.5 busca um equilíbrio moderado entre produção e pessoas.",
+     "O 9.9 é alto nas duas dimensões, não moderado.",
+     "O 9.1 prioriza a produção.",
+     "O 1.1 tem baixa preocupação com as duas dimensões."
+    ],
+    "com": "O 5.5 (meio-termo, ou organização) concilia produção e pessoas de forma moderada. Para Blake e Mouton, o ideal é o 9.9."
+   }
+  ]
+ },
+ {
+  "id": "continuum",
+  "titulo": "Continuum de Tannenbaum e Schmidt",
+  "exp": "<p>Robert Tannenbaum e Warren Schmidt representaram a liderança como uma <b>linha contínua</b>, o continuum. Em uma ponta está a <b>liderança centrada no chefe</b>, com uso intenso da autoridade; na outra, a <b>liderança centrada nos subordinados</b>, com ampla liberdade.</p><p>Ao longo da linha, o líder vai de “toma a decisão e comunica” até “permite que o grupo decida dentro de limites”. A escolha do ponto depende de <b>três forças</b>:</p><ul><li>forças no <b>gerente</b>: valores, confiança na equipe;</li><li>forças nos <b>subordinados</b>: experiência, interesse, preparo;</li><li>forças na <b>situação</b>: tipo de organização, problema, pressão do tempo.</li></ul>",
+  "con": [
+   "centrado no chefe",
+   "centrado nos subordinados",
+   "forças no gerente",
+   "forças nos subordinados",
+   "forças na situação"
+  ],
+  "ex": [
+   [
+    "“Eu decido e informo a equipe.”",
+    "extremo centrado no chefe"
+   ],
+   [
+    "“Apresento o problema e decidimos juntos.”",
+    "ponto intermediário"
+   ],
+   [
+    "“Vocês decidem dentro destes limites.”",
+    "centrado nos subordinados"
+   ]
+  ],
+  "at": "Não são apenas três estilos fixos: é uma escala contínua. E a escolha depende de forças no gerente, nos subordinados e na situação.",
+  "qs": [
+   {
+    "id": "continuum",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "O modelo de Tannenbaum e Schmidt representa a liderança como",
+    "alts": [
+     "uma grade 9 × 9 que cruza a preocupação com a tarefa e a preocupação com as pessoas.",
+     "um conjunto de traços inatos.",
+     "uma troca de recompensas por desempenho.",
+     "uma escala de maturidade dos liderados.",
+     "um continuum que vai da liderança centrada no chefe à centrada nos subordinados."
+    ],
+    "c": 4,
+    "notas": [
+     "Essa é a grade de Blake e Mouton.",
+     "Essa é a teoria dos traços.",
+     "Essa é a liderança transacional.",
+     "Maturidade é tema de Hersey e Blanchard.",
+     "Correta: é a ideia central do continuum."
+    ],
+    "com": "Quanto mais perto do chefe, maior o uso da autoridade; quanto mais perto dos subordinados, maior a liberdade da equipe."
+   },
+   {
+    "id": "continuum-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo Tannenbaum e Schmidt, a escolha do padrão de liderança depende de forças:",
+    "alts": [
+     "higiênicas e motivacionais.",
+     "de existência, relacionamento e crescimento.",
+     "de expectativa, instrumentalidade e valência.",
+     "no gerente, nos subordinados e na situação.",
+     "legítimas, coercitivas e de recompensa."
+    ],
+    "c": 3,
+    "notas": [
+     "São fatores de Herzberg.",
+     "São necessidades da teoria ERC.",
+     "São componentes da teoria de Vroom.",
+     "Correta: são as três forças do modelo.",
+     "São bases de poder de French e Raven."
+    ],
+    "com": "O líder escolhe o ponto do continuum olhando para si mesmo, para a equipe e para o contexto."
+   },
+   {
+    "id": "continuum-3",
+    "tipo": "Situação",
+    "trecho": "Diante de um problema urgente, uma diretora decide sozinha a solução e apenas comunica a decisão à equipe.",
+    "en": "No continuum de Tannenbaum e Schmidt, a conduta da diretora se aproxima da:",
+    "alts": [
+     "liderança centrada no chefe.",
+     "liderança centrada nos subordinados.",
+     "liderança liberal.",
+     "posição 1.9 do grid gerencial.",
+     "liderança transformacional."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: decidir sozinho e comunicar fica no extremo centrado no chefe.",
+     "A equipe não participou da decisão.",
+     "No estilo liberal, o grupo decidiria.",
+     "O 1.9 é o clube de campo, focado em pessoas.",
+     "A transformacional envolve inspiração e visão, não aparece no caso."
+    ],
+    "com": "A pressão do tempo (força na situação) pode levar o líder para o extremo centrado no chefe."
+   },
+   {
+    "id": "continuum-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "No continuum de Tannenbaum e Schmidt, no extremo de maior liberdade dos subordinados, o gestor:",
+    "alts": [
+     "toma a decisão e a comunica.",
+     "“vende” a decisão à equipe.",
+     "apresenta ideias e responde a perguntas.",
+     "apresenta o problema, ouve sugestões e decide.",
+     "permite que o grupo decida dentro de limites definidos."
+    ],
+    "c": 4,
+    "notas": [
+     "Esse é o extremo centrado no chefe.",
+     "Vender a decisão ainda é um padrão centrado no chefe.",
+     "O chefe ainda decide; apenas explica.",
+     "O grupo sugere, mas quem decide é o gestor.",
+     "Correta: é o extremo centrado nos subordinados."
+    ],
+    "com": "O continuum vai do uso máximo da autoridade (o chefe decide e comunica) à máxima liberdade (o grupo decide dentro de limites)."
+   },
+   {
+    "id": "continuum-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre o modelo de Tannenbaum e Schmidt.",
+    "itens": [
+     "Segundo o modelo, existe um único estilo correto para qualquer situação.",
+     "A liderança é apresentada como uma escala contínua entre o uso da autoridade e a liberdade dos subordinados.",
+     "A escolha do padrão depende de forças no gerente, nos subordinados e na situação.",
+     "Quanto mais o gestor usa sua autoridade, menor tende a ser a área de liberdade dos subordinados."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1 e 4, apenas.",
+     "1, 2, 3 e 4.",
+     "1, apenas.",
+     "2 e 3, apenas.",
+     "2, 3 e 4, apenas."
+    ],
+    "c": 4,
+    "notas": [
+     "A 1 está errada. Faltaram a 2 e a 3, que também estão corretas.",
+     "A 1 está errada.",
+     "A 1 está errada. Faltaram a 2, a 3 e a 4, que estão corretas.",
+     "Faltou a 4, que também está correta.",
+     "Correta: só a 1 está errada."
+    ],
+    "com": "1) Errado: não há um estilo único; a escolha depende da situação. 2) Certo: vai do uso da autoridade à liberdade dos subordinados. 3) Certo: forças no gerente, nos subordinados e na situação. 4) Certo: autoridade e liberdade variam em sentido oposto."
+   }
+  ]
+ },
+ {
+  "id": "fiedler",
+  "titulo": "Modelo contingencial de Fiedler",
+  "exp": "<p>Fred Fiedler foi um dos primeiros a defender que <b>não existe um estilo único</b>: a eficácia depende do ajuste entre o estilo do líder e a situação. Para ele, o estilo é <b>relativamente fixo</b> e é medido pelo questionário do <b>colega de trabalho menos preferido</b> (LPC):</p><ul><li>LPC baixo: líder <b>orientado para a tarefa</b>.</li><li>LPC alto: líder <b>orientado para o relacionamento</b>.</li></ul><p>A <b>favorabilidade da situação</b> depende de três fatores: <b>relação líder-membros</b>, <b>estrutura da tarefa</b> e <b>poder da posição</b>. Os líderes orientados para a tarefa vão melhor em situações muito favoráveis ou muito desfavoráveis; os orientados para o relacionamento, em situações intermediárias.</p><p>Como o estilo não muda com facilidade, Fiedler sugere <b>mudar a situação ou trocar o líder</b>.</p>",
+  "con": [
+   "LPC",
+   "orientação para a tarefa",
+   "orientação para o relacionamento",
+   "relação líder-membros",
+   "estrutura da tarefa",
+   "poder da posição"
+  ],
+  "ex": [
+   [
+    "Equipe unida, tarefa clara e chefe com poder formal.",
+    "situação muito favorável"
+   ],
+   [
+    "Tarefa mal definida e grupo dividido.",
+    "situação desfavorável"
+   ],
+   [
+    "Trocar o líder do setor para ajustar o estilo.",
+    "proposta de Fiedler"
+   ]
+  ],
+  "at": "Diferença central para Hersey e Blanchard: em Fiedler, o estilo do líder é fixo; na liderança situacional, o líder adapta o estilo.",
+  "qs": [
+   {
+    "id": "fiedler",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "No modelo contingencial de Fiedler, a favorabilidade da situação é determinada por:",
+    "alts": [
+     "maturidade, competência e motivação dos liderados para realizar a tarefa.",
+     "expectativa, instrumentalidade e valência.",
+     "preocupação com a produção e com as pessoas.",
+     "estrutura de iniciação e consideração.",
+     "relação líder-membros, estrutura da tarefa e poder da posição."
+    ],
+    "c": 4,
+    "notas": [
+     "Maturidade é tema de Hersey e Blanchard.",
+     "São componentes da teoria de Vroom.",
+     "São as dimensões do grid gerencial.",
+     "São as dimensões dos estudos de Ohio.",
+     "Correta: são os três fatores de Fiedler."
+    ],
+    "com": "Quanto melhor a relação com a equipe, mais estruturada a tarefa e maior o poder da posição, mais favorável é a situação."
+   },
+   {
+    "id": "fiedler-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre o modelo de Fiedler, é correto afirmar que",
+    "alts": [
+     "o líder deve adaptar facilmente seu estilo a cada situação, alternando entre orientação para a tarefa e para o relacionamento.",
+     "o estilo do líder é considerado relativamente fixo, e por isso se recomenda ajustar a situação ou trocar o líder.",
+     "existe um estilo ideal, válido para todas as situações.",
+     "o estilo é definido pela maturidade dos liderados.",
+     "é uma teoria de traços, pois ignora a situação."
+    ],
+    "c": 1,
+    "notas": [
+     "Para Fiedler, o estilo não muda com facilidade.",
+     "Correta: é a consequência prática do modelo.",
+     "O modelo é contingencial: depende da situação.",
+     "Maturidade é tema de Hersey e Blanchard.",
+     "O modelo considera a situação; é contingencial."
+    ],
+    "com": "Fiedler é contingencial, mas com estilo fixo. Por isso a solução é encaixar o líder certo na situação certa."
+   },
+   {
+    "id": "fiedler-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre o modelo de Fiedler.",
+    "itens": [
+     "O questionário LPC mede a maturidade dos liderados.",
+     "Para Fiedler, o líder deve variar o estilo conforme a maturidade da equipe.",
+     "Líderes orientados para a tarefa tendem a ir melhor em situações muito favoráveis ou muito desfavoráveis.",
+     "O poder da posição é um dos fatores da favorabilidade da situação."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3 e 4, apenas.",
+     "1, 2 e 3, apenas.",
+     "2 e 4, apenas.",
+     "2, 3 e 4, apenas.",
+     "4, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a 3 e a 4 estão corretas; a 1 e a 2, não.",
+     "A 1 e a 2 estão erradas. Faltou a 4, que também está correta.",
+     "A 2 está errada. Faltou a 3, que também está correta.",
+     "A 2 está errada.",
+     "Faltou a 3, que também está correta."
+    ],
+    "com": "1) Errado: o LPC identifica o estilo do líder (tarefa ou relacionamento). 2) Errado: variar o estilo conforme a maturidade é ideia de Hersey e Blanchard. 3) Certo: a orientação para a tarefa rende mais nos extremos de favorabilidade. 4) Certo: poder da posição, estrutura da tarefa e relação líder-membros."
+   },
+   {
+    "id": "fiedler-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "No modelo de Fiedler, o estilo do líder é identificado por meio:",
+    "alts": [
+     "da escala de maturidade dos liderados, que combina capacidade e disposição.",
+     "da posição no grid gerencial.",
+     "das bases de poder de French e Raven.",
+     "do questionário do colega de trabalho menos preferido (LPC).",
+     "do cálculo da expectância."
+    ],
+    "c": 3,
+    "notas": [
+     "Maturidade é variável de Hersey e Blanchard.",
+     "O grid é de Blake e Mouton.",
+     "As bases de poder são de French e Raven.",
+     "Correta: o LPC mostra se o líder é orientado para a tarefa ou para o relacionamento.",
+     "Expectância é teoria motivacional de Vroom."
+    ],
+    "com": "Fiedler usa o LPC (least preferred coworker): quem descreve o colega menos preferido de forma positiva tende a ser orientado para o relacionamento."
+   },
+   {
+    "id": "fiedler-5",
+    "tipo": "Situação",
+    "trecho": "O relacionamento entre o líder e a equipe é bom, a tarefa é altamente estruturada e o líder tem forte poder de posição.",
+    "en": "Segundo Fiedler, essa situação é ______ e o estilo mais eficaz tende a ser o orientado para ______.",
+    "alts": [
+     "muito favorável; a tarefa.",
+     "muito favorável; o relacionamento.",
+     "moderadamente favorável; a tarefa.",
+     "desfavorável; o relacionamento.",
+     "desfavorável; a delegação."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: as três variáveis são positivas, e nesse caso o líder orientado para a tarefa tende a render mais.",
+     "Em situações muito favoráveis, Fiedler indica o líder orientado para a tarefa.",
+     "Com as três variáveis positivas, a situação é muito favorável.",
+     "Com as três variáveis positivas, a situação não é desfavorável.",
+     "Delegação não é um dos estilos do modelo de Fiedler."
+    ],
+    "com": "Para Fiedler, líderes orientados para a tarefa rendem mais em situações muito favoráveis ou muito desfavoráveis; os orientados para o relacionamento, nas moderadas."
+   }
+  ]
+ },
+ {
+  "id": "situacional",
+  "titulo": "Liderança situacional (Hersey e Blanchard)",
+  "exp": "<p>Paul Hersey e Ken Blanchard propuseram que o líder deve <b>adaptar o estilo</b> à <b>maturidade</b> (prontidão) dos liderados para uma tarefa específica. A maturidade combina <b>capacidade</b> (competência) e <b>disposição</b> (motivação e confiança).</p><ul><li><b>M1</b>: não tem capacidade e não tem disposição ou está inseguro → <b>Determinar</b> (E1): muita orientação para a tarefa, pouco relacionamento.</li><li><b>M2</b>: não tem capacidade, mas tem disposição → <b>Persuadir</b> (E2): muita tarefa e muito relacionamento.</li><li><b>M3</b>: tem capacidade, mas pouca disposição ou insegurança → <b>Compartilhar</b> (E3): pouca tarefa e muito relacionamento.</li><li><b>M4</b>: tem capacidade e disposição → <b>Delegar</b> (E4): pouca tarefa e pouco relacionamento.</li></ul>",
+  "con": [
+   "maturidade",
+   "prontidão",
+   "determinar",
+   "persuadir",
+   "compartilhar",
+   "delegar"
+  ],
+  "ex": [
+   [
+    "Servidor novo e inseguro na função.",
+    "determinar (E1)"
+   ],
+   [
+    "Servidor motivado, ainda aprendendo.",
+    "persuadir (E2)"
+   ],
+   [
+    "Servidor experiente e comprometido.",
+    "delegar (E4)"
+   ]
+  ],
+  "at": "Quanto maior a maturidade, menor a necessidade de direção na tarefa. Na M3 (capaz, mas pouco disposto), o foco é o apoio e a participação, e não mais instruções.",
+  "qs": [
+   {
+    "id": "situacional",
+    "tipo": "Situação",
+    "trecho": "Uma servidora recém-empossada está muito motivada, mas ainda não domina os procedimentos do setor.",
+    "en": "Segundo a liderança situacional de Hersey e Blanchard, o estilo mais indicado para a chefia é:",
+    "alts": [
+     "delegar.",
+     "compartilhar (participar das decisões).",
+     "persuadir (orientar e apoiar).",
+     "liberal.",
+     "empobrecido."
+    ],
+    "c": 2,
+    "notas": [
+     "Delegar é para quem tem capacidade e disposição.",
+     "Compartilhar é para quem tem capacidade, mas pouca disposição.",
+     "Correta: ela tem disposição, mas não capacidade (M2).",
+     "Liberal é um estilo dos estudos de Lewin.",
+     "Empobrecido é o 1.1 do grid gerencial."
+    ],
+    "com": "M2 (quer, mas ainda não sabe): o líder orienta a tarefa e também dá apoio, explicando o porquê das decisões."
+   },
+   {
+    "id": "situacional-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Na liderança situacional, o estilo “delegar” é indicado para liderados com:",
+    "alts": [
+     "baixa capacidade e baixa disposição.",
+     "baixa capacidade e alta disposição.",
+     "alta capacidade e baixa disposição.",
+     "qualquer nível de maturidade.",
+     "alta capacidade e alta disposição."
+    ],
+    "c": 4,
+    "notas": [
+     "Para esse caso, o estilo é determinar.",
+     "Para esse caso, o estilo é persuadir.",
+     "Para esse caso, o estilo é compartilhar.",
+     "O estilo depende da maturidade.",
+     "Correta: maturidade alta (M4) pede delegação."
+    ],
+    "com": "Com capacidade e disposição altas, o liderado precisa de pouca orientação e pouco apoio: o líder delega."
+   },
+   {
+    "id": "situacional-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre o modelo de Hersey e Blanchard, é correto afirmar que",
+    "alts": [
+     "o estilo do líder é fixo, e a situação é que deve mudar.",
+     "o líder deve ajustar o comportamento de tarefa e de relacionamento à maturidade dos liderados.",
+     "a maturidade é uma característica permanente do liderado, independente da tarefa.",
+     "propõe que o líder use sempre o estilo 9.9.",
+     "baseia-se na troca de recompensas, como a liderança transacional."
+    ],
+    "c": 1,
+    "notas": [
+     "Essa é a visão de Fiedler.",
+     "Correta: é a essência da liderança situacional.",
+     "A maturidade é avaliada em relação a cada tarefa.",
+     "O 9.9 é do grid gerencial.",
+     "O modelo não trata de troca de recompensas."
+    ],
+    "com": "A mesma pessoa pode estar em M4 em uma tarefa e em M1 em outra. O líder ajusta o estilo para cada caso."
+   },
+   {
+    "id": "situacional-4",
+    "tipo": "Situação",
+    "trecho": "Um servidor experiente domina os procedimentos do setor, mas, após uma mudança de equipe, mostra-se inseguro para tomar decisões sozinho.",
+    "en": "Segundo Hersey e Blanchard, o estilo mais indicado para a chefia é:",
+    "alts": [
+     "determinar (E1).",
+     "persuadir (E2).",
+     "compartilhar (E3).",
+     "delegar (E4).",
+     "laissez-faire."
+    ],
+    "c": 2,
+    "notas": [
+     "Determinar é para quem ainda não sabe e está inseguro.",
+     "Persuadir é para quem ainda não sabe, mas está disposto.",
+     "Correta: quem sabe, mas está inseguro (M3), pede apoio e decisões compartilhadas.",
+     "Delegar é para quem sabe e está seguro (M4).",
+     "Laissez-faire não é um dos estilos do modelo."
+    ],
+    "com": "M1: determinar. M2: persuadir. M3 (capaz, mas inseguro ou pouco motivado): compartilhar. M4 (capaz e disposto): delegar."
+   },
+   {
+    "id": "situacional-5",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe cada nível de maturidade ao estilo indicado por Hersey e Blanchard.",
+    "itens": [
+     "M1: o liderado ainda não sabe e está inseguro.",
+     "M3: o liderado sabe, mas está inseguro ou pouco motivado.",
+     "M4: o liderado sabe e está disposto."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – delegar; 2 – compartilhar; 3 – determinar.",
+     "1 – determinar; 2 – compartilhar; 3 – delegar.",
+     "1 – persuadir; 2 – delegar; 3 – compartilhar.",
+     "1 – determinar; 2 – delegar; 3 – compartilhar.",
+     "1 – compartilhar; 2 – persuadir; 3 – delegar."
+    ],
+    "c": 1,
+    "notas": [
+     "Inverte M1 e M4.",
+     "Correta: M1 determinar, M3 compartilhar, M4 delegar.",
+     "Persuadir é para M2.",
+     "Inverte M3 e M4.",
+     "Compartilhar é para M3, e persuadir, para M2."
+    ],
+    "com": "Quanto maior a maturidade, menos o líder direciona: determinar (M1), persuadir (M2), compartilhar (M3) e delegar (M4)."
+   }
+  ]
+ },
+ {
+  "id": "caminho",
+  "titulo": "Caminho-meta (House)",
+  "exp": "<p>Robert House propôs que o papel do líder é <b>ajudar os liderados a alcançar suas metas</b>: esclarecer o caminho, remover obstáculos e tornar as recompensas mais atraentes. A teoria se baseia na <b>teoria da expectância</b>, de Vroom.</p><p>House descreveu quatro comportamentos de liderança:</p><ul><li><b>Diretivo</b>: diz o que fazer e como fazer.</li><li><b>Apoiador</b>: é amigável e se preocupa com o bem-estar da equipe.</li><li><b>Participativo</b>: consulta a equipe antes de decidir.</li><li><b>Orientado para a realização</b>: define metas desafiadoras e confia na capacidade da equipe.</li></ul><p>O comportamento adequado depende das características dos liderados e do ambiente: tarefa, autoridade formal e grupo de trabalho.</p>",
+  "con": [
+   "caminho",
+   "meta",
+   "diretivo",
+   "apoiador",
+   "participativo",
+   "orientado para a realização",
+   "expectância"
+  ],
+  "ex": [
+   [
+    "Explicar passo a passo uma tarefa nova e confusa.",
+    "diretivo"
+   ],
+   [
+    "Apoiar a equipe em uma rotina estressante.",
+    "apoiador"
+   ],
+   [
+    "Propor metas ousadas a uma equipe experiente.",
+    "orientado para a realização"
+   ]
+  ],
+  "at": "A teoria caminho-meta é contingencial e o líder pode variar o estilo, ao contrário de Fiedler. Sua base é a teoria da expectância.",
+  "qs": [
+   {
+    "id": "caminho",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A teoria do caminho-meta, de House, baseia-se principalmente na:",
+    "alts": [
+     "hierarquia das necessidades, de Maslow.",
+     "teoria dos dois fatores, de Herzberg.",
+     "teoria da equidade, de Adams.",
+     "teoria da expectância, de Vroom.",
+     "teoria dos traços."
+    ],
+    "c": 3,
+    "notas": [
+     "A base não é a hierarquia de necessidades.",
+     "A base não são os dois fatores.",
+     "A base não é a comparação social.",
+     "Correta: o líder atua sobre expectativas e recompensas, como em Vroom.",
+     "A teoria é contingencial, não de traços."
+    ],
+    "com": "Ao esclarecer o caminho e tornar as recompensas atraentes, o líder aumenta a expectativa, a instrumentalidade e a valência dos liderados."
+   },
+   {
+    "id": "caminho-2",
+    "tipo": "Situação",
+    "trecho": "Uma equipe recebeu uma tarefa nova, complexa e pouco estruturada. A chefe passou a explicar em detalhes o que fazer, como fazer e em que prazo.",
+    "en": "Na teoria do caminho-meta, esse comportamento é classificado como:",
+    "alts": [
+     "apoiador.",
+     "participativo.",
+     "diretivo.",
+     "orientado para a realização.",
+     "liberal."
+    ],
+    "c": 2,
+    "notas": [
+     "O apoiador foca no bem-estar, não em instruções.",
+     "O participativo consulta a equipe antes de decidir.",
+     "Correta: dizer o que, como e quando fazer é o comportamento diretivo.",
+     "O orientado para a realização define metas desafiadoras e dá autonomia.",
+     "“Liberal” é um estilo de Lewin, não um comportamento de House."
+    ],
+    "com": "Em tarefas ambíguas e pouco estruturadas, o comportamento diretivo ajuda a esclarecer o caminho até a meta."
+   },
+   {
+    "id": "caminho-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a teoria do caminho-meta, é correto afirmar que",
+    "alts": [
+     "o líder deve esclarecer o caminho e remover obstáculos para que os liderados alcancem suas metas.",
+     "o estilo do líder é fixo e medido pelo questionário LPC.",
+     "propõe apenas dois estilos: autocrático e democrático.",
+     "considera que a eficácia do líder independe das características dos liderados e do ambiente de trabalho.",
+     "classifica os líderes em uma grade 9 × 9."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: é a ideia central da teoria.",
+     "LPC e estilo fixo são de Fiedler.",
+     "House descreve quatro comportamentos.",
+     "As características dos liderados influenciam o comportamento adequado.",
+     "A grade 9 × 9 é o grid gerencial."
+    ],
+    "com": "House vê o líder como facilitador: ele abre o caminho até a meta e ajusta o comportamento conforme a equipe e o ambiente."
+   },
+   {
+    "id": "caminho-4",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe as condutas aos comportamentos de liderança descritos por House.",
+    "itens": [
+     "Esclarece o que se espera, programa o trabalho e orienta como fazê-lo.",
+     "Estabelece metas desafiadoras e demonstra confiança na capacidade da equipe.",
+     "Demonstra preocupação com o bem-estar e as necessidades dos liderados."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – apoiador; 2 – diretivo; 3 – orientado para a realização.",
+     "1 – diretivo; 2 – participativo; 3 – apoiador.",
+     "1 – diretivo; 2 – orientado para a realização; 3 – apoiador.",
+     "1 – participativo; 2 – orientado para a realização; 3 – diretivo.",
+     "1 – orientado para a realização; 2 – diretivo; 3 – apoiador."
+    ],
+    "c": 2,
+    "notas": [
+     "Esclarecer e programar o trabalho é diretivo.",
+     "Metas desafiadoras indicam orientação para a realização, não participação.",
+     "Correta: diretivo, orientado para a realização e apoiador.",
+     "Esclarecer tarefas não é participativo, e cuidar do bem-estar não é diretivo.",
+     "Esclarecer tarefas é diretivo, não orientado para a realização."
+    ],
+    "com": "House descreve quatro comportamentos: diretivo, apoiador, participativo e orientado para a realização. O líder escolhe conforme a equipe e a tarefa."
+   },
+   {
+    "id": "caminho-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo a teoria do caminho-meta, o comportamento participativo do líder caracteriza-se por:",
+    "alts": [
+     "definir sozinho as tarefas, os prazos e os procedimentos que a equipe deve seguir.",
+     "consultar os liderados e considerar suas sugestões antes de decidir.",
+     "fixar metas desafiadoras e esperar alto desempenho.",
+     "deixar o grupo sem orientação.",
+     "trocar recompensas por desempenho."
+    ],
+    "c": 1,
+    "notas": [
+     "Isso é comportamento diretivo.",
+     "Correta: o participativo consulta a equipe e usa suas sugestões.",
+     "Isso é orientação para a realização.",
+     "Ausência de orientação não é um dos comportamentos de House.",
+     "Troca de recompensas é característica da liderança transacional."
+    ],
+    "com": "No caminho-meta, o líder esclarece o caminho até a meta e remove obstáculos, usando o comportamento mais adequado à equipe e à tarefa."
+   }
+  ]
+ },
+ {
+  "id": "transformacional",
+  "titulo": "Transacional e transformacional",
+  "exp": "<p>As abordagens mais recentes, a partir de James MacGregor Burns e Bernard Bass, distinguem dois tipos de liderança:</p><ul><li><b>Transacional</b>: baseada em <b>trocas</b>. O líder define metas e papéis e oferece recompensas pelo desempenho, ou corrige desvios. Funciona bem para manter a rotina e os resultados combinados.</li><li><b>Transformacional</b>: o líder <b>inspira</b> os liderados a ir além dos próprios interesses em favor do grupo. Seus componentes são a <b>influência idealizada</b> (carisma), a <b>motivação inspiradora</b>, o <b>estímulo intelectual</b> e a <b>consideração individualizada</b>.</li></ul><p>As duas se complementam: a transformacional amplia os efeitos da transacional. Outra abordagem cobrada é a <b>liderança servidora</b>, de Robert Greenleaf, em que o líder coloca as necessidades da equipe em primeiro lugar.</p>",
+  "con": [
+   "transacional",
+   "transformacional",
+   "carisma",
+   "motivação inspiradora",
+   "estímulo intelectual",
+   "consideração individualizada",
+   "liderança servidora"
+  ],
+  "ex": [
+   [
+    "Bônus para quem atingir a meta do mês.",
+    "transacional"
+   ],
+   [
+    "Inspirar a equipe com uma visão de futuro do órgão.",
+    "transformacional"
+   ],
+   [
+    "Incentivar novas ideias e questionar o jeito antigo de fazer.",
+    "estímulo intelectual"
+   ]
+  ],
+  "at": "Transacional = troca (recompensa por desempenho). Transformacional = inspiração e mudança. Elas não são opostas: a transformacional amplia os efeitos da transacional.",
+  "qs": [
+   {
+    "id": "transformacional",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A liderança transacional caracteriza-se por",
+    "alts": [
+     "inspirar os liderados a superar os próprios interesses em nome de uma visão.",
+     "estimular o questionamento de práticas e a criatividade.",
+     "basear a relação com os liderados na troca de recompensas por desempenho.",
+     "colocar as necessidades da equipe acima das do líder, como na liderança servidora.",
+     "depender exclusivamente de traços inatos de carisma."
+    ],
+    "c": 2,
+    "notas": [
+     "Isso descreve a liderança transformacional.",
+     "Estímulo intelectual é componente da transformacional.",
+     "Correta: a transacional se baseia em trocas.",
+     "Isso descreve a liderança servidora.",
+     "A transacional não depende de carisma."
+    ],
+    "com": "Na transacional, o acordo é claro: desempenho em troca de recompensa, com correção quando há desvios."
+   },
+   {
+    "id": "transformacional-2",
+    "tipo": "Situação",
+    "trecho": "Um novo diretor apresentou uma visão inspiradora para o futuro do órgão, incentivou a equipe a propor soluções criativas e passou a acompanhar o desenvolvimento de cada servidor.",
+    "en": "As características descritas são típicas da liderança:",
+    "alts": [
+     "transacional.",
+     "liberal.",
+     "empobrecida (1.1).",
+     "transformacional.",
+     "autocrática."
+    ],
+    "c": 3,
+    "notas": [
+     "Não há troca de recompensas no caso.",
+     "O diretor participa ativamente.",
+     "O 1.1 tem pouca preocupação com produção e com pessoas.",
+     "Correta: visão inspiradora, estímulo intelectual e consideração individualizada.",
+     "Ele envolve a equipe em vez de centralizar."
+    ],
+    "com": "Visão inspiradora (motivação inspiradora), novas ideias (estímulo intelectual) e atenção a cada servidor (consideração individualizada) são componentes da liderança transformacional."
+   },
+   {
+    "id": "transformacional-3",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "São componentes da liderança transformacional, EXCETO:",
+    "alts": [
+     "influência idealizada.",
+     "motivação inspiradora.",
+     "estímulo intelectual.",
+     "consideração individualizada.",
+     "recompensa contingente ao desempenho."
+    ],
+    "c": 4,
+    "notas": [
+     "Componente da transformacional (carisma).",
+     "Componente da transformacional.",
+     "Componente da transformacional.",
+     "Componente da transformacional.",
+     "Correta (é a exceção): recompensa contingente é típica da liderança transacional."
+    ],
+    "com": "Os quatro componentes da transformacional: influência idealizada, motivação inspiradora, estímulo intelectual e consideração individualizada."
+   },
+   {
+    "id": "transformacional-4",
+    "tipo": "Situação",
+    "trecho": "A chefia combinou com a equipe que, atingida a meta mensal de atendimentos, cada servidor teria uma folga adicional. Quando a meta não era cumprida, a folga não era concedida.",
+    "en": "A conduta da chefia é típica da liderança:",
+    "alts": [
+     "transformacional.",
+     "transacional.",
+     "carismática.",
+     "liberal.",
+     "servidora."
+    ],
+    "c": 1,
+    "notas": [
+     "A transformacional inspira e desenvolve, indo além das trocas.",
+     "Correta: há troca de recompensa por desempenho (recompensa contingente).",
+     "A conduta não se baseia no carisma do líder.",
+     "No estilo liberal, o líder quase não participa.",
+     "A liderança servidora prioriza servir às necessidades da equipe."
+    ],
+    "com": "A liderança transacional se baseia em trocas: recompensa contingente ao desempenho e acompanhamento de desvios."
+   },
+   {
+    "id": "transformacional-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre as lideranças transacional e transformacional.",
+    "itens": [
+     "A transformacional estimula os liderados a questionar pressupostos e buscar soluções criativas.",
+     "A transacional baseia-se em trocas e na recompensa contingente ao desempenho.",
+     "A transformacional dispensa visão de futuro e inspiração.",
+     "A consideração individualizada envolve atenção às necessidades de desenvolvimento de cada liderado."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1, apenas.",
+     "2 e 4, apenas.",
+     "1, 2 e 4, apenas.",
+     "1 e 3, apenas.",
+     "1 e 2, apenas."
+    ],
+    "c": 2,
+    "notas": [
+     "Faltaram a 2 e a 4, que também estão corretas.",
+     "Faltou a 1, que também está correta.",
+     "Correta: só a 3 está errada.",
+     "A 3 está errada. Faltaram a 2 e a 4, que também estão corretas.",
+     "Faltou a 4, que também está correta."
+    ],
+    "com": "1) Certo: é o estímulo intelectual. 2) Certo: é a recompensa contingente. 3) Errado: visão de futuro e inspiração são centrais (motivação inspiradora). 4) Certo: é a consideração individualizada. Componentes da transformacional: influência idealizada (carisma), motivação inspiradora, estímulo intelectual e consideração individualizada."
+   }
+  ]
+ }
 ];
 
 const CFG = {"id": "lideranca", "name": "Liderança", "key": "lideranca-fade-v1", "h1": "Teorias da liderança", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": {"src": "lideranca-intro.mp4", "poster": "lideranca-intro.jpg", "label": "Vídeo: teorias da liderança, em 3 minutos e meio", "cap": "As principais teorias da liderança, em 3 minutos e meio. Vídeo com narração."}, "about": "São 50 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Liderança faz parte de Gestão de Pessoas nos conhecimentos específicos de Assistente em Administração do edital da UFPE de 2026."};
@@ -942,7 +2073,8 @@ Q.forEach(q => {
   q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
 });
 
-let st = { ans:{}, prova:null, provas:0, ord:{}, red:{} };
+const MIG = 'afirm-2026-12';
+let st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG };
 const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'', retry:new Set(), ganho:{} };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
 try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
@@ -960,21 +2092,24 @@ function novaOrdem(q, antiga){
 function ordem(q){ if (!okPerm(st.ord[q.id], q.alts.length)) { st.ord[q.id] = novaOrdem(q); save(); } return st.ord[q.id]; }
 
 function normalize(s){
+  /* em 23/12/2026 as questões de afirmativas ganharam novas alternativas: respostas antigas delas são descartadas uma vez */
+  const velha = s.mig !== MIG;
+  const reset = k => velha && QI[k] && QI[k].tipo === 'Afirmativas';
   const ans = {};
-  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k]) && !reset(k)) ans[k] = s.ans[k];
   let p = s.prova || null;
   if (p && Array.isArray(p.order)) {
     if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id);
     p.order = p.order.filter(id => QI[id]);
-    if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+    if (!p.order.length) p = null; else { p.resp = p.resp || {}; for (const k in p.resp) if (reset(k)) delete p.resp[k]; p.i = Math.min(p.i || 0, p.order.length - 1); }
   } else p = null;
   const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
   const ord = {};
-  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length)) ord[k] = s.ord[k];
-  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length)) po[k] = p.ord[k]; p.ord = po; }
+  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length) && !reset(k)) ord[k] = s.ord[k];
+  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length) && !reset(k)) po[k] = p.ord[k]; p.ord = po; }
   const red = {};
   for (const k in (s.red || {})) { const v = s.red[k]; if (v && typeof v === 'object') red[k] = { txt:String(v.txt || ''), chk:(v.chk && typeof v.chk === 'object') ? v.chk : {}, nota:Number.isInteger(v.nota) ? v.nota : null, em:v.em || null }; }
-  return { ans, prova:p, provas, ord, red };
+  return { ans, prova:p, provas, ord, red, mig:MIG };
 }
 
 const stats = () => {
@@ -1044,7 +2179,7 @@ $('#aside').addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
   if (f) { e.preventDefault(); ui.status = f.dataset.f; ui.topic = 'all'; if (location.hash.length > 1) location.hash = ''; else home(); return; }
   if (e.target.closest('#reset')) { $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="pill" id="rsYes">Apagar</button><button type="button" class="opill" id="rsNo">Cancelar</button></div>'; return; }
-  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0 }; ui.open.clear(); save(); route(); return; }
+  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG }; ui.open.clear(); save(); route(); return; }
   if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
 });
 

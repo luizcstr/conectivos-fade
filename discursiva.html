@@ -508,379 +508,1629 @@ const JOGO = (() => {
 })();
 
 const T = [
-{ id:"disc-edital", titulo:"A discursiva no edital da UFPE",
-  exp:"<p>No concurso da UFPE (Edital nº 12/2026, executado pela FADE/UFPE), a <b>prova discursiva é exclusiva do cargo de Assistente em Administração</b> e tem caráter eliminatório e classificatório. Ela é aplicada no mesmo dia e no mesmo tempo da prova objetiva: <b>4h30 para as duas</b>.</p><ul><li><b>O que se escreve:</b> um texto de um <b>gênero da esfera administrativa</b>, seguindo uma Proposta de Produção de Texto e suas instruções, em língua portuguesa formal escrita.</li><li><b>Tamanho:</b> de <b>15 a 20 linhas</b>. Fora desse intervalo, a nota é zero.</li><li><b>Nota:</b> de <b>0 a 100</b>. Quem tira <b>menos de 40</b> é eliminado.</li><li><b>Peso:</b> a nota final é (objetiva × 6 + discursiva × 4) ÷ 10. A discursiva vale <b>40%</b>.</li><li><b>Quem é corrigido:</b> só candidatos com pelo menos 60 na objetiva, entre os <b>500 mais bem classificados</b> (325 da ampla concorrência e o restante distribuído entre as cotas).</li><li>Cada texto é corrigido por <b>dois avaliadores</b>; um terceiro entra quando as notas divergem muito.</li></ul><p>Por isso a discursiva pede um preparo próprio: além de saber redação oficial, é preciso treinar o formato, o tamanho e os critérios da banca.</p>",
-  con:["gênero da esfera administrativa","15 a 20 linhas","0 a 100 pontos","peso 4","nota mínima 40","500 corrigidos"],
-  ex:[["Nota final = (PO × 6 + PD × 4) ÷ 10","a discursiva vale 40%"],["Discursiva com 14 linhas","nota zero"],["Discursiva com nota 38","eliminado"]],
-  at:"A discursiva só é corrigida para quem fica entre os 500 mais bem classificados na objetiva. Treinar a objetiva também é treinar para ter a redação corrigida.",
-  qs:[
-  { id:"disc-edital", tipo:"Conceito", trecho:null,
-    en:"De acordo com o Edital nº 12/2026 da UFPE, a prova discursiva do cargo de Assistente em Administração exige um texto:",
-    alts:["dissertativo-argumentativo sobre tema da atualidade, com 25 a 30 linhas.","de gênero da esfera administrativa, conforme a proposta, com 15 a 20 linhas.","narrativo, com até 15 linhas, sobre a experiência profissional do candidato.","de gênero livre, com no mínimo 20 linhas.","técnico, em forma de parecer jurídico, com 30 linhas."], c:1,
-    notas:["O edital pede um gênero da esfera administrativa, não uma dissertação.","Correta: gênero da esfera administrativa, com 15 a 20 linhas.","Não se pede narrativa pessoal.","O gênero é definido pela proposta, e o máximo é 20 linhas.","Não há exigência de parecer jurídico nem de 30 linhas."],
-    com:"O candidato segue uma Proposta de Produção de Texto e escreve um texto da esfera administrativa, em português formal, entre 15 e 20 linhas." },
-  { id:"disc-edital-2", tipo:"Situação", trecho:"Ana fez 80 pontos na prova objetiva e 50 na discursiva.",
-    en:"Pela fórmula do edital, a nota final de classificação de Ana é:",
-    alts:["65.","68.","62.","72.","130."], c:1,
-    notas:["Seria a média simples, mas os pesos são 6 e 4.","Correta: (80 × 6 + 50 × 4) ÷ 10 = (480 + 200) ÷ 10 = 68.","Inverte os pesos: (80 × 4 + 50 × 6) ÷ 10 = 62.","Não corresponde à fórmula.","A soma simples não é a fórmula do edital."],
-    com:"Cálculo: (80 × 6 + 50 × 4) ÷ 10 = 680 ÷ 10 = 68." },
-  { id:"disc-edital-3", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a prova discursiva de Assistente em Administração.",
-    itens:["A nota vai de 0 a 100 pontos.","O candidato com nota inferior a 40 na discursiva é eliminado.","Todos os candidatos presentes têm a discursiva corrigida.","A discursiva é aplicada no mesmo período da prova objetiva."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","1, 2 e 4.","2 e 3.","3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 3 está errada.","Correta: só a afirmação 3 está errada.","A 3 está errada.","A 3 está errada.","A 3 está errada: só os 500 mais bem classificados na objetiva são corrigidos."],
-    com:"1) Certo. 2) Certo. 3) Errado: são corrigidas as discursivas dos 500 mais bem classificados que tiverem pelo menos 60 na objetiva. 4) Certo: as duas provas somam 4h30." },
-  { id:"disc-edital-4", tipo:"Conceito", trecho:null,
-    en:"Segundo o edital, a prova discursiva tem peso, na nota final de classificação, de:",
-    alts:["10%.","25%.","40%.","50%.","60%."], c:2,
-    notas:["O peso é bem maior.","Não corresponde à fórmula.","Correta: a discursiva tem peso 4 em 10.","As duas provas não têm o mesmo peso.","60% é o peso da objetiva."],
-    com:"Nota final = (PO × 6 + PD × 4) ÷ 10. A objetiva vale 60%, e a discursiva, 40%." },
-  { id:"disc-edital-5", tipo:"Situação", trecho:"Na correção de uma discursiva, o avaliador 1 deu 82 pontos, e o avaliador 2 deu 55.",
-    en:"Segundo o edital, nesse caso:",
-    alts:["vale a maior nota.","vale a menor nota.","a prova é anulada.","um terceiro avaliador revisa o texto, pois as notas divergem em 25 pontos ou mais.","o candidato faz nova prova."], c:3,
-    notas:["O edital não manda usar a maior nota.","O edital não manda usar a menor nota.","Divergência entre avaliadores não anula a prova.","Correta: diferença de 27 pontos exige um terceiro avaliador.","Não há nova prova."],
-    com:"O texto é corrigido por dois avaliadores. Um terceiro entra, entre outros casos, quando os totais diferem em 25 pontos ou mais." } ] },
-
-{ id:"criterios", titulo:"Critérios de correção da FADE",
-  exp:"<p>O edital lista <b>cinco critérios</b> para corrigir a discursiva. Conheça cada um, porque é por eles que o seu texto será lido:</p><ul><li><b>AT – Apropriação temática:</b> tratar do tema pedido por completo, sem se afastar da proposta.</li><li><b>GT – Fidelidade ao gênero textual:</b> seguir o formato, os padrões linguísticos e a estrutura do gênero pedido (por exemplo, o padrão ofício).</li><li><b>LA – Leitura analítica:</b> construir a argumentação a partir dos <b>textos de referência</b> (a coletânea), com recursos variados.</li><li><b>CL – Coesão e léxico:</b> fluidez do texto, vocabulário e articulação entre frases e parágrafos.</li><li><b>AL – Adequação à linguagem escrita:</b> norma-padrão: sintaxe, gramática, ortografia e registro formal.</li></ul><p>No item da discursiva, o edital lista os critérios, mas não informa quantos pontos vale cada um. Treine como se todos pesassem igualmente.</p>",
-  con:["AT","GT","LA","CL","AL","coletânea"],
-  ex:[["Usou os dados dos textos de referência com outras palavras","Leitura analítica"],["Escreveu ofício com vocativo e fecho corretos","Fidelidade ao gênero"],["Revisou concordância e crase","Adequação à linguagem escrita"]],
-  at:"Leitura analítica é usar a coletânea a seu favor. Copiar trechos dela, em qualquer quantidade, zera a prova.",
-  qs:[
-  { id:"criterios", tipo:"Associação", trecho:null,
-    en:"Associe as situações aos critérios de correção previstos no edital.",
-    itens:["O candidato usou dados dos textos de referência para justificar a solicitação.","O candidato seguiu a estrutura do padrão ofício, com vocativo e fecho adequados.","O candidato revisou concordância, regência e ortografia."],
-    fecho:"A associação correta é:",
-    alts:["1 – AT; 2 – GT; 3 – CL.","1 – LA; 2 – GT; 3 – AL.","1 – CL; 2 – AT; 3 – AL.","1 – LA; 2 – AL; 3 – GT.","1 – GT; 2 – LA; 3 – AL."], c:1,
-    notas:["Usar a coletânea é leitura analítica, e gramática é adequação à linguagem escrita.","Correta: leitura analítica, fidelidade ao gênero e adequação à linguagem escrita.","Usar dados da coletânea não é coesão, e a estrutura do ofício não é apropriação temática.","A estrutura do gênero é GT, e a revisão gramatical é AL.","Usar a coletânea é LA, e a estrutura do gênero é GT."],
-    com:"AT: tema. GT: gênero. LA: uso analítico da coletânea. CL: coesão e vocabulário. AL: norma-padrão." },
-  { id:"criterios-2", tipo:"Conceito", trecho:null,
-    en:"Segundo o edital, o critério “Coesão e léxico (CL)” avalia:",
-    alts:["se o texto trata do tema por completo.","a fluidez do texto, o vocabulário e a articulação entre frases e parágrafos.","se o texto segue a estrutura do gênero pedido.","o aproveitamento dos textos de referência.","a letra e a apresentação da folha."], c:1,
-    notas:["Isso é apropriação temática (AT).","Correta: fluidez, vocabulário e articulação.","Isso é fidelidade ao gênero (GT).","Isso é leitura analítica (LA).","Apresentação da folha não é um dos cinco critérios."],
-    com:"Conectivos bem escolhidos, parágrafos encadeados e vocabulário preciso pontuam em Coesão e léxico." },
-  { id:"criterios-3", tipo:"Situação", trecho:"A proposta pedia um ofício solicitando a ampliação do horário da biblioteca. O candidato escreveu um ofício correto, mas tratou apenas da compra de novos livros.",
-    en:"O critério mais diretamente afetado é:",
-    alts:["Coesão e léxico (CL).","Adequação à linguagem escrita (AL).","Apropriação temática (AT).","Fidelidade ao gênero textual (GT).","Nenhum, pois o gênero foi respeitado."], c:2,
-    notas:["O problema não está na articulação do texto.","O problema não está na gramática.","Correta: ele se afastou do tema pedido; se fugir totalmente, a nota é zero.","O gênero (ofício) foi respeitado.","Respeitar o gênero não compensa fugir do tema."],
-    com:"Tratar de assunto diferente do pedido afeta a apropriação temática. A fuga total ao tema leva à nota zero." },
-  { id:"criterios-4", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a leitura analítica (LA).",
-    itens:["Os textos de referência servem de base para os argumentos do candidato.","É recomendável transcrever trechos inteiros da coletânea para garantir fidelidade.","Reescrever os dados da coletânea com as próprias palavras é a forma adequada de usá-los.","A coletânea pode ser ignorada, pois só o gênero é avaliado."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","1 e 2.","2 e 4.","1, 2 e 3.","3 e 4."], c:0,
-    notas:["Correta: só as afirmações 1 e 3 estão certas.","A 2 está errada: copiar trechos zera a prova.","A 2 e a 4 estão erradas.","A 2 está errada.","A 4 está errada."],
-    com:"1) Certo. 2) Errado: cópia de textos, em qualquer quantidade, leva à nota zero. 3) Certo. 4) Errado: a coletânea é a base do critério LA." },
-  { id:"criterios-5", tipo:"Exceção", trecho:null,
-    en:"São critérios de correção da discursiva previstos no edital, EXCETO:",
-    alts:["apropriação temática.","fidelidade ao gênero textual.","leitura analítica.","caligrafia artística.","adequação à linguagem escrita."], c:3,
-    notas:["Está no edital (AT).","Está no edital (GT).","Está no edital (LA).","Correta: caligrafia artística não é critério; a letra precisa apenas ser legível.","Está no edital (AL)."],
-    com:"Os cinco critérios: apropriação temática, fidelidade ao gênero, leitura analítica, coesão e léxico, adequação à linguagem escrita." } ] },
-
-{ id:"nota-zero", titulo:"O que zera a discursiva",
-  exp:"<p>O edital lista as situações que levam à <b>nota zero</b>, verificadas nesta ordem:</p><ul><li><b>Formas elementares de anulação (FEA):</b> folha em branco; texto <b>fora do intervalo de 15 a 20 linhas</b>; ofensas ou diálogo com o avaliador; desenhos; <b>assinatura ou marca que identifique o candidato</b> na área do texto; outras violações éticas.</li><li><b>Fuga total ao tema (FT):</b> texto sobre outro assunto.</li><li><b>Fuga total ao gênero (FG):</b> texto em formato completamente diferente do gênero pedido.</li><li><b>Cópia de textos (CT):</b> trechos copiados da prova objetiva ou dos textos de referência, <b>em qualquer quantidade ou proporção</b>.</li></ul><p>Cuidado especial com a identificação: em redação oficial existe o campo do signatário. <b>Nunca escreva o seu nome</b>. Use exatamente a identificação que a proposta indicar.</p>",
-  con:["FEA","fuga ao tema","fuga ao gênero","cópia","identificação","15 a 20 linhas"],
-  ex:[["Assinou o ofício com o próprio nome","nota zero"],["Escreveu 21 linhas","nota zero"],["Copiou uma frase da coletânea","nota zero"]],
-  at:"O signatário do ofício deve ser o que a proposta indicar, por exemplo [NOME DO SIGNATÁRIO]. O seu nome verdadeiro vira marca de identificação.",
-  qs:[
-  { id:"nota-zero", tipo:"Exceção", trecho:null,
-    en:"Segundo o edital, levam à nota zero na discursiva, EXCETO:",
-    alts:["texto com 13 linhas.","cópia de um trecho dos textos de referência.","assinatura do candidato na área do texto.","texto com 18 linhas e alguns erros de acentuação.","texto sobre assunto completamente diferente do proposto."], c:3,
-    notas:["Fora de 15 a 20 linhas: nota zero.","Cópia de textos: nota zero.","Identificação do candidato: nota zero.","Correta: erros de acentuação tiram pontos em AL, mas não zeram a prova.","Fuga total ao tema: nota zero."],
-    com:"Erros gramaticais reduzem a nota no critério AL. Já tamanho fora do intervalo, cópia, identificação e fuga total zeram a prova." },
-  { id:"nota-zero-2", tipo:"Situação", trecho:"Na proposta, pedia-se que o ofício fosse assinado por “[NOME DO SIGNATÁRIO], Pró-Reitor de Gestão de Pessoas”. O candidato escreveu, ao final, o próprio nome completo.",
-    en:"Nesse caso, segundo o edital:",
-    alts:["o candidato perde pontos apenas em AL.","não há prejuízo, pois o signatário é parte do gênero.","a prova recebe nota zero, pois há marca que identifica o candidato.","o avaliador substitui o nome e corrige normalmente.","o texto é corrigido com desconto de 10 pontos."], c:2,
-    notas:["Não é só um problema de linguagem.","O signatário deve ser o indicado na proposta.","Correta: assinatura ou marca de identificação leva à nota zero.","O edital não prevê essa substituição.","O edital não prevê desconto fixo nesse caso."],
-    com:"Use exatamente a identificação dada pela proposta. Nome próprio, rubrica ou qualquer marca pessoal na área do texto zera a prova." },
-  { id:"nota-zero-3", tipo:"Conceito", trecho:null,
-    en:"Sobre a cópia de textos (CT) prevista no edital, é correto afirmar que:",
-    alts:["só zera a prova se ultrapassar metade do texto.","cópia de trechos da coletânea ou da prova objetiva, em qualquer quantidade, leva à nota zero.","copiar da coletânea é permitido, desde que entre aspas.","só a cópia da prova objetiva é proibida.","a cópia apenas reduz a nota em leitura analítica."], c:1,
-    notas:["O edital fala em qualquer quantidade ou proporção.","Correta: qualquer cópia leva à nota zero.","Aspas não tornam a cópia permitida.","A coletânea também está incluída.","A cópia zera a prova, não apenas reduz a nota."],
-    com:"Use as informações da coletânea, mas reescreva com as suas palavras. Copiar, mesmo uma frase, é causa de nota zero." },
-  { id:"nota-zero-4", tipo:"Afirmativas", trecho:null,
-    en:"Analise as situações quanto à nota zero na discursiva.",
-    itens:["Texto com 15 linhas sobre o tema pedido.","Texto em forma de poema, quando a proposta pedia um ofício.","Texto com 22 linhas.","Texto com desenho de uma assinatura estilizada."],
-    fecho:"Levam à nota zero, apenas:",
-    alts:["1 e 2.","2 e 3.","2, 3 e 4.","1, 3 e 4.","1, 2, 3 e 4."], c:2,
-    notas:["15 linhas está dentro do intervalo.","Falta a 4: desenho e marca de identificação também zeram.","Correta: fuga ao gênero, excesso de linhas e desenho ou marca de identificação.","15 linhas está dentro do intervalo, e o poema zera a prova.","A 1 não leva à nota zero."],
-    com:"1) Dentro de 15 a 20 linhas: correto. 2) Fuga total ao gênero: zero. 3) Acima de 20 linhas: zero. 4) Desenho e marca: zero." },
-  { id:"nota-zero-5", tipo:"Conceito", trecho:null,
-    en:"A fuga total ao gênero textual (FG) ocorre quando o candidato:",
-    alts:["comete erros de concordância.","usa o fecho “Atenciosamente” em vez de “Respeitosamente”.","escreve em formato completamente diferente do gênero pedido.","esquece o número do ofício.","escreve 16 linhas."], c:2,
-    notas:["Isso afeta AL.","Isso é falha no gênero, mas não fuga total.","Correta: é a troca total de formato, como escrever uma narrativa no lugar de um ofício.","Falha pontual de estrutura não é fuga total.","16 linhas está dentro do intervalo."],
-    com:"Fuga total ao gênero é abandonar o formato pedido. Falhas pontuais, como fecho errado, tiram pontos em GT, mas não zeram a prova." } ] },
-
-{ id:"atributos", titulo:"Atributos da redação oficial",
-  exp:"<p>O Manual de Redação da Presidência da República (3ª edição, 2018) lista os atributos que todo texto oficial deve ter:</p><ul><li><b>Clareza e precisão:</b> o leitor entende de primeira, sem duplo sentido.</li><li><b>Objetividade:</b> ir direto ao assunto, sem rodeios.</li><li><b>Concisão:</b> dizer o máximo com o mínimo de palavras, sem cortar informação necessária.</li><li><b>Coesão e coerência:</b> ideias bem ligadas e sem contradição.</li><li><b>Impessoalidade:</b> sem impressões pessoais; quem fala é o órgão público.</li><li><b>Formalidade e padronização:</b> tratamento adequado e formato uniforme.</li><li><b>Uso da norma padrão</b> da língua portuguesa.</li></ul>",
-  con:["clareza","precisão","objetividade","concisão","impessoalidade","formalidade","padronização","norma padrão"],
-  ex:[["“Solicito a ampliação do horário da biblioteca.”","objetivo e conciso"],["“Venho, por meio deste, mui respeitosamente, solicitar...”","prolixo"],["“Acho muito injusto que...”","fere a impessoalidade"]],
-  at:"Concisão não é cortar informação: é cortar palavras desnecessárias. O texto curto que omite dados essenciais perde clareza.",
-  qs:[
-  { id:"atributos", tipo:"Exceção", trecho:null,
-    en:"Segundo o Manual de Redação da Presidência da República, são atributos da redação oficial, EXCETO:",
-    alts:["clareza e precisão.","concisão.","impessoalidade.","pessoalidade afetiva.","formalidade e padronização."], c:3,
-    notas:["É atributo.","É atributo.","É atributo.","Correta: a redação oficial é impessoal, sem marcas afetivas.","É atributo."],
-    com:"Atributos: clareza e precisão, objetividade, concisão, coesão e coerência, impessoalidade, formalidade e padronização, e uso da norma padrão." },
-  { id:"atributos-2", tipo:"Reescrita", trecho:"“Venho, por meio deste, mui respeitosamente, vir à presença de Vossa Senhoria para solicitar a gentileza de verificar a possibilidade de ampliação do horário de funcionamento da biblioteca setorial.”",
-    en:"Assinale a reescrita que melhor atende à concisão e à objetividade, sem perda de informação.",
-    alts:["“Solicito a ampliação do horário de funcionamento da biblioteca setorial.”","“Solicito algo sobre a biblioteca.”","“Venho solicitar, mui respeitosamente, a ampliação do horário.”","“A biblioteca precisa mudar.”","“Gostaria muito, se possível, de pedir que talvez o horário da biblioteca fosse ampliado.”"], c:0,
-    notas:["Correta: direto, completo e formal.","Perde a informação principal.","Mantém fórmulas desnecessárias e perde “setorial”.","Vago e informal.","Prolixo e cheio de rodeios."],
-    com:"Concisão: retirar palavras inúteis (“venho, por meio deste”, “mui respeitosamente”) sem perder o conteúdo do pedido." },
-  { id:"atributos-3", tipo:"Situação", trecho:"Em um ofício, o servidor escreveu: “Considero absurdo e lamentável que o setor de compras ainda não tenha respondido ao nosso pedido.”",
-    en:"O trecho desrespeita principalmente o atributo da:",
-    alts:["concisão.","impessoalidade.","padronização gráfica.","norma padrão.","coesão."], c:1,
-    notas:["O trecho não é longo.","Correta: há julgamento pessoal (“absurdo e lamentável”), impróprio na comunicação oficial.","Não há problema de formatação.","Não há erro gramatical.","As ideias estão ligadas."],
-    com:"Na redação oficial, quem comunica é o órgão. Juízos pessoais devem dar lugar a fatos: “Até a presente data, não houve resposta ao Ofício nº 15/2026.”" },
-  { id:"atributos-4", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre os atributos da redação oficial.",
-    itens:["Clareza é permitir que o texto seja entendido sem esforço e sem ambiguidade.","Concisão autoriza omitir informações essenciais para encurtar o texto.","Formalidade inclui o uso adequado dos pronomes de tratamento.","Gírias são aceitáveis quando o destinatário é colega do mesmo setor."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","1 e 2.","2 e 4.","3 e 4.","1, 2 e 3."], c:0,
-    notas:["Correta: só as afirmações 1 e 3 estão certas.","A 2 está errada.","A 2 e a 4 estão erradas.","A 4 está errada.","A 2 está errada."],
-    com:"1) Certo. 2) Errado: concisão corta palavras, não informações. 3) Certo. 4) Errado: a comunicação oficial é formal, mesmo entre colegas." },
-  { id:"atributos-5", tipo:"Conceito", trecho:null,
-    en:"A padronização na redação oficial tem como objetivo principal:",
-    alts:["valorizar o estilo pessoal de cada servidor.","garantir uniformidade e facilitar a leitura e o arquivamento das comunicações.","tornar o texto mais longo e solene.","permitir o uso livre de fontes e cores.","dispensar o uso da norma padrão."], c:1,
-    notas:["A padronização reduz marcas pessoais.","Correta: formato uniforme facilita leitura, tramitação e arquivo.","Solenidade excessiva é contrária à concisão.","O Manual define fonte e formatação.","A norma padrão é obrigatória."],
-    com:"Formalidade e padronização: tratamento adequado e formato uniforme em toda a administração." } ] },
-
-{ id:"padrao-oficio", titulo:"O padrão ofício e suas partes",
-  exp:"<p>Na 3ª edição do Manual, a antiga distinção entre <b>ofício, aviso e memorando foi abolida</b>: usa-se o termo <b>ofício</b> nas três hipóteses, num formato único, o <b>padrão ofício</b>. Suas partes, na ordem:</p><ol><li><b>Cabeçalho:</b> brasão e nome do órgão (em documento impresso).</li><li><b>Identificação do expediente</b>, à esquerda: <i>OFÍCIO Nº 652/2018/SAA/SE/MT</i>.</li><li><b>Local e data</b>, à direita: <i>Brasília, 2 de fevereiro de 2018.</i></li><li><b>Endereçamento</b>, à esquerda: forma de tratamento, nome, cargo e endereço.</li><li><b>Assunto</b>, em negrito: resumo curto do tema, com ponto-final.</li><li><b>Vocativo</b>, seguido de vírgula: <i>Senhor Diretor,</i></li><li><b>Texto:</b> introdução, desenvolvimento e conclusão.</li><li><b>Fecho</b>: <i>Respeitosamente,</i> ou <i>Atenciosamente,</i></li><li><b>Identificação do signatário:</b> nome e cargo, centralizados.</li><li><b>Numeração das páginas</b>, obrigatória a partir da segunda.</li></ol>",
-  con:["padrão ofício","identificação do expediente","local e data","endereçamento","assunto","vocativo","fecho","signatário"],
-  ex:[["OFÍCIO Nº 12/2027/PROGEPE/UFPE","identificação, à esquerda"],["Recife, 5 de fevereiro de 2027.","local e data, à direita"],["Assunto: Ampliação do horário da biblioteca.","assunto, em negrito"]],
-  at:"Memorando e aviso não existem mais como tipos separados na 3ª edição: tudo é ofício, no padrão ofício.",
-  qs:[
-  { id:"padrao-oficio", tipo:"Conceito", trecho:null,
-    en:"Segundo a 3ª edição do Manual de Redação da Presidência da República, quanto ao ofício, ao aviso e ao memorando, é correto afirmar que:",
-    alts:["os três continuam distintos, conforme o destinatário.","a distinção foi abolida, e usa-se o termo ofício nas três hipóteses.","o memorando substituiu o ofício e o aviso.","o aviso passou a ser usado apenas entre particulares.","os três foram substituídos pelo correio eletrônico."], c:1,
-    notas:["A distinção foi abolida.","Correta: nomenclatura e diagramação únicas no padrão ofício.","É o contrário: tudo passou a ser ofício.","O aviso deixou de ser um tipo distinto.","O correio eletrônico é outro tipo de comunicação."],
-    com:"Até a 2ª edição havia três tipos (ofício, aviso e memorando). Na 3ª edição, todos seguem o padrão ofício e são chamados de ofício." },
-  { id:"padrao-oficio-2", tipo:"Ordem", trecho:null,
-    en:"Assinale a alternativa que apresenta a ordem correta de algumas partes do padrão ofício.",
-    alts:["vocativo – assunto – endereçamento – texto – fecho.","identificação do expediente – local e data – endereçamento – assunto – vocativo.","local e data – vocativo – identificação do expediente – assunto – fecho.","assunto – identificação do expediente – local e data – texto – vocativo.","endereçamento – fecho – assunto – texto – vocativo."], c:1,
-    notas:["O endereçamento e o assunto vêm antes do vocativo.","Correta: é a sequência do Manual.","A identificação do expediente vem antes do local e data.","A identificação do expediente vem primeiro, e o vocativo antes do texto.","O fecho vem no fim do texto."],
-    com:"Ordem: identificação do expediente, local e data, endereçamento, assunto, vocativo, texto, fecho e identificação do signatário." },
-  { id:"padrao-oficio-3", tipo:"Correção", trecho:null,
-    en:"Assinale a alternativa em que o local e a data estão de acordo com o Manual de Redação da Presidência da República.",
-    alts:["Recife, 05 de Fevereiro de 2027","Recife, 5 de fevereiro de 2027.","Recife, 5/2/2027","Recife, 5 de Fevereiro de 2027.","Recife, aos cinco dias de fevereiro de 2027"], c:1,
-    notas:["Não se usa zero à esquerda, o mês vai em minúscula e há ponto-final.","Correta: sem zero à esquerda, mês em minúscula e ponto-final.","A data vai por extenso no padrão ofício.","O mês vai em minúscula.","Fórmula de ata, não de ofício."],
-    com:"Formato do Manual: “Brasília, 2 de fevereiro de 2018.” Ordinal só no dia 1º (“1º de março”), sem zero à esquerda e com o mês em minúscula." },
-  { id:"padrao-oficio-4", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre as partes do padrão ofício.",
-    itens:["A identificação do expediente fica alinhada à margem esquerda.","O local e a data ficam alinhados à margem direita.","O assunto vem destacado em negrito, logo após a palavra “Assunto:”.","A numeração das páginas é obrigatória a partir da primeira página."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 4.","1, 2 e 3.","2 e 4.","3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 4 está errada.","Correta: só a afirmação 4 está errada.","A 4 está errada.","A 4 está errada.","A 4 está errada: a numeração é obrigatória a partir da segunda página."],
-    com:"1) Certo. 2) Certo. 3) Certo. 4) Errado: a numeração é obrigatória apenas a partir da segunda página." },
-  { id:"padrao-oficio-5", tipo:"Situação", trecho:"Um servidor precisa comunicar formalmente ao diretor de outro setor da mesma universidade a nova escala de atendimento.",
-    en:"De acordo com a 3ª edição do Manual, o expediente adequado é:",
-    alts:["o memorando, por ser comunicação interna.","o aviso, por ser entre setores.","o ofício, no padrão ofício.","a mensagem, por ser entre chefes.","a exposição de motivos."], c:2,
-    notas:["O memorando deixou de ser um tipo distinto.","O aviso deixou de ser um tipo distinto.","Correta: comunicações internas ou externas seguem o padrão ofício.","Mensagem é a comunicação entre Chefes de Poder.","Exposição de motivos é dirigida ao Presidente da República."],
-    com:"Mesmo na comunicação interna, que antes era o memorando, usa-se hoje o ofício no padrão ofício." } ] },
-
-{ id:"tratamento", titulo:"Pronomes de tratamento e vocativo",
-  exp:"<p>O Manual define a forma de tratamento, o endereçamento e o vocativo conforme o destinatário:</p><ul><li><b>Vossa Excelência</b>: altas autoridades, como Presidente da República, Ministros de Estado, Senadores e Deputados. Endereçamento: <i>A Sua Excelência o Senhor</i>. Vocativo: <i>Senhor Ministro,</i></li><li><b>Excelentíssimo Senhor</b> + cargo: vocativo <b>só para Chefes de Poder</b> (ex.: <i>Excelentíssimo Senhor Presidente da República,</i>).</li><li><b>Vossa Senhoria</b>: demais autoridades. Endereçamento: <i>Ao Senhor</i> ou <i>À Senhora</i>. Vocativo: <i>Senhor Diretor,</i> / <i>Senhora Coordenadora,</i>. Não se usa “A Sua Senhoria o Senhor”.</li><li>Para particulares, o vocativo pode ser <i>Senhor</i> ou <i>Senhora</i>.</li></ul><p><b>Concordância:</b> os pronomes de tratamento levam o verbo e os possessivos para a <b>3ª pessoa</b> (Vossa Senhoria <i>receberá seu</i> certificado), e o gênero concorda com a pessoa. <b>Abolidos:</b> “Digníssimo” (DD.) e “Ilustríssimo” (Ilmo.). Evite “doutor” sem critério.</p>",
-  con:["Vossa Excelência","Vossa Senhoria","A Sua Excelência o Senhor","Ao Senhor","vocativo","3ª pessoa","Digníssimo","Ilustríssimo"],
-  ex:[["A Sua Excelência o Senhor / Ministro de Estado da Educação","endereçamento para Excelência"],["Ao Senhor / Diretor de Administração","endereçamento para Senhoria"],["Vossa Senhoria está convidado para a reunião.","concordância de 3ª pessoa e gênero"]],
-  at:"Pegadinha frequente: “Ilustríssimo” e “Digníssimo” foram abolidos, e o endereçamento para Vossa Senhoria é “Ao Senhor”, não “A Sua Senhoria o Senhor”.",
-  qs:[
-  { id:"tratamento", tipo:"Correção", trecho:null,
-    en:"Assinale a alternativa que apresenta endereçamento adequado a um diretor de departamento, segundo o Manual.",
-    alts:["Ilustríssimo Senhor Diretor","A Sua Senhoria o Senhor Diretor","Ao Senhor<br>[Nome]<br>Diretor do Departamento de Contabilidade","Digníssimo Senhor Diretor","A Vossa Excelência o Diretor"], c:2,
-    notas:["“Ilustríssimo” foi abolido.","O Manual não usa “A Sua Senhoria o Senhor”.","Correta: “Ao Senhor”, nome e cargo.","“Digníssimo” foi abolido.","Diretor de departamento recebe Vossa Senhoria, e o endereçamento usa “Sua”."],
-    com:"Para Vossa Senhoria, o endereçamento é “Ao Senhor” ou “À Senhora”, seguido de nome, cargo e endereço." },
-  { id:"tratamento-2", tipo:"Conceito", trecho:null,
-    en:"Segundo o Manual, o vocativo “Excelentíssimo Senhor” seguido do cargo é empregado:",
-    alts:["para qualquer autoridade com Vossa Excelência.","apenas para os Chefes de Poder.","para diretores e coordenadores.","para particulares.","em todos os ofícios externos."], c:1,
-    notas:["Para as demais autoridades com Vossa Excelência, usa-se “Senhor” + cargo.","Correta: é reservado aos Chefes de Poder.","Diretores recebem “Senhor Diretor,”.","Particulares recebem “Senhor” ou “Senhora”.","Não é regra para todo ofício externo."],
-    com:"Chefes de Poder: “Excelentíssimo Senhor Presidente da República,”. Demais autoridades: “Senhor Ministro,”, “Senhora Diretora,”." },
-  { id:"tratamento-3", tipo:"Correção", trecho:null,
-    en:"Assinale a frase correta quanto à concordância com o pronome de tratamento.",
-    alts:["Vossa Senhoria deveis enviar vossos documentos até sexta-feira.","Vossa Senhoria deve enviar seus documentos até sexta-feira.","Vossa Senhoria deve enviar vossos documentos até sexta-feira.","Vossa Senhoria devem enviar seus documentos até sexta-feira.","Vossa Senhoria deveis enviar seus documentos até sexta-feira."], c:1,
-    notas:["Verbo e possessivo vão para a 3ª pessoa do singular.","Correta: “deve” e “seus”, na 3ª pessoa.","O possessivo também vai para a 3ª pessoa: “seus”.","O sujeito está no singular.","O verbo vai para a 3ª pessoa: “deve”."],
-    com:"Apesar de começarem com “Vossa”, os pronomes de tratamento levam verbos e possessivos para a 3ª pessoa: “Vossa Senhoria deve enviar seus documentos”." },
-  { id:"tratamento-4", tipo:"Exceção", trecho:null,
-    en:"Estão de acordo com o Manual de Redação da Presidência da República, EXCETO:",
-    alts:["Senhor Ministro,","A Sua Excelência o Senhor","Senhora Coordenadora,","Ilmo. Sr. Diretor","Ao Senhor"], c:3,
-    notas:["Vocativo correto para ministro.","Endereçamento correto para Excelência.","Vocativo correto.","Correta: “Ilustríssimo” (Ilmo.) foi abolido.","Endereçamento correto para Senhoria."],
-    com:"“Digníssimo” (DD.) e “Ilustríssimo” (Ilmo.) foram abolidos das comunicações oficiais." },
-  { id:"tratamento-5", tipo:"Situação", trecho:"Uma servidora escreve à Coordenadora de Gestão de Pessoas, convidando-a para uma reunião.",
-    en:"Assinale a frase adequada à norma e ao Manual.",
-    alts:["Convido Vossa Senhoria para a reunião, na qual vossa presença é indispensável.","Vossa Senhoria está convidado para a reunião.","Vossa Senhoria está convidada para a reunião, na qual sua presença é muito importante.","Vossa Excelência está convidada para a reunião.","Convidamos à Vossa Senhoria para a reunião."], c:2,
-    notas:["O possessivo deve ser “sua”.","O adjetivo concorda com o sexo da pessoa: “convidada”.","Correta: 3ª pessoa, gênero feminino e possessivo “sua”.","Coordenadora recebe Vossa Senhoria.","Não há crase antes de pronome de tratamento como “Vossa Senhoria”."],
-    com:"O gênero concorda com a pessoa (convidada), e o possessivo vai para a 3ª pessoa (sua). Não se usa crase antes de “Vossa Senhoria”." } ] },
-
-{ id:"fechos", titulo:"Fechos e identificação do signatário",
-  exp:"<p>O Manual prevê apenas <b>dois fechos</b> para as comunicações oficiais:</p><ul><li><b>Respeitosamente,</b> para autoridades de <b>hierarquia superior</b> à do remetente, inclusive o Presidente da República.</li><li><b>Atenciosamente,</b> para autoridades de <b>mesma hierarquia</b>, de <b>hierarquia inferior</b> e para os <b>demais casos</b> (incluindo particulares).</li></ul><p><b>Identificação do signatário</b> (exceto comunicações assinadas pelo Presidente): <b>nome em letras maiúsculas, sem negrito</b>, sem linha acima, e o <b>cargo com apenas as iniciais maiúsculas</b>, tudo centralizado.</p><p><b>Na prova:</b> não escreva o seu nome. Use a identificação dada pela proposta, por exemplo <i>[NOME DO SIGNATÁRIO]</i> e o cargo indicado.</p>",
-  con:["Respeitosamente","Atenciosamente","hierarquia","signatário","maiúsculas","cargo"],
-  ex:[["Coordenador de curso → Pró-Reitor de Graduação","Respeitosamente"],["Diretor → diretor de outro centro","Atenciosamente"],["Servidor → cidadão (particular)","Atenciosamente"]],
-  at:"“Cordialmente”, “Saudações” e “Abraços” não são fechos do Manual. Use só “Respeitosamente,” ou “Atenciosamente,”, sempre com vírgula.",
-  qs:[
-  { id:"fechos", tipo:"Situação", trecho:"A Coordenadora do Curso de Administração envia ofício ao Pró-Reitor de Graduação, autoridade de hierarquia superior à sua.",
-    en:"O fecho adequado é:",
-    alts:["Atenciosamente,","Respeitosamente,","Cordialmente,","Saudações acadêmicas,","Sem mais para o momento,"], c:1,
-    notas:["“Atenciosamente” é para mesma hierarquia, inferior ou demais casos.","Correta: hierarquia superior pede “Respeitosamente”.","Não é fecho do Manual.","Não é fecho do Manual.","Fórmula antiga e desnecessária."],
-    com:"Respeitosamente: autoridades de hierarquia superior. Atenciosamente: mesma hierarquia, inferior e demais casos." },
-  { id:"fechos-2", tipo:"Conceito", trecho:null,
-    en:"Segundo o Manual, na identificação do signatário:",
-    alts:["o nome vai em negrito, com uma linha acima para assinatura.","o nome vai em letras maiúsculas, sem negrito, e o cargo com apenas as iniciais maiúsculas.","nome e cargo vão em letras minúsculas, alinhados à direita.","o cargo vem antes do nome, em caixa alta.","usa-se apenas a rubrica do servidor."], c:1,
-    notas:["Não há negrito nem linha acima.","Correta: nome em maiúsculas, sem negrito; cargo com iniciais maiúsculas; centralizados.","O alinhamento é centralizado, e o nome vai em maiúsculas.","O nome vem antes do cargo.","A identificação traz nome e cargo."],
-    com:"Exemplo: [NOME DO SIGNATÁRIO] na primeira linha, e o cargo, com iniciais maiúsculas, na linha de baixo, ambos centralizados." },
-  { id:"fechos-3", tipo:"Associação", trecho:null,
-    en:"Associe cada comunicação ao fecho adequado (R para Respeitosamente e A para Atenciosamente).",
-    itens:["Reitor para o Ministro de Estado da Educação.","Servidor da ouvidoria para um cidadão.","Diretor de um centro para o diretor de outro centro."],
-    fecho:"A sequência correta é:",
-    alts:["A, R, A.","R, A, A.","R, R, A.","A, A, R.","R, A, R."], c:1,
-    notas:["Ministro é autoridade superior ao reitor: Respeitosamente.","Correta: R para o ministro; A para o cidadão; A para mesma hierarquia.","Para particular, usa-se Atenciosamente.","Para o ministro, Respeitosamente.","Entre diretores de mesma hierarquia, Atenciosamente."],
-    com:"Superior: Respeitosamente. Mesma hierarquia, inferior ou particular: Atenciosamente." },
-  { id:"fechos-4", tipo:"Situação", trecho:"A proposta da discursiva indica que o ofício será assinado por “[NOME DO SIGNATÁRIO], Diretor de Administração”.",
-    en:"A forma mais segura de finalizar o texto na prova é:",
-    alts:["escrever o próprio nome, para mostrar autoria.","rubricar abaixo do fecho.","escrever exatamente a identificação indicada, em duas linhas: [NOME DO SIGNATÁRIO] e Diretor de Administração.","omitir o fecho para economizar linhas.","escrever “Atenciosamente, Fulano” em uma única linha com o próprio nome."], c:2,
-    notas:["Nome próprio é marca de identificação: nota zero.","Rubrica também identifica o candidato.","Correta: segue a proposta e não identifica o candidato.","O fecho é parte do gênero.","Usa o próprio nome e junta fecho e signatário."],
-    com:"Siga a proposta à risca. Marcas de identificação (nome, rubrica, assinatura) levam à nota zero." },
-  { id:"fechos-5", tipo:"Exceção", trecho:null,
-    en:"São fechos previstos no Manual de Redação da Presidência da República, EXCETO:",
-    alts:["Respeitosamente, para o Presidente da República.","Atenciosamente, para um particular.","Atenciosamente, para autoridade de mesma hierarquia.","Cordialmente, para autoridade de hierarquia inferior.","Respeitosamente, para autoridade de hierarquia superior."], c:3,
-    notas:["Previsto.","Previsto: demais casos.","Previsto.","Correta: “Cordialmente” não é fecho do Manual; o correto seria “Atenciosamente”.","Previsto."],
-    com:"Só existem dois fechos no Manual: Respeitosamente e Atenciosamente." } ] },
-
-{ id:"texto-oficio", titulo:"Como escrever o texto do ofício",
-  exp:"<p>O Manual organiza o texto do ofício em <b>introdução, desenvolvimento e conclusão</b>:</p><ul><li><b>Introdução:</b> apresenta o objetivo logo de início. Evite “Tenho a honra de”, “Venho por meio deste”; prefira verbos diretos: <i>Informo</i>, <i>Solicito</i>, <i>Comunico</i>.</li><li><b>Desenvolvimento:</b> detalha e justifica, com dados. Na discursiva, é aqui que entram as informações da coletânea, <b>com as suas palavras</b>.</li><li><b>Conclusão:</b> reafirma o pedido ou a posição.</li></ul><p><b>Ofício de encaminhamento:</b> quando se envia um documento, a introdução começa com a <b>referência ao expediente que o solicitou</b> (ex.: “Em resposta ao Ofício nº 45/2026/SINFRA, de 10 de novembro de 2026, encaminho...”).</p><p><b>Numeração dos parágrafos:</b> apenas quando o documento tiver <b>três ou mais parágrafos</b>, desde o primeiro. <b>O vocativo e o fecho não se numeram.</b></p>",
-  con:["introdução","desenvolvimento","conclusão","Solicito","Informo","encaminhamento","numeração dos parágrafos"],
-  ex:[["“Solicito a Vossa Senhoria a ampliação...”","introdução direta"],["“Em resposta ao Ofício nº 45/2026/SINFRA, encaminho...”","encaminhamento"],["“Tenho a honra de informar...”","fórmula a evitar"]],
-  at:"Com 15 a 20 linhas, cada linha conta: comece pelo pedido, use os dados da coletânea no meio e feche com uma frase curta.",
-  qs:[
-  { id:"texto-oficio", tipo:"Correção", trecho:null,
-    en:"Assinale a introdução mais adequada para um ofício, segundo o Manual.",
-    alts:["“Tenho a honra de vir à presença de Vossa Senhoria para solicitar...”","“Venho, por meio deste, mui respeitosamente, solicitar...”","“Solicito a Vossa Senhoria a ampliação do horário de atendimento da biblioteca.”","“Espero que esteja bem. Escrevo para pedir...”","“Sem mais para o momento, solicito...”"], c:2,
-    notas:["O Manual recomenda evitar “Tenho a honra de”.","Fórmula prolixa.","Correta: direta, objetiva e formal.","Informal, típico de carta pessoal.","“Sem mais para o momento” é fórmula antiga e fora de lugar."],
-    com:"O Manual recomenda introduções diretas, com verbos como “Informo”, “Solicito” e “Comunico”." },
-  { id:"texto-oficio-2", tipo:"Situação", trecho:"A Superintendência de Infraestrutura pediu, pelo Ofício nº 45/2026/SINFRA, o relatório de demandas de acessibilidade. O Núcleo de Acessibilidade vai enviá-lo.",
-    en:"A introdução adequada do ofício de encaminhamento é:",
-    alts:["“Informo que o Núcleo de Acessibilidade existe desde 2010.”","“Em resposta ao Ofício nº 45/2026/SINFRA, encaminho o relatório de demandas de acessibilidade.”","“Segue anexo algo que talvez interesse a Vossa Senhoria.”","“Respeitosamente, encaminho o relatório.”","“Prezado amigo, mando o relatório.”"], c:1,
-    notas:["Não faz referência ao pedido nem ao documento enviado.","Correta: começa referindo o expediente que fez o pedido.","Vago e impreciso.","“Respeitosamente” é fecho, não introdução.","Informal."],
-    com:"No encaminhamento, a introdução cita o expediente que solicitou o documento (número, sigla e, se houver, data)." },
-  { id:"texto-oficio-3", tipo:"Conceito", trecho:null,
-    en:"Sobre a numeração dos parágrafos no padrão ofício, é correto afirmar que:",
-    alts:["todos os ofícios têm parágrafos numerados, inclusive o vocativo.","numeram-se os parágrafos quando o documento tiver três ou mais, desde o primeiro, sem numerar vocativo e fecho.","numera-se apenas o último parágrafo.","a numeração começa no segundo parágrafo.","numeram-se vocativo e fecho, mas não o texto."], c:1,
-    notas:["Vocativo e fecho não são numerados, e a numeração depende do número de parágrafos.","Correta: três ou mais parágrafos, desde o primeiro, sem vocativo e fecho.","Não existe essa regra.","A numeração começa no primeiro parágrafo.","É o contrário."],
-    com:"Regra do Manual: numerar apenas quando houver três ou mais parágrafos, a partir do primeiro. Não se numeram o vocativo e o fecho." },
-  { id:"texto-oficio-4", tipo:"Ordem", trecho:null,
-    en:"Considere as frases de um ofício: (I) “Diante do exposto, reitero a solicitação.” (II) “Solicito a ampliação do horário da biblioteca setorial.” (III) “O número de consultas no período noturno dobrou no último semestre.” A ordem adequada (introdução, desenvolvimento, conclusão) é:",
-    alts:["I, II, III.","II, III, I.","III, I, II.","II, I, III.","III, II, I."], c:1,
-    notas:["A conclusão não vem primeiro.","Correta: pedido, justificativa com dado e conclusão.","A conclusão não fica no meio.","O dado justifica o pedido e vem antes da conclusão.","O pedido deve abrir o texto."],
-    com:"Introdução com o objetivo (II), desenvolvimento com o dado (III) e conclusão reforçando o pedido (I)." },
-  { id:"texto-oficio-5", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre o texto do ofício na discursiva.",
-    itens:["O desenvolvimento é o lugar adequado para usar, com outras palavras, os dados da coletânea.","A conclusão pode reafirmar o pedido de forma breve.","Para parecer mais formal, convém usar fórmulas como “Tenho a honra de”.","Começar pelo objetivo ajuda a atender à apropriação temática."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 3.","1, 2 e 4.","2 e 3.","3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 3 está errada.","Correta: só a afirmação 3 está errada.","A 3 está errada.","A 3 está errada.","A 3 está errada: o Manual recomenda evitar essa fórmula."],
-    com:"1) Certo. 2) Certo. 3) Errado: o Manual recomenda evitar “Tenho a honra de”. 4) Certo." } ] },
-
-{ id:"formatacao", titulo:"Formatação e apresentação",
-  exp:"<p>No documento digitado, o Manual (3ª edição) define:</p><ul><li><b>Fonte:</b> Calibri ou Carlito; <b>12</b> no texto, <b>11</b> nas citações recuadas e <b>10</b> nas notas de rodapé.</li><li><b>Papel A4</b>; margem esquerda de <b>no mínimo 3 cm</b>; direita de <b>1,5 cm</b>; superior e inferior de <b>2 cm</b>.</li><li>Texto <b>justificado</b>, espaçamento <b>simples</b> entre linhas e <b>6 pontos</b> após cada parágrafo; recuo de <b>2,5 cm</b> na primeira linha.</li><li><b>Local e data</b> à direita, com ponto-final; <b>Assunto</b> em negrito; páginas numeradas a partir da segunda.</li></ul><p><b>Na prova manuscrita</b> não há fonte nem margem em centímetros, mas a lógica vale: respeite as margens da folha, marque os parágrafos com recuo, alinhe a data à direita e centralize a identificação do signatário.</p>",
-  con:["Calibri","Carlito","12 pontos","A4","3 cm","1,5 cm","2,5 cm","6 pontos"],
-  ex:[["Texto em Calibri 12, citação em 11","corpo e citação"],["Margem esquerda de 3 cm","no mínimo"],["Data alinhada à direita","local e data"]],
-  at:"A fonte da 3ª edição é Calibri ou Carlito. Times New Roman era a referência da edição anterior e aparece como pegadinha.",
-  qs:[
-  { id:"formatacao", tipo:"Conceito", trecho:null,
-    en:"Segundo a 3ª edição do Manual, o texto dos documentos do padrão ofício deve usar:",
-    alts:["Times New Roman, tamanho 12.","Arial, tamanho 11.","Calibri ou Carlito, tamanho 12.","Calibri, tamanho 14.","qualquer fonte, desde que legível."], c:2,
-    notas:["Times New Roman era a referência da edição anterior.","Não é a fonte do Manual.","Correta: Calibri ou Carlito, corpo 12.","O tamanho do texto é 12.","O Manual define a fonte."],
-    com:"Calibri ou Carlito: 12 no texto, 11 nas citações recuadas e 10 nas notas de rodapé." },
-  { id:"formatacao-2", tipo:"Afirmativas", trecho:null,
-    en:"Analise as afirmações sobre a formatação do padrão ofício.",
-    itens:["A margem lateral esquerda tem, no mínimo, 3 cm.","A margem lateral direita tem 1,5 cm.","As margens superior e inferior têm 2 cm.","O espaçamento entre linhas é duplo."],
-    fecho:"Estão corretas, apenas:",
-    alts:["1 e 4.","1, 2 e 3.","2 e 4.","3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 4 está errada.","Correta: só a afirmação 4 está errada.","A 4 está errada.","A 4 está errada.","A 4 está errada: o espaçamento é simples."],
-    com:"Margens: esquerda de no mínimo 3 cm, direita de 1,5 cm, superior e inferior de 2 cm. Espaçamento simples, com 6 pontos após cada parágrafo." },
-  { id:"formatacao-3", tipo:"Conceito", trecho:null,
-    en:"No padrão ofício, o recuo da primeira linha de cada parágrafo é de:",
-    alts:["1 cm.","1,5 cm.","2 cm.","2,5 cm.","3 cm."], c:3,
-    notas:["Não corresponde ao Manual.","1,5 cm é a margem direita.","2 cm são as margens superior e inferior.","Correta: 2,5 cm em relação à margem esquerda.","3 cm é a margem esquerda mínima."],
-    com:"Recuo de parágrafo: 2,5 cm. Não confunda com as margens (3 cm à esquerda, 1,5 cm à direita, 2 cm em cima e embaixo)." },
-  { id:"formatacao-4", tipo:"Correção", trecho:null,
-    en:"Assinale o campo “Assunto” adequado ao padrão ofício.",
-    alts:["Assunto: Pedido.","Assunto: Solicitação de ampliação do horário da biblioteca setorial.","ASSUNTO: venho solicitar que o horário da biblioteca seja ampliado, conforme os dados abaixo","Assunto - biblioteca","Assunto: Diversos."], c:1,
-    notas:["Genérico demais.","Correta: resumo claro e curto do tema, com ponto-final.","Longo, com verbo em 1ª pessoa e sem ponto-final.","Pontuação e conteúdo inadequados.","Não informa o tema."],
-    com:"O assunto resume o tema do documento de forma breve e clara, vem em negrito após “Assunto:” e termina com ponto-final." },
-  { id:"formatacao-5", tipo:"Situação", trecho:"Na folha de resposta da discursiva, escrita à mão, o candidato quer seguir o padrão ofício.",
-    en:"A conduta mais adequada é:",
-    alts:["escrever tudo em letra de forma maiúscula, para imitar o computador.","marcar os parágrafos com recuo, alinhar a data à direita e centralizar a identificação do signatário.","deixar várias linhas em branco entre as partes, para destacar o vocativo.","desenhar o brasão da República no cabeçalho.","usar duas colunas para economizar linhas."], c:1,
-    notas:["Caixa alta em todo o texto prejudica a leitura e não é exigida.","Correta: adapta à folha a lógica de alinhamento do Manual.","Linhas em branco não são recomendadas e podem afetar a contagem.","Desenhos podem levar à nota zero.","Não é o formato do gênero."],
-    com:"Na prova manuscrita, transporte a lógica do padrão ofício: parágrafos com recuo, data à direita, signatário centralizado, sem desenhos." } ] },
-
-{ id:"outros", titulo:"Correio eletrônico e outros expedientes",
-  exp:"<p>Além do ofício, o Manual trata de outras comunicações:</p><ul><li><b>Correio eletrônico (e-mail):</b> o <b>assunto</b> deve ser o mais <b>claro e específico</b> possível (“Agendamento de reunião sobre a Reforma da Previdência”, e não só “Reunião”). O fecho padrão é <b>Atenciosamente</b>; “Att.”, “Abraços” e “Saudações” não são fechos oficiais. Local e data são desnecessários no corpo da mensagem.</li><li><b>Exposição de motivos:</b> dirigida ao <b>Presidente da República</b> (ou ao Vice) por um <b>Ministro de Estado</b>; se envolver mais de um ministério, é interministerial.</li><li><b>Mensagem:</b> comunicação oficial <b>entre Chefes dos Poderes</b>, como as do Executivo ao Congresso. Não traz identificação do signatário.</li></ul>",
-  con:["correio eletrônico","assunto específico","Atenciosamente","exposição de motivos","mensagem","Chefes de Poder"],
-  ex:[["Assunto: Prazo para lançamento das notas do semestre 2026.2","e-mail com assunto específico"],["Att.","não é fecho oficial"],["Ministro → Presidente da República","exposição de motivos"]],
-  at:"No e-mail oficial, o fecho continua sendo “Atenciosamente”, por extenso. Abreviar para “Att.” é erro.",
-  qs:[
-  { id:"outros", tipo:"Correção", trecho:null,
-    en:"Assinale o assunto de correio eletrônico mais adequado, segundo o Manual.",
-    alts:["Reunião","Importante!!!","Convocação para reunião sobre o calendário acadêmico de 2027","Oi, tudo bem?","Assunto"], c:2,
-    notas:["Genérico demais.","Vago e com pontuação exagerada.","Correta: claro e específico.","Informal e sem conteúdo.","Não informa o tema."],
-    com:"O Manual pede assunto claro e específico: o destinatário deve saber do que se trata antes de abrir a mensagem." },
-  { id:"outros-2", tipo:"Exceção", trecho:null,
-    en:"Sobre o correio eletrônico oficial, estão corretas as afirmações, EXCETO:",
-    alts:["“Atenciosamente” é o fecho padrão.","“Att.” não é fecho oficial.","Local e data são desnecessários no corpo da mensagem.","O assunto deve ser claro e específico.","“Abraços” é adequado quando o destinatário é colega próximo."], c:4,
-    notas:["Correto.","Correto.","Correto.","Correto.","Correta: “Abraços” não é fecho oficial, mesmo entre colegas."],
-    com:"No e-mail oficial: assunto específico, linguagem formal e fecho “Atenciosamente”." },
-  { id:"outros-3", tipo:"Conceito", trecho:null,
-    en:"A exposição de motivos é o expediente:",
-    alts:["trocado entre Chefes dos Poderes.","dirigido ao Presidente da República (ou ao Vice) por Ministro de Estado.","usado por servidores para pedir férias.","enviado por particulares a órgãos públicos.","que substituiu o memorando."], c:1,
-    notas:["Isso é a mensagem.","Correta: é do Ministro para o Presidente da República.","Não é sua finalidade.","Não é sua finalidade.","O memorando foi incorporado ao ofício."],
-    com:"Exposição de motivos: Ministro de Estado → Presidente (ou Vice). Se envolver mais de um ministério, é interministerial." },
-  { id:"outros-4", tipo:"Associação", trecho:null,
-    en:"Associe as comunicações aos expedientes adequados.",
-    itens:["Comunicação do Presidente da República ao Congresso Nacional.","Proposta de um Ministro de Estado ao Presidente da República.","Comunicação de um diretor a outro órgão público."],
-    fecho:"A associação correta é:",
-    alts:["1 – ofício; 2 – mensagem; 3 – exposição de motivos.","1 – mensagem; 2 – exposição de motivos; 3 – ofício.","1 – exposição de motivos; 2 – ofício; 3 – mensagem.","1 – mensagem; 2 – ofício; 3 – exposição de motivos.","1 – ofício; 2 – exposição de motivos; 3 – mensagem."], c:1,
-    notas:["Entre Chefes de Poder é mensagem.","Correta: mensagem, exposição de motivos e ofício.","Presidente para o Congresso é mensagem.","Ministro para o Presidente é exposição de motivos.","Presidente para o Congresso é mensagem."],
-    com:"Mensagem: entre Chefes dos Poderes. Exposição de motivos: Ministro → Presidente. Ofício: demais comunicações oficiais." },
-  { id:"outros-5", tipo:"Conceito", trecho:null,
-    en:"Segundo o Manual, a mensagem, comunicação entre Chefes dos Poderes:",
-    alts:["traz sempre o nome do signatário em maiúsculas.","não traz identificação do signatário.","é assinada pelo chefe de gabinete.","usa o fecho “Cordialmente”.","segue o formato do correio eletrônico."], c:1,
-    notas:["É justamente o caso em que não há identificação.","Correta: a mensagem não traz identificação do signatário.","É do Chefe de Poder.","Não é fecho do Manual.","Tem formato próprio."],
-    com:"As comunicações assinadas pelo Presidente da República, como a mensagem, não trazem identificação do signatário." } ] },
-
-{ id:"estrategia", titulo:"Estratégia para a prova discursiva",
-  exp:"<p>Um roteiro para os minutos da discursiva:</p><ol><li><b>Leia a proposta</b> e marque: o <b>gênero</b>, quem <b>envia</b> (cargo), quem <b>recebe</b> (para definir tratamento, vocativo e fecho), o <b>objetivo</b> (solicitar, informar, encaminhar) e a <b>identificação</b> que deve ser usada.</li><li><b>Leia a coletânea</b> e escolha 2 ou 3 dados que sustentem o objetivo.</li><li><b>Planeje a estrutura</b>: identificação, data, endereçamento, assunto, vocativo, introdução com o pedido, desenvolvimento com os dados (com as suas palavras), conclusão, fecho e signatário.</li><li><b>Escreva o rascunho</b> e <b>conte as linhas</b>: o texto definitivo precisa ter de 15 a 20.</li><li><b>Revise</b>: tratamento em 3ª pessoa, crase, concordância, pontuação, fecho com vírgula.</li><li><b>Passe a limpo</b> com letra legível, sem rasuras, sem assinatura própria.</li></ol>",
-  con:["planejamento","rascunho","contar linhas","coletânea","revisão","identificação"],
-  ex:[["Destinatário: Ministro","Excelência, “Senhor Ministro,”, Respeitosamente"],["Destinatário: diretor de outro setor","Senhoria, “Ao Senhor”, Atenciosamente"],["Texto com 21 linhas","corte uma frase do desenvolvimento"]],
-  at:"Reserve tempo para passar a limpo. Um bom rascunho que não chegou à folha definitiva não é corrigido.",
-  qs:[
-  { id:"estrategia", tipo:"Situação", trecho:"A proposta pede um ofício do Reitor da UFPE ao Ministro de Estado da Educação.",
-    en:"A combinação adequada de endereçamento, vocativo e fecho é:",
-    alts:["Ao Senhor / Senhor Ministro, / Atenciosamente,","A Sua Excelência o Senhor / Senhor Ministro, / Respeitosamente,","A Sua Senhoria o Senhor / Prezado Ministro, / Cordialmente,","Excelentíssimo Senhor / Excelentíssimo Senhor Ministro, / Atenciosamente,","Ilustríssimo Senhor / Senhor Ministro, / Respeitosamente,"], c:1,
-    notas:["Ministro recebe Vossa Excelência, e é autoridade superior.","Correta: Excelência, vocativo “Senhor Ministro,” e fecho para autoridade superior.","Endereçamento, vocativo e fecho fora do Manual.","“Excelentíssimo” no vocativo é só para Chefes de Poder.","“Ilustríssimo” foi abolido."],
-    com:"Ministro de Estado: Vossa Excelência; endereçamento “A Sua Excelência o Senhor”; vocativo “Senhor Ministro,”; fecho “Respeitosamente,” por ser autoridade superior ao reitor." },
-  { id:"estrategia-2", tipo:"Conceito", trecho:null,
-    en:"Ao ler a proposta da discursiva, o candidato deve identificar primeiro:",
-    alts:["quantas palavras difíceis pode usar.","o gênero, o remetente, o destinatário, o objetivo e a identificação a ser usada.","apenas o tema, pois o formato é livre.","a quantidade de parágrafos da coletânea, para copiá-los.","o nome do avaliador."], c:1,
-    notas:["Vocabulário rebuscado não é objetivo.","Correta: são esses elementos que definem estrutura, tratamento, fecho e conteúdo.","O gênero é pedido e avaliado.","Cópia leva à nota zero.","Não se sabe quem corrige."],
-    com:"Gênero, remetente, destinatário, objetivo e identificação definem quase todas as escolhas do texto." },
-  { id:"estrategia-3", tipo:"Situação", trecho:"No rascunho, o ofício ficou com 22 linhas.",
-    en:"A melhor solução é:",
-    alts:["passar a limpo assim mesmo, pois o excesso é pequeno.","escrever letras menores para caber em 20 linhas.","cortar uma frase do desenvolvimento, mantendo o pedido, os dados essenciais e a estrutura.","retirar o fecho e a identificação do signatário.","dividir o texto em duas folhas."], c:2,
-    notas:["Acima de 20 linhas, a nota é zero.","Não resolve: o que conta são as linhas usadas.","Correta: enxugar o desenvolvimento preserva tema e gênero.","Fecho e signatário fazem parte do gênero.","O espaço é o da folha definitiva."],
-    com:"Ajuste no rascunho: corte repetições e detalhes acessórios até o texto caber entre 15 e 20 linhas." },
-  { id:"estrategia-4", tipo:"Afirmativas", trecho:null,
-    en:"Analise as condutas na prova discursiva.",
-    itens:["Usar os dados da coletânea reescritos com as próprias palavras.","Assinar com o próprio nome para dar autenticidade ao ofício.","Revisar a concordância com o pronome de tratamento.","Contar as linhas do texto definitivo."],
-    fecho:"São adequadas, apenas:",
-    alts:["1 e 2.","1, 3 e 4.","2 e 3.","2, 3 e 4.","1, 2, 3 e 4."], c:1,
-    notas:["A 2 leva à nota zero.","Correta: só a 2 é inadequada.","A 2 é inadequada.","A 2 é inadequada.","A 2 é inadequada: identificação zera a prova."],
-    com:"1) Adequada. 2) Inadequada: assinatura própria é marca de identificação. 3) Adequada. 4) Adequada." },
-  { id:"estrategia-5", tipo:"Correção", trecho:null,
-    en:"Assinale o trecho final de ofício adequado a um destinatário de mesma hierarquia.",
-    alts:["Atenciosamente,<br>[NOME DO SIGNATÁRIO]<br>Diretor de Administração","Respeitosamente.<br>[nome do signatário]<br>DIRETOR DE ADMINISTRAÇÃO","Att.,<br>[NOME DO SIGNATÁRIO]","Cordialmente,<br>[NOME DO SIGNATÁRIO]<br>Diretor de Administração","Abraços,<br>Diretor"], c:0,
-    notas:["Correta: fecho para mesma hierarquia, nome em maiúsculas e cargo com iniciais maiúsculas.","Fecho de hierarquia superior, com ponto, e caixa trocada.","“Att.” não é fecho oficial.","“Cordialmente” não é fecho do Manual.","Informal e sem identificação adequada."],
-    com:"Mesma hierarquia: “Atenciosamente,”. Depois, o nome em maiúsculas, sem negrito, e o cargo só com as iniciais maiúsculas." } ] }
+ {
+  "id": "disc-edital",
+  "titulo": "A discursiva no edital da UFPE",
+  "exp": "<p>No concurso da UFPE (Edital nº 12/2026, executado pela FADE/UFPE), a <b>prova discursiva é exclusiva do cargo de Assistente em Administração</b> e tem caráter eliminatório e classificatório. Ela é aplicada no mesmo dia e no mesmo tempo da prova objetiva: <b>4h30 para as duas</b>.</p><ul><li><b>O que se escreve:</b> um texto de um <b>gênero da esfera administrativa</b>, seguindo uma Proposta de Produção de Texto e suas instruções, em língua portuguesa formal escrita.</li><li><b>Tamanho:</b> de <b>15 a 20 linhas</b>. Fora desse intervalo, a nota é zero.</li><li><b>Nota:</b> de <b>0 a 100</b>. Quem tira <b>menos de 40</b> é eliminado.</li><li><b>Peso:</b> a nota final é (objetiva × 6 + discursiva × 4) ÷ 10. A discursiva vale <b>40%</b>.</li><li><b>Quem é corrigido:</b> só candidatos com pelo menos 60 na objetiva, entre os <b>500 mais bem classificados</b> (325 da ampla concorrência e o restante distribuído entre as cotas).</li><li>Cada texto é corrigido por <b>dois avaliadores</b>; um terceiro entra quando as notas divergem muito.</li></ul><p>Por isso a discursiva pede um preparo próprio: além de saber redação oficial, é preciso treinar o formato, o tamanho e os critérios da banca.</p>",
+  "con": [
+   "gênero da esfera administrativa",
+   "15 a 20 linhas",
+   "0 a 100 pontos",
+   "peso 4",
+   "nota mínima 40",
+   "500 corrigidos"
+  ],
+  "ex": [
+   [
+    "Nota final = (PO × 6 + PD × 4) ÷ 10",
+    "a discursiva vale 40%"
+   ],
+   [
+    "Discursiva com 14 linhas",
+    "nota zero"
+   ],
+   [
+    "Discursiva com nota 38",
+    "eliminado"
+   ]
+  ],
+  "at": "A discursiva só é corrigida para quem fica entre os 500 mais bem classificados na objetiva. Treinar a objetiva também é treinar para ter a redação corrigida.",
+  "qs": [
+   {
+    "id": "disc-edital",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "De acordo com o Edital nº 12/2026 da UFPE, a prova discursiva do cargo de Assistente em Administração exige um texto:",
+    "alts": [
+     "dissertativo-argumentativo sobre tema da atualidade, com 25 a 30 linhas.",
+     "de gênero da esfera administrativa, conforme a proposta, com 15 a 20 linhas.",
+     "narrativo, com até 15 linhas, sobre a experiência profissional do candidato.",
+     "de gênero livre, com no mínimo 20 linhas.",
+     "técnico, em forma de parecer jurídico, com 30 linhas."
+    ],
+    "c": 1,
+    "notas": [
+     "O edital pede um gênero da esfera administrativa, não uma dissertação.",
+     "Correta: gênero da esfera administrativa, com 15 a 20 linhas.",
+     "Não se pede narrativa pessoal.",
+     "O gênero é definido pela proposta, e o máximo é 20 linhas.",
+     "Não há exigência de parecer jurídico nem de 30 linhas."
+    ],
+    "com": "O candidato segue uma Proposta de Produção de Texto e escreve um texto da esfera administrativa, em português formal, entre 15 e 20 linhas."
+   },
+   {
+    "id": "disc-edital-2",
+    "tipo": "Situação",
+    "trecho": "Ana fez 80 pontos na prova objetiva e 50 na discursiva.",
+    "en": "Pela fórmula do edital, a nota final de classificação de Ana é:",
+    "alts": [
+     "65.",
+     "68.",
+     "62.",
+     "72.",
+     "130."
+    ],
+    "c": 1,
+    "notas": [
+     "Seria a média simples, mas os pesos são 6 e 4.",
+     "Correta: (80 × 6 + 50 × 4) ÷ 10 = (480 + 200) ÷ 10 = 68.",
+     "Inverte os pesos: (80 × 4 + 50 × 6) ÷ 10 = 62.",
+     "Não corresponde à fórmula.",
+     "A soma simples não é a fórmula do edital."
+    ],
+    "com": "Cálculo: (80 × 6 + 50 × 4) ÷ 10 = 680 ÷ 10 = 68."
+   },
+   {
+    "id": "disc-edital-3",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a prova discursiva de Assistente em Administração.",
+    "itens": [
+     "O candidato com nota inferior a 40 na discursiva é eliminado.",
+     "Todos os candidatos presentes têm a discursiva corrigida.",
+     "A discursiva é aplicada em dia diferente do da prova objetiva.",
+     "A nota vai de 0 a 100 pontos."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3 e 4, apenas.",
+     "1, 3 e 4, apenas.",
+     "1 e 4, apenas.",
+     "1, 2 e 3, apenas.",
+     "1, 2 e 4, apenas."
+    ],
+    "c": 2,
+    "notas": [
+     "A 3 está errada. Faltou a 1, que também está correta.",
+     "A 3 está errada.",
+     "Correta: a 1 e a 4 estão corretas; a 2 e a 3, não.",
+     "A 2 e a 3 estão erradas. Faltou a 4, que também está correta.",
+     "A 2 está errada."
+    ],
+    "com": "1) Certo: abaixo de 40 pontos, o candidato é eliminado. 2) Errado: são corrigidas as discursivas dos 500 mais bem classificados que tiverem pelo menos 60 na objetiva. 3) Errado: as duas são aplicadas no mesmo período, que soma 4h30. 4) Certo: a nota vai de 0 a 100."
+   },
+   {
+    "id": "disc-edital-4",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo o edital, a prova discursiva tem peso, na nota final de classificação, de:",
+    "alts": [
+     "10%.",
+     "25%.",
+     "40%.",
+     "50%.",
+     "60%."
+    ],
+    "c": 2,
+    "notas": [
+     "O peso é bem maior.",
+     "Não corresponde à fórmula.",
+     "Correta: a discursiva tem peso 4 em 10.",
+     "As duas provas não têm o mesmo peso.",
+     "60% é o peso da objetiva."
+    ],
+    "com": "Nota final = (PO × 6 + PD × 4) ÷ 10. A objetiva vale 60%, e a discursiva, 40%."
+   },
+   {
+    "id": "disc-edital-5",
+    "tipo": "Situação",
+    "trecho": "Na correção de uma discursiva, o avaliador 1 deu 82 pontos, e o avaliador 2 deu 55.",
+    "en": "Segundo o edital, nesse caso:",
+    "alts": [
+     "vale a maior das duas notas, pois o edital favorece o candidato quando os avaliadores divergem.",
+     "vale a menor nota.",
+     "a prova é anulada.",
+     "um terceiro avaliador revisa o texto, pois as notas divergem em 25 pontos ou mais.",
+     "o candidato faz nova prova."
+    ],
+    "c": 3,
+    "notas": [
+     "O edital não manda usar a maior nota.",
+     "O edital não manda usar a menor nota.",
+     "Divergência entre avaliadores não anula a prova.",
+     "Correta: diferença de 27 pontos exige um terceiro avaliador.",
+     "Não há nova prova."
+    ],
+    "com": "O texto é corrigido por dois avaliadores. Um terceiro entra, entre outros casos, quando os totais diferem em 25 pontos ou mais."
+   }
+  ]
+ },
+ {
+  "id": "criterios",
+  "titulo": "Critérios de correção da FADE",
+  "exp": "<p>O edital lista <b>cinco critérios</b> para corrigir a discursiva. Conheça cada um, porque é por eles que o seu texto será lido:</p><ul><li><b>AT – Apropriação temática:</b> tratar do tema pedido por completo, sem se afastar da proposta.</li><li><b>GT – Fidelidade ao gênero textual:</b> seguir o formato, os padrões linguísticos e a estrutura do gênero pedido (por exemplo, o padrão ofício).</li><li><b>LA – Leitura analítica:</b> construir a argumentação a partir dos <b>textos de referência</b> (a coletânea), com recursos variados.</li><li><b>CL – Coesão e léxico:</b> fluidez do texto, vocabulário e articulação entre frases e parágrafos.</li><li><b>AL – Adequação à linguagem escrita:</b> norma-padrão: sintaxe, gramática, ortografia e registro formal.</li></ul><p>No item da discursiva, o edital lista os critérios, mas não informa quantos pontos vale cada um. Treine como se todos pesassem igualmente.</p>",
+  "con": [
+   "AT",
+   "GT",
+   "LA",
+   "CL",
+   "AL",
+   "coletânea"
+  ],
+  "ex": [
+   [
+    "Usou os dados dos textos de referência com outras palavras",
+    "Leitura analítica"
+   ],
+   [
+    "Escreveu ofício com vocativo e fecho corretos",
+    "Fidelidade ao gênero"
+   ],
+   [
+    "Revisou concordância e crase",
+    "Adequação à linguagem escrita"
+   ]
+  ],
+  "at": "Leitura analítica é usar a coletânea a seu favor. Copiar trechos dela, em qualquer quantidade, zera a prova.",
+  "qs": [
+   {
+    "id": "criterios",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe as situações aos critérios de correção previstos no edital.",
+    "itens": [
+     "O candidato usou dados dos textos de referência para justificar a solicitação.",
+     "O candidato seguiu a estrutura do padrão ofício, com vocativo e fecho adequados.",
+     "O candidato revisou concordância, regência e ortografia."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – AT; 2 – GT; 3 – CL.",
+     "1 – LA; 2 – GT; 3 – AL.",
+     "1 – CL; 2 – AT; 3 – AL.",
+     "1 – LA; 2 – AL; 3 – GT.",
+     "1 – GT; 2 – LA; 3 – AL."
+    ],
+    "c": 1,
+    "notas": [
+     "Usar a coletânea é leitura analítica, e gramática é adequação à linguagem escrita.",
+     "Correta: leitura analítica, fidelidade ao gênero e adequação à linguagem escrita.",
+     "Usar dados da coletânea não é coesão, e a estrutura do ofício não é apropriação temática.",
+     "A estrutura do gênero é GT, e a revisão gramatical é AL.",
+     "Usar a coletânea é LA, e a estrutura do gênero é GT."
+    ],
+    "com": "AT: tema. GT: gênero. LA: uso analítico da coletânea. CL: coesão e vocabulário. AL: norma-padrão."
+   },
+   {
+    "id": "criterios-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo o edital, o critério “Coesão e léxico (CL)” avalia:",
+    "alts": [
+     "se o texto trata do tema por completo.",
+     "a fluidez do texto, o vocabulário e a articulação entre frases e parágrafos.",
+     "se o texto segue a estrutura do gênero pedido, com todas as partes do padrão ofício.",
+     "o aproveitamento dos textos de referência.",
+     "a letra e a apresentação da folha."
+    ],
+    "c": 1,
+    "notas": [
+     "Isso é apropriação temática (AT).",
+     "Correta: fluidez, vocabulário e articulação.",
+     "Isso é fidelidade ao gênero (GT).",
+     "Isso é leitura analítica (LA).",
+     "Apresentação da folha não é um dos cinco critérios."
+    ],
+    "com": "Conectivos bem escolhidos, parágrafos encadeados e vocabulário preciso pontuam em Coesão e léxico."
+   },
+   {
+    "id": "criterios-3",
+    "tipo": "Situação",
+    "trecho": "A proposta pedia um ofício solicitando a ampliação do horário da biblioteca. O candidato escreveu um ofício correto, mas tratou apenas da compra de novos livros.",
+    "en": "O critério mais diretamente afetado é:",
+    "alts": [
+     "Coesão e léxico (CL).",
+     "Adequação à linguagem escrita (AL).",
+     "Apropriação temática (AT).",
+     "Fidelidade ao gênero textual (GT).",
+     "Nenhum, pois o gênero foi respeitado."
+    ],
+    "c": 2,
+    "notas": [
+     "O problema não está na articulação do texto.",
+     "O problema não está na gramática.",
+     "Correta: ele se afastou do tema pedido; se fugir totalmente, a nota é zero.",
+     "O gênero (ofício) foi respeitado.",
+     "Respeitar o gênero não compensa fugir do tema."
+    ],
+    "com": "Tratar de assunto diferente do pedido afeta a apropriação temática. A fuga total ao tema leva à nota zero."
+   },
+   {
+    "id": "criterios-4",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a leitura analítica (LA).",
+    "itens": [
+     "É recomendável transcrever trechos inteiros da coletânea para garantir fidelidade.",
+     "A coletânea pode ser ignorada, pois só o gênero é avaliado.",
+     "Os textos de referência servem de base para os argumentos do candidato.",
+     "Reescrever os dados da coletânea com as próprias palavras é a forma adequada de usá-los."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3 e 4, apenas.",
+     "3, apenas.",
+     "1, 3 e 4, apenas.",
+     "2, apenas.",
+     "2 e 3, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: a 3 e a 4 estão corretas; a 1 e a 2, não.",
+     "Faltou a 4, que também está correta.",
+     "A 1 está errada.",
+     "A 2 está errada. Faltaram a 3 e a 4, que estão corretas.",
+     "A 2 está errada. Faltou a 4, que também está correta."
+    ],
+    "com": "1) Errado: cópia de textos, em qualquer quantidade, leva à nota zero. 2) Errado: a coletânea é a base do critério LA. 3) Certo: a coletânea fundamenta os argumentos. 4) Certo: é a forma adequada de usar os dados."
+   },
+   {
+    "id": "criterios-5",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "São critérios de correção da discursiva previstos no edital, EXCETO:",
+    "alts": [
+     "apropriação temática.",
+     "fidelidade ao gênero textual.",
+     "leitura analítica.",
+     "caligrafia artística.",
+     "adequação à linguagem escrita."
+    ],
+    "c": 3,
+    "notas": [
+     "Está no edital (AT).",
+     "Está no edital (GT).",
+     "Está no edital (LA).",
+     "Correta: caligrafia artística não é critério; a letra precisa apenas ser legível.",
+     "Está no edital (AL)."
+    ],
+    "com": "Os cinco critérios: apropriação temática, fidelidade ao gênero, leitura analítica, coesão e léxico, adequação à linguagem escrita."
+   }
+  ]
+ },
+ {
+  "id": "nota-zero",
+  "titulo": "O que zera a discursiva",
+  "exp": "<p>O edital lista as situações que levam à <b>nota zero</b>, verificadas nesta ordem:</p><ul><li><b>Formas elementares de anulação (FEA):</b> folha em branco; texto <b>fora do intervalo de 15 a 20 linhas</b>; ofensas ou diálogo com o avaliador; desenhos; <b>assinatura ou marca que identifique o candidato</b> na área do texto; outras violações éticas.</li><li><b>Fuga total ao tema (FT):</b> texto sobre outro assunto.</li><li><b>Fuga total ao gênero (FG):</b> texto em formato completamente diferente do gênero pedido.</li><li><b>Cópia de textos (CT):</b> trechos copiados da prova objetiva ou dos textos de referência, <b>em qualquer quantidade ou proporção</b>.</li></ul><p>Cuidado especial com a identificação: em redação oficial existe o campo do signatário. <b>Nunca escreva o seu nome</b>. Use exatamente a identificação que a proposta indicar.</p>",
+  "con": [
+   "FEA",
+   "fuga ao tema",
+   "fuga ao gênero",
+   "cópia",
+   "identificação",
+   "15 a 20 linhas"
+  ],
+  "ex": [
+   [
+    "Assinou o ofício com o próprio nome",
+    "nota zero"
+   ],
+   [
+    "Escreveu 21 linhas",
+    "nota zero"
+   ],
+   [
+    "Copiou uma frase da coletânea",
+    "nota zero"
+   ]
+  ],
+  "at": "O signatário do ofício deve ser o que a proposta indicar, por exemplo [NOME DO SIGNATÁRIO]. O seu nome verdadeiro vira marca de identificação.",
+  "qs": [
+   {
+    "id": "nota-zero",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Segundo o edital, levam à nota zero na discursiva, EXCETO:",
+    "alts": [
+     "texto com 13 linhas.",
+     "cópia de um trecho dos textos de referência.",
+     "assinatura do candidato na área do texto.",
+     "texto com 18 linhas e alguns erros de acentuação.",
+     "texto sobre assunto completamente diferente do proposto."
+    ],
+    "c": 3,
+    "notas": [
+     "Fora de 15 a 20 linhas: nota zero.",
+     "Cópia de textos: nota zero.",
+     "Identificação do candidato: nota zero.",
+     "Correta: erros de acentuação tiram pontos em AL, mas não zeram a prova.",
+     "Fuga total ao tema: nota zero."
+    ],
+    "com": "Erros gramaticais reduzem a nota no critério AL. Já tamanho fora do intervalo, cópia, identificação e fuga total zeram a prova."
+   },
+   {
+    "id": "nota-zero-2",
+    "tipo": "Situação",
+    "trecho": "Na proposta, pedia-se que o ofício fosse assinado por “[NOME DO SIGNATÁRIO], Pró-Reitor de Gestão de Pessoas”. O candidato escreveu, ao final, o próprio nome completo.",
+    "en": "Nesse caso, segundo o edital:",
+    "alts": [
+     "o candidato perde pontos apenas em AL.",
+     "não há prejuízo, pois o signatário é parte do gênero.",
+     "a prova recebe nota zero, pois há marca que identifica o candidato.",
+     "o avaliador substitui o nome e corrige normalmente.",
+     "o texto é corrigido com desconto de 10 pontos."
+    ],
+    "c": 2,
+    "notas": [
+     "Não é só um problema de linguagem.",
+     "O signatário deve ser o indicado na proposta.",
+     "Correta: assinatura ou marca de identificação leva à nota zero.",
+     "O edital não prevê essa substituição.",
+     "O edital não prevê desconto fixo nesse caso."
+    ],
+    "com": "Use exatamente a identificação dada pela proposta. Nome próprio, rubrica ou qualquer marca pessoal na área do texto zera a prova."
+   },
+   {
+    "id": "nota-zero-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a cópia de textos (CT) prevista no edital, é correto afirmar que:",
+    "alts": [
+     "só zera a prova se ultrapassar metade do texto.",
+     "cópia de trechos da coletânea ou da prova objetiva, em qualquer quantidade, leva à nota zero.",
+     "copiar da coletânea é permitido, desde que o trecho venha entre aspas e com a indicação da fonte.",
+     "só a cópia da prova objetiva é proibida.",
+     "a cópia apenas reduz a nota em leitura analítica."
+    ],
+    "c": 1,
+    "notas": [
+     "O edital fala em qualquer quantidade ou proporção.",
+     "Correta: qualquer cópia leva à nota zero.",
+     "Aspas não tornam a cópia permitida.",
+     "A coletânea também está incluída.",
+     "A cópia zera a prova, não apenas reduz a nota."
+    ],
+    "com": "Use as informações da coletânea, mas reescreva com as suas palavras. Copiar, mesmo uma frase, é causa de nota zero."
+   },
+   {
+    "id": "nota-zero-4",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as situações quanto à nota zero na discursiva.",
+    "itens": [
+     "Texto em forma de poema, quando a proposta pedia um ofício.",
+     "Texto com 15 linhas sobre o tema pedido.",
+     "Texto com 22 linhas.",
+     "Texto com desenho de uma assinatura estilizada."
+    ],
+    "fecho": "Leva(m) à nota zero:",
+    "alts": [
+     "1, 3 e 4, apenas.",
+     "1 e 4, apenas.",
+     "1, 2, 3 e 4.",
+     "1, 2 e 3, apenas.",
+     "2 e 3, apenas."
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: só a 2 não leva à nota zero.",
+     "Faltou a 3, que também leva à nota zero.",
+     "A 2 não leva à nota zero.",
+     "A 2 não leva à nota zero. Faltou a 4, que também leva à nota zero.",
+     "A 2 não leva à nota zero. Faltaram a 1 e a 4, que também levam à nota zero."
+    ],
+    "com": "1) Leva à nota zero: fuga total ao gênero. 2) Não leva à nota zero: de 15 a 20 linhas, o tamanho está correto. 3) Leva à nota zero: acima de 20 linhas. 4) Leva à nota zero: desenho e marca de identificação."
+   },
+   {
+    "id": "nota-zero-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A fuga total ao gênero textual (FG) ocorre quando o candidato:",
+    "alts": [
+     "comete erros de concordância.",
+     "usa o fecho “Atenciosamente” em vez de “Respeitosamente”.",
+     "escreve em formato completamente diferente do gênero pedido.",
+     "esquece o número do ofício.",
+     "escreve 16 linhas."
+    ],
+    "c": 2,
+    "notas": [
+     "Isso afeta AL.",
+     "Isso é falha no gênero, mas não fuga total.",
+     "Correta: é a troca total de formato, como escrever uma narrativa no lugar de um ofício.",
+     "Falha pontual de estrutura não é fuga total.",
+     "16 linhas está dentro do intervalo."
+    ],
+    "com": "Fuga total ao gênero é abandonar o formato pedido. Falhas pontuais, como fecho errado, tiram pontos em GT, mas não zeram a prova."
+   }
+  ]
+ },
+ {
+  "id": "atributos",
+  "titulo": "Atributos da redação oficial",
+  "exp": "<p>O Manual de Redação da Presidência da República (3ª edição, 2018) lista os atributos que todo texto oficial deve ter:</p><ul><li><b>Clareza e precisão:</b> o leitor entende de primeira, sem duplo sentido.</li><li><b>Objetividade:</b> ir direto ao assunto, sem rodeios.</li><li><b>Concisão:</b> dizer o máximo com o mínimo de palavras, sem cortar informação necessária.</li><li><b>Coesão e coerência:</b> ideias bem ligadas e sem contradição.</li><li><b>Impessoalidade:</b> sem impressões pessoais; quem fala é o órgão público.</li><li><b>Formalidade e padronização:</b> tratamento adequado e formato uniforme.</li><li><b>Uso da norma padrão</b> da língua portuguesa.</li></ul>",
+  "con": [
+   "clareza",
+   "precisão",
+   "objetividade",
+   "concisão",
+   "impessoalidade",
+   "formalidade",
+   "padronização",
+   "norma padrão"
+  ],
+  "ex": [
+   [
+    "“Solicito a ampliação do horário da biblioteca.”",
+    "objetivo e conciso"
+   ],
+   [
+    "“Venho, por meio deste, mui respeitosamente, solicitar...”",
+    "prolixo"
+   ],
+   [
+    "“Acho muito injusto que...”",
+    "fere a impessoalidade"
+   ]
+  ],
+  "at": "Concisão não é cortar informação: é cortar palavras desnecessárias. O texto curto que omite dados essenciais perde clareza.",
+  "qs": [
+   {
+    "id": "atributos",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Segundo o Manual de Redação da Presidência da República, são atributos da redação oficial, EXCETO:",
+    "alts": [
+     "clareza e precisão.",
+     "concisão.",
+     "impessoalidade.",
+     "pessoalidade afetiva.",
+     "formalidade e padronização."
+    ],
+    "c": 3,
+    "notas": [
+     "É atributo.",
+     "É atributo.",
+     "É atributo.",
+     "Correta: a redação oficial é impessoal, sem marcas afetivas.",
+     "É atributo."
+    ],
+    "com": "Atributos: clareza e precisão, objetividade, concisão, coesão e coerência, impessoalidade, formalidade e padronização, e uso da norma padrão."
+   },
+   {
+    "id": "atributos-2",
+    "tipo": "Reescrita",
+    "trecho": "“Venho, por meio deste, mui respeitosamente, vir à presença de Vossa Senhoria para solicitar a gentileza de verificar a possibilidade de ampliação do horário de funcionamento da biblioteca setorial.”",
+    "en": "Assinale a reescrita que melhor atende à concisão e à objetividade, sem perda de informação.",
+    "alts": [
+     "“Solicito a ampliação do horário de funcionamento da biblioteca setorial.”",
+     "“Solicito algo sobre a biblioteca.”",
+     "“Venho solicitar, mui respeitosamente, a ampliação do horário.”",
+     "“A biblioteca precisa mudar.”",
+     "“Gostaria muito, se possível, de pedir que talvez o horário da biblioteca fosse ampliado.”"
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: direto, completo e formal.",
+     "Perde a informação principal.",
+     "Mantém fórmulas desnecessárias e perde “setorial”.",
+     "Vago e informal.",
+     "Prolixo e cheio de rodeios."
+    ],
+    "com": "Concisão: retirar palavras inúteis (“venho, por meio deste”, “mui respeitosamente”) sem perder o conteúdo do pedido."
+   },
+   {
+    "id": "atributos-3",
+    "tipo": "Situação",
+    "trecho": "Em um ofício, o servidor escreveu: “Considero absurdo e lamentável que o setor de compras ainda não tenha respondido ao nosso pedido.”",
+    "en": "O trecho desrespeita principalmente o atributo da:",
+    "alts": [
+     "concisão.",
+     "impessoalidade.",
+     "padronização gráfica.",
+     "norma padrão.",
+     "coesão."
+    ],
+    "c": 1,
+    "notas": [
+     "O trecho não é longo.",
+     "Correta: há julgamento pessoal (“absurdo e lamentável”), impróprio na comunicação oficial.",
+     "Não há problema de formatação.",
+     "Não há erro gramatical.",
+     "As ideias estão ligadas."
+    ],
+    "com": "Na redação oficial, quem comunica é o órgão. Juízos pessoais devem dar lugar a fatos: “Até a presente data, não houve resposta ao Ofício nº 15/2026.”"
+   },
+   {
+    "id": "atributos-4",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre os atributos da redação oficial.",
+    "itens": [
+     "Concisão autoriza omitir informações essenciais para encurtar o texto.",
+     "Gírias são aceitáveis quando o destinatário é colega do mesmo setor.",
+     "Clareza é permitir que o texto seja entendido sem esforço e sem ambiguidade.",
+     "A formalidade dispensa o uso de pronomes de tratamento."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3 e 4, apenas.",
+     "2 e 3, apenas.",
+     "1, 2, 3 e 4.",
+     "3, apenas.",
+     "1 e 4, apenas."
+    ],
+    "c": 3,
+    "notas": [
+     "A 4 está errada.",
+     "A 2 está errada.",
+     "A 1, a 2 e a 4 estão erradas.",
+     "Correta: a 3 é a única correta.",
+     "A 1 e a 4 estão erradas. Faltou a 3, que está correta."
+    ],
+    "com": "1) Errado: concisão corta palavras, não informações. 2) Errado: a comunicação oficial é formal, mesmo entre colegas. 3) Certo: clareza é compreensão imediata, sem ambiguidade. 4) Errado: a formalidade inclui o uso adequado dos pronomes de tratamento."
+   },
+   {
+    "id": "atributos-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A padronização na redação oficial tem como objetivo principal:",
+    "alts": [
+     "valorizar o estilo pessoal de cada servidor, para que os documentos reflitam a identidade de quem escreve.",
+     "garantir uniformidade e facilitar a leitura e o arquivamento das comunicações.",
+     "tornar o texto mais longo e solene.",
+     "permitir o uso livre de fontes e cores.",
+     "dispensar o uso da norma padrão."
+    ],
+    "c": 1,
+    "notas": [
+     "A padronização reduz marcas pessoais.",
+     "Correta: formato uniforme facilita leitura, tramitação e arquivo.",
+     "Solenidade excessiva é contrária à concisão.",
+     "O Manual define fonte e formatação.",
+     "A norma padrão é obrigatória."
+    ],
+    "com": "Formalidade e padronização: tratamento adequado e formato uniforme em toda a administração."
+   }
+  ]
+ },
+ {
+  "id": "padrao-oficio",
+  "titulo": "O padrão ofício e suas partes",
+  "exp": "<p>Na 3ª edição do Manual, a antiga distinção entre <b>ofício, aviso e memorando foi abolida</b>: usa-se o termo <b>ofício</b> nas três hipóteses, num formato único, o <b>padrão ofício</b>. Suas partes, na ordem:</p><ol><li><b>Cabeçalho:</b> brasão e nome do órgão (em documento impresso).</li><li><b>Identificação do expediente</b>, à esquerda: <i>OFÍCIO Nº 652/2018/SAA/SE/MT</i>.</li><li><b>Local e data</b>, à direita: <i>Brasília, 2 de fevereiro de 2018.</i></li><li><b>Endereçamento</b>, à esquerda: forma de tratamento, nome, cargo e endereço.</li><li><b>Assunto</b>, em negrito: resumo curto do tema, com ponto-final.</li><li><b>Vocativo</b>, seguido de vírgula: <i>Senhor Diretor,</i></li><li><b>Texto:</b> introdução, desenvolvimento e conclusão.</li><li><b>Fecho</b>: <i>Respeitosamente,</i> ou <i>Atenciosamente,</i></li><li><b>Identificação do signatário:</b> nome e cargo, centralizados.</li><li><b>Numeração das páginas</b>, obrigatória a partir da segunda.</li></ol>",
+  "con": [
+   "padrão ofício",
+   "identificação do expediente",
+   "local e data",
+   "endereçamento",
+   "assunto",
+   "vocativo",
+   "fecho",
+   "signatário"
+  ],
+  "ex": [
+   [
+    "OFÍCIO Nº 12/2027/PROGEPE/UFPE",
+    "identificação, à esquerda"
+   ],
+   [
+    "Recife, 5 de fevereiro de 2027.",
+    "local e data, à direita"
+   ],
+   [
+    "Assunto: Ampliação do horário da biblioteca.",
+    "assunto, em negrito"
+   ]
+  ],
+  "at": "Memorando e aviso não existem mais como tipos separados na 3ª edição: tudo é ofício, no padrão ofício.",
+  "qs": [
+   {
+    "id": "padrao-oficio",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo a 3ª edição do Manual de Redação da Presidência da República, quanto ao ofício, ao aviso e ao memorando, é correto afirmar que:",
+    "alts": [
+     "os três continuam distintos, conforme o destinatário.",
+     "a distinção foi abolida, e usa-se o termo ofício nas três hipóteses.",
+     "o memorando substituiu o ofício e o aviso.",
+     "o aviso passou a ser usado apenas entre particulares.",
+     "os três foram substituídos pelo correio eletrônico."
+    ],
+    "c": 1,
+    "notas": [
+     "A distinção foi abolida.",
+     "Correta: nomenclatura e diagramação únicas no padrão ofício.",
+     "É o contrário: tudo passou a ser ofício.",
+     "O aviso deixou de ser um tipo distinto.",
+     "O correio eletrônico é outro tipo de comunicação."
+    ],
+    "com": "Até a 2ª edição havia três tipos (ofício, aviso e memorando). Na 3ª edição, todos seguem o padrão ofício e são chamados de ofício."
+   },
+   {
+    "id": "padrao-oficio-2",
+    "tipo": "Ordem",
+    "trecho": null,
+    "en": "Assinale a alternativa que apresenta a ordem correta de algumas partes do padrão ofício.",
+    "alts": [
+     "vocativo – assunto – endereçamento – texto – fecho.",
+     "identificação do expediente – local e data – endereçamento – assunto – vocativo.",
+     "local e data – vocativo – identificação do expediente – assunto – fecho.",
+     "assunto – identificação do expediente – local e data – texto – vocativo.",
+     "endereçamento – fecho – assunto – texto – vocativo."
+    ],
+    "c": 1,
+    "notas": [
+     "O endereçamento e o assunto vêm antes do vocativo.",
+     "Correta: é a sequência do Manual.",
+     "A identificação do expediente vem antes do local e data.",
+     "A identificação do expediente vem primeiro, e o vocativo antes do texto.",
+     "O fecho vem no fim do texto."
+    ],
+    "com": "Ordem: identificação do expediente, local e data, endereçamento, assunto, vocativo, texto, fecho e identificação do signatário."
+   },
+   {
+    "id": "padrao-oficio-3",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale a alternativa em que o local e a data estão de acordo com o Manual de Redação da Presidência da República.",
+    "alts": [
+     "Recife, 05 de Fevereiro de 2027",
+     "Recife, 5 de fevereiro de 2027.",
+     "Recife, 5/2/2027",
+     "Recife, 5 de Fevereiro de 2027.",
+     "Recife, aos cinco dias de fevereiro de 2027"
+    ],
+    "c": 1,
+    "notas": [
+     "Não se usa zero à esquerda, o mês vai em minúscula e há ponto-final.",
+     "Correta: sem zero à esquerda, mês em minúscula e ponto-final.",
+     "A data vai por extenso no padrão ofício.",
+     "O mês vai em minúscula.",
+     "Fórmula de ata, não de ofício."
+    ],
+    "com": "Formato do Manual: “Brasília, 2 de fevereiro de 2018.” Ordinal só no dia 1º (“1º de março”), sem zero à esquerda e com o mês em minúscula."
+   },
+   {
+    "id": "padrao-oficio-4",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre as partes do padrão ofício.",
+    "itens": [
+     "A identificação do expediente fica alinhada à margem esquerda.",
+     "A numeração das páginas é obrigatória a partir da primeira página.",
+     "O local e a data ficam alinhados à margem direita.",
+     "O assunto vem destacado em negrito, logo após a palavra “Assunto:”."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "1, 2, 3 e 4.",
+     "1, 3 e 4, apenas.",
+     "1 e 4, apenas.",
+     "4, apenas.",
+     "1 e 2, apenas."
+    ],
+    "c": 1,
+    "notas": [
+     "A 2 está errada.",
+     "Correta: só a 2 está errada.",
+     "Faltou a 3, que também está correta.",
+     "Faltaram a 1 e a 3, que também estão corretas.",
+     "A 2 está errada. Faltaram a 3 e a 4, que também estão corretas."
+    ],
+    "com": "1) Certo: a identificação fica à esquerda. 2) Errado: a numeração é obrigatória apenas a partir da segunda página. 3) Certo: local e data ficam à direita. 4) Certo: o assunto vem em negrito após “Assunto:”."
+   },
+   {
+    "id": "padrao-oficio-5",
+    "tipo": "Situação",
+    "trecho": "Um servidor precisa comunicar formalmente ao diretor de outro setor da mesma universidade a nova escala de atendimento.",
+    "en": "De acordo com a 3ª edição do Manual, o expediente adequado é:",
+    "alts": [
+     "o memorando, por ser comunicação interna.",
+     "o aviso, por ser entre setores.",
+     "o ofício, no padrão ofício.",
+     "a mensagem, por ser entre chefes.",
+     "a exposição de motivos."
+    ],
+    "c": 2,
+    "notas": [
+     "O memorando deixou de ser um tipo distinto.",
+     "O aviso deixou de ser um tipo distinto.",
+     "Correta: comunicações internas ou externas seguem o padrão ofício.",
+     "Mensagem é a comunicação entre Chefes de Poder.",
+     "Exposição de motivos é dirigida ao Presidente da República."
+    ],
+    "com": "Mesmo na comunicação interna, que antes era o memorando, usa-se hoje o ofício no padrão ofício."
+   }
+  ]
+ },
+ {
+  "id": "tratamento",
+  "titulo": "Pronomes de tratamento e vocativo",
+  "exp": "<p>O Manual define a forma de tratamento, o endereçamento e o vocativo conforme o destinatário:</p><ul><li><b>Vossa Excelência</b>: altas autoridades, como Presidente da República, Ministros de Estado, Senadores e Deputados. Endereçamento: <i>A Sua Excelência o Senhor</i>. Vocativo: <i>Senhor Ministro,</i></li><li><b>Excelentíssimo Senhor</b> + cargo: vocativo <b>só para Chefes de Poder</b> (ex.: <i>Excelentíssimo Senhor Presidente da República,</i>).</li><li><b>Vossa Senhoria</b>: demais autoridades. Endereçamento: <i>Ao Senhor</i> ou <i>À Senhora</i>. Vocativo: <i>Senhor Diretor,</i> / <i>Senhora Coordenadora,</i>. Não se usa “A Sua Senhoria o Senhor”.</li><li>Para particulares, o vocativo pode ser <i>Senhor</i> ou <i>Senhora</i>.</li></ul><p><b>Concordância:</b> os pronomes de tratamento levam o verbo e os possessivos para a <b>3ª pessoa</b> (Vossa Senhoria <i>receberá seu</i> certificado), e o gênero concorda com a pessoa. <b>Abolidos:</b> “Digníssimo” (DD.) e “Ilustríssimo” (Ilmo.). Evite “doutor” sem critério.</p>",
+  "con": [
+   "Vossa Excelência",
+   "Vossa Senhoria",
+   "A Sua Excelência o Senhor",
+   "Ao Senhor",
+   "vocativo",
+   "3ª pessoa",
+   "Digníssimo",
+   "Ilustríssimo"
+  ],
+  "ex": [
+   [
+    "A Sua Excelência o Senhor / Ministro de Estado da Educação",
+    "endereçamento para Excelência"
+   ],
+   [
+    "Ao Senhor / Diretor de Administração",
+    "endereçamento para Senhoria"
+   ],
+   [
+    "Vossa Senhoria está convidado para a reunião.",
+    "concordância de 3ª pessoa e gênero"
+   ]
+  ],
+  "at": "Pegadinha frequente: “Ilustríssimo” e “Digníssimo” foram abolidos, e o endereçamento para Vossa Senhoria é “Ao Senhor”, não “A Sua Senhoria o Senhor”.",
+  "qs": [
+   {
+    "id": "tratamento",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale a alternativa que apresenta endereçamento adequado a um diretor de departamento, segundo o Manual.",
+    "alts": [
+     "Ilustríssimo Senhor Diretor",
+     "A Sua Senhoria o Senhor Diretor",
+     "Ao Senhor<br>[Nome]<br>Diretor do Departamento de Contabilidade",
+     "Digníssimo Senhor Diretor",
+     "A Vossa Excelência o Senhor<br>[Nome]<br>Diretor do Departamento de Contabilidade"
+    ],
+    "c": 2,
+    "notas": [
+     "“Ilustríssimo” foi abolido.",
+     "O Manual não usa “A Sua Senhoria o Senhor”.",
+     "Correta: “Ao Senhor”, nome e cargo.",
+     "“Digníssimo” foi abolido.",
+     "Diretor de departamento não recebe Excelência, e no endereçamento não se usa “Vossa”."
+    ],
+    "com": "Para Vossa Senhoria, o endereçamento é “Ao Senhor” ou “À Senhora”, seguido de nome, cargo e endereço."
+   },
+   {
+    "id": "tratamento-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo o Manual, o vocativo “Excelentíssimo Senhor” seguido do cargo é empregado:",
+    "alts": [
+     "para qualquer autoridade com Vossa Excelência.",
+     "apenas para os Chefes de Poder.",
+     "para diretores e coordenadores.",
+     "para particulares.",
+     "em todos os ofícios externos."
+    ],
+    "c": 1,
+    "notas": [
+     "Para as demais autoridades com Vossa Excelência, usa-se “Senhor” + cargo.",
+     "Correta: é reservado aos Chefes de Poder.",
+     "Diretores recebem “Senhor Diretor,”.",
+     "Particulares recebem “Senhor” ou “Senhora”.",
+     "Não é regra para todo ofício externo."
+    ],
+    "com": "Chefes de Poder: “Excelentíssimo Senhor Presidente da República,”. Demais autoridades: “Senhor Ministro,”, “Senhora Diretora,”."
+   },
+   {
+    "id": "tratamento-3",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale a frase correta quanto à concordância com o pronome de tratamento.",
+    "alts": [
+     "Vossa Senhoria deveis enviar vossos documentos até sexta-feira.",
+     "Vossa Senhoria deve enviar seus documentos até sexta-feira.",
+     "Vossa Senhoria deve enviar vossos documentos até sexta-feira.",
+     "Vossa Senhoria devem enviar seus documentos até sexta-feira.",
+     "Vossa Senhoria deveis enviar seus documentos até sexta-feira."
+    ],
+    "c": 1,
+    "notas": [
+     "Verbo e possessivo vão para a 3ª pessoa do singular.",
+     "Correta: “deve” e “seus”, na 3ª pessoa.",
+     "O possessivo também vai para a 3ª pessoa: “seus”.",
+     "O sujeito está no singular.",
+     "O verbo vai para a 3ª pessoa: “deve”."
+    ],
+    "com": "Apesar de começarem com “Vossa”, os pronomes de tratamento levam verbos e possessivos para a 3ª pessoa: “Vossa Senhoria deve enviar seus documentos”."
+   },
+   {
+    "id": "tratamento-4",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Estão de acordo com o Manual de Redação da Presidência da República, EXCETO:",
+    "alts": [
+     "Senhor Ministro,",
+     "A Sua Excelência o Senhor",
+     "Senhora Coordenadora,",
+     "Ilmo. Sr. Diretor",
+     "Ao Senhor"
+    ],
+    "c": 3,
+    "notas": [
+     "Vocativo correto para ministro.",
+     "Endereçamento correto para Excelência.",
+     "Vocativo correto.",
+     "Correta: “Ilustríssimo” (Ilmo.) foi abolido.",
+     "Endereçamento correto para Senhoria."
+    ],
+    "com": "“Digníssimo” (DD.) e “Ilustríssimo” (Ilmo.) foram abolidos das comunicações oficiais."
+   },
+   {
+    "id": "tratamento-5",
+    "tipo": "Situação",
+    "trecho": "Uma servidora escreve à Coordenadora de Gestão de Pessoas, convidando-a para uma reunião.",
+    "en": "Assinale a frase adequada à norma e ao Manual.",
+    "alts": [
+     "Convido Vossa Senhoria para a reunião, na qual vossa presença é indispensável.",
+     "Vossa Senhoria está convidado para a reunião.",
+     "Vossa Senhoria está convidada para a reunião, na qual sua presença é muito importante.",
+     "Vossa Excelência está convidada para a reunião.",
+     "Convidamos à Vossa Senhoria para a reunião."
+    ],
+    "c": 2,
+    "notas": [
+     "O possessivo deve ser “sua”.",
+     "O adjetivo concorda com o sexo da pessoa: “convidada”.",
+     "Correta: 3ª pessoa, gênero feminino e possessivo “sua”.",
+     "Coordenadora recebe Vossa Senhoria.",
+     "Não há crase antes de pronome de tratamento como “Vossa Senhoria”."
+    ],
+    "com": "O gênero concorda com a pessoa (convidada), e o possessivo vai para a 3ª pessoa (sua). Não se usa crase antes de “Vossa Senhoria”."
+   }
+  ]
+ },
+ {
+  "id": "fechos",
+  "titulo": "Fechos e identificação do signatário",
+  "exp": "<p>O Manual prevê apenas <b>dois fechos</b> para as comunicações oficiais:</p><ul><li><b>Respeitosamente,</b> para autoridades de <b>hierarquia superior</b> à do remetente, inclusive o Presidente da República.</li><li><b>Atenciosamente,</b> para autoridades de <b>mesma hierarquia</b>, de <b>hierarquia inferior</b> e para os <b>demais casos</b> (incluindo particulares).</li></ul><p><b>Identificação do signatário</b> (exceto comunicações assinadas pelo Presidente): <b>nome em letras maiúsculas, sem negrito</b>, sem linha acima, e o <b>cargo com apenas as iniciais maiúsculas</b>, tudo centralizado.</p><p><b>Na prova:</b> não escreva o seu nome. Use a identificação dada pela proposta, por exemplo <i>[NOME DO SIGNATÁRIO]</i> e o cargo indicado.</p>",
+  "con": [
+   "Respeitosamente",
+   "Atenciosamente",
+   "hierarquia",
+   "signatário",
+   "maiúsculas",
+   "cargo"
+  ],
+  "ex": [
+   [
+    "Coordenador de curso → Pró-Reitor de Graduação",
+    "Respeitosamente"
+   ],
+   [
+    "Diretor → diretor de outro centro",
+    "Atenciosamente"
+   ],
+   [
+    "Servidor → cidadão (particular)",
+    "Atenciosamente"
+   ]
+  ],
+  "at": "“Cordialmente”, “Saudações” e “Abraços” não são fechos do Manual. Use só “Respeitosamente,” ou “Atenciosamente,”, sempre com vírgula.",
+  "qs": [
+   {
+    "id": "fechos",
+    "tipo": "Situação",
+    "trecho": "A Coordenadora do Curso de Administração envia ofício ao Pró-Reitor de Graduação, autoridade de hierarquia superior à sua.",
+    "en": "O fecho adequado é:",
+    "alts": [
+     "Atenciosamente,",
+     "Respeitosamente,",
+     "Cordialmente,",
+     "Saudações acadêmicas,",
+     "Sem mais para o momento,"
+    ],
+    "c": 1,
+    "notas": [
+     "“Atenciosamente” é para mesma hierarquia, inferior ou demais casos.",
+     "Correta: hierarquia superior pede “Respeitosamente”.",
+     "Não é fecho do Manual.",
+     "Não é fecho do Manual.",
+     "Fórmula antiga e desnecessária."
+    ],
+    "com": "Respeitosamente: autoridades de hierarquia superior. Atenciosamente: mesma hierarquia, inferior e demais casos."
+   },
+   {
+    "id": "fechos-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo o Manual, na identificação do signatário:",
+    "alts": [
+     "o nome vai em negrito, com uma linha acima para a assinatura, e o cargo vem logo abaixo, em itálico.",
+     "o nome vai em letras maiúsculas, sem negrito, e o cargo com apenas as iniciais maiúsculas.",
+     "nome e cargo vão em letras minúsculas, alinhados à direita.",
+     "o cargo vem antes do nome, em caixa alta.",
+     "usa-se apenas a rubrica do servidor."
+    ],
+    "c": 1,
+    "notas": [
+     "Não há negrito nem linha acima.",
+     "Correta: nome em maiúsculas, sem negrito; cargo com iniciais maiúsculas; centralizados.",
+     "O alinhamento é centralizado, e o nome vai em maiúsculas.",
+     "O nome vem antes do cargo.",
+     "A identificação traz nome e cargo."
+    ],
+    "com": "Exemplo: [NOME DO SIGNATÁRIO] na primeira linha, e o cargo, com iniciais maiúsculas, na linha de baixo, ambos centralizados."
+   },
+   {
+    "id": "fechos-3",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe cada comunicação ao fecho adequado (R para Respeitosamente e A para Atenciosamente).",
+    "itens": [
+     "Reitor para o Ministro de Estado da Educação.",
+     "Servidor da ouvidoria para um cidadão.",
+     "Diretor de um centro para o diretor de outro centro."
+    ],
+    "fecho": "A sequência correta é:",
+    "alts": [
+     "A, R, A.",
+     "R, A, A.",
+     "R, R, A.",
+     "A, A, R.",
+     "R, A, R."
+    ],
+    "c": 1,
+    "notas": [
+     "Ministro é autoridade superior ao reitor: Respeitosamente.",
+     "Correta: R para o ministro; A para o cidadão; A para mesma hierarquia.",
+     "Para particular, usa-se Atenciosamente.",
+     "Para o ministro, Respeitosamente.",
+     "Entre diretores de mesma hierarquia, Atenciosamente."
+    ],
+    "com": "Superior: Respeitosamente. Mesma hierarquia, inferior ou particular: Atenciosamente."
+   },
+   {
+    "id": "fechos-4",
+    "tipo": "Situação",
+    "trecho": "A proposta da discursiva indica que o ofício será assinado por “[NOME DO SIGNATÁRIO], Diretor de Administração”.",
+    "en": "A forma mais segura de finalizar o texto na prova é:",
+    "alts": [
+     "escrever o próprio nome, para mostrar autoria.",
+     "rubricar abaixo do fecho.",
+     "escrever exatamente a identificação indicada, em duas linhas: [NOME DO SIGNATÁRIO] e Diretor de Administração.",
+     "omitir o fecho para economizar linhas.",
+     "escrever “Atenciosamente, Fulano de Tal” em uma única linha, com o próprio nome completo, para deixar clara a autoria."
+    ],
+    "c": 2,
+    "notas": [
+     "Nome próprio é marca de identificação: nota zero.",
+     "Rubrica também identifica o candidato.",
+     "Correta: segue a proposta e não identifica o candidato.",
+     "O fecho é parte do gênero.",
+     "Usa o próprio nome e junta fecho e signatário."
+    ],
+    "com": "Siga a proposta à risca. Marcas de identificação (nome, rubrica, assinatura) levam à nota zero."
+   },
+   {
+    "id": "fechos-5",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "São fechos previstos no Manual de Redação da Presidência da República, EXCETO:",
+    "alts": [
+     "Respeitosamente, para o Presidente da República.",
+     "Atenciosamente, para um particular.",
+     "Atenciosamente, para autoridade de mesma hierarquia.",
+     "Cordialmente, para autoridade de hierarquia inferior.",
+     "Respeitosamente, para autoridade de hierarquia superior."
+    ],
+    "c": 3,
+    "notas": [
+     "Previsto.",
+     "Previsto: demais casos.",
+     "Previsto.",
+     "Correta: “Cordialmente” não é fecho do Manual; o correto seria “Atenciosamente”.",
+     "Previsto."
+    ],
+    "com": "Só existem dois fechos no Manual: Respeitosamente e Atenciosamente."
+   }
+  ]
+ },
+ {
+  "id": "texto-oficio",
+  "titulo": "Como escrever o texto do ofício",
+  "exp": "<p>O Manual organiza o texto do ofício em <b>introdução, desenvolvimento e conclusão</b>:</p><ul><li><b>Introdução:</b> apresenta o objetivo logo de início. Evite “Tenho a honra de”, “Venho por meio deste”; prefira verbos diretos: <i>Informo</i>, <i>Solicito</i>, <i>Comunico</i>.</li><li><b>Desenvolvimento:</b> detalha e justifica, com dados. Na discursiva, é aqui que entram as informações da coletânea, <b>com as suas palavras</b>.</li><li><b>Conclusão:</b> reafirma o pedido ou a posição.</li></ul><p><b>Ofício de encaminhamento:</b> quando se envia um documento, a introdução começa com a <b>referência ao expediente que o solicitou</b> (ex.: “Em resposta ao Ofício nº 45/2026/SINFRA, de 10 de novembro de 2026, encaminho...”).</p><p><b>Numeração dos parágrafos:</b> apenas quando o documento tiver <b>três ou mais parágrafos</b>, desde o primeiro. <b>O vocativo e o fecho não se numeram.</b></p>",
+  "con": [
+   "introdução",
+   "desenvolvimento",
+   "conclusão",
+   "Solicito",
+   "Informo",
+   "encaminhamento",
+   "numeração dos parágrafos"
+  ],
+  "ex": [
+   [
+    "“Solicito a Vossa Senhoria a ampliação...”",
+    "introdução direta"
+   ],
+   [
+    "“Em resposta ao Ofício nº 45/2026/SINFRA, encaminho...”",
+    "encaminhamento"
+   ],
+   [
+    "“Tenho a honra de informar...”",
+    "fórmula a evitar"
+   ]
+  ],
+  "at": "Com 15 a 20 linhas, cada linha conta: comece pelo pedido, use os dados da coletânea no meio e feche com uma frase curta.",
+  "qs": [
+   {
+    "id": "texto-oficio",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale a introdução mais adequada para um ofício, segundo o Manual.",
+    "alts": [
+     "“Tenho a honra de vir à presença de Vossa Senhoria para solicitar...”",
+     "“Venho, por meio deste, mui respeitosamente, solicitar...”",
+     "“Solicito a Vossa Senhoria a ampliação do horário de atendimento da biblioteca.”",
+     "“Espero que esteja bem. Escrevo para pedir...”",
+     "“Sem mais para o momento, solicito...”"
+    ],
+    "c": 2,
+    "notas": [
+     "O Manual recomenda evitar “Tenho a honra de”.",
+     "Fórmula prolixa.",
+     "Correta: direta, objetiva e formal.",
+     "Informal, típico de carta pessoal.",
+     "“Sem mais para o momento” é fórmula antiga e fora de lugar."
+    ],
+    "com": "O Manual recomenda introduções diretas, com verbos como “Informo”, “Solicito” e “Comunico”."
+   },
+   {
+    "id": "texto-oficio-2",
+    "tipo": "Situação",
+    "trecho": "A Superintendência de Infraestrutura pediu, pelo Ofício nº 45/2026/SINFRA, o relatório de demandas de acessibilidade. O Núcleo de Acessibilidade vai enviá-lo.",
+    "en": "A introdução adequada do ofício de encaminhamento é:",
+    "alts": [
+     "“Informo que o Núcleo de Acessibilidade existe desde 2010.”",
+     "“Em resposta ao Ofício nº 45/2026/SINFRA, encaminho o relatório de demandas de acessibilidade.”",
+     "“Segue anexo algo que talvez interesse a Vossa Senhoria, conforme conversamos anteriormente por telefone.”",
+     "“Respeitosamente, encaminho o relatório.”",
+     "“Prezado amigo, mando o relatório.”"
+    ],
+    "c": 1,
+    "notas": [
+     "Não faz referência ao pedido nem ao documento enviado.",
+     "Correta: começa referindo o expediente que fez o pedido.",
+     "Vago e impreciso.",
+     "“Respeitosamente” é fecho, não introdução.",
+     "Informal."
+    ],
+    "com": "No encaminhamento, a introdução cita o expediente que solicitou o documento (número, sigla e, se houver, data)."
+   },
+   {
+    "id": "texto-oficio-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Sobre a numeração dos parágrafos no padrão ofício, é correto afirmar que:",
+    "alts": [
+     "todos os ofícios têm parágrafos numerados, inclusive o vocativo e o fecho, para facilitar a referência a cada trecho.",
+     "numeram-se os parágrafos quando o documento tiver três ou mais, desde o primeiro, sem numerar vocativo e fecho.",
+     "numera-se apenas o último parágrafo.",
+     "a numeração começa no segundo parágrafo.",
+     "numeram-se vocativo e fecho, mas não o texto."
+    ],
+    "c": 1,
+    "notas": [
+     "Vocativo e fecho não são numerados, e a numeração depende do número de parágrafos.",
+     "Correta: três ou mais parágrafos, desde o primeiro, sem vocativo e fecho.",
+     "Não existe essa regra.",
+     "A numeração começa no primeiro parágrafo.",
+     "É o contrário."
+    ],
+    "com": "Regra do Manual: numerar apenas quando houver três ou mais parágrafos, a partir do primeiro. Não se numeram o vocativo e o fecho."
+   },
+   {
+    "id": "texto-oficio-4",
+    "tipo": "Ordem",
+    "trecho": null,
+    "en": "Considere as frases de um ofício: (I) “Diante do exposto, reitero a solicitação.” (II) “Solicito a ampliação do horário da biblioteca setorial.” (III) “O número de consultas no período noturno dobrou no último semestre.” A ordem adequada (introdução, desenvolvimento, conclusão) é:",
+    "alts": [
+     "I, II, III.",
+     "II, III, I.",
+     "III, I, II.",
+     "II, I, III.",
+     "III, II, I."
+    ],
+    "c": 1,
+    "notas": [
+     "A conclusão não vem primeiro.",
+     "Correta: pedido, justificativa com dado e conclusão.",
+     "A conclusão não fica no meio.",
+     "O dado justifica o pedido e vem antes da conclusão.",
+     "O pedido deve abrir o texto."
+    ],
+    "com": "Introdução com o objetivo (II), desenvolvimento com o dado (III) e conclusão reforçando o pedido (I)."
+   },
+   {
+    "id": "texto-oficio-5",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre o texto do ofício na discursiva.",
+    "itens": [
+     "O desenvolvimento é o lugar adequado para usar, com outras palavras, os dados da coletânea.",
+     "A conclusão deve trazer um assunto novo, ainda não tratado no ofício.",
+     "Começar pelo objetivo ajuda a atender à apropriação temática.",
+     "Para parecer mais formal, convém usar fórmulas como “Tenho a honra de”."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "3, apenas.",
+     "1, apenas.",
+     "1 e 3, apenas.",
+     "2, 3 e 4, apenas.",
+     "2, apenas."
+    ],
+    "c": 2,
+    "notas": [
+     "Faltou a 1, que também está correta.",
+     "Faltou a 3, que também está correta.",
+     "Correta: a 1 e a 3 estão corretas; a 2 e a 4, não.",
+     "A 2 e a 4 estão erradas. Faltou a 1, que também está correta.",
+     "A 2 está errada. Faltaram a 1 e a 3, que estão corretas."
+    ],
+    "com": "1) Certo: os dados da coletânea entram no desenvolvimento, com outras palavras. 2) Errado: a conclusão fecha o texto, podendo reafirmar o pedido de forma breve. 3) Certo: o objetivo logo no início mostra domínio do tema. 4) Errado: o Manual recomenda evitar “Tenho a honra de”."
+   }
+  ]
+ },
+ {
+  "id": "formatacao",
+  "titulo": "Formatação e apresentação",
+  "exp": "<p>No documento digitado, o Manual (3ª edição) define:</p><ul><li><b>Fonte:</b> Calibri ou Carlito; <b>12</b> no texto, <b>11</b> nas citações recuadas e <b>10</b> nas notas de rodapé.</li><li><b>Papel A4</b>; margem esquerda de <b>no mínimo 3 cm</b>; direita de <b>1,5 cm</b>; superior e inferior de <b>2 cm</b>.</li><li>Texto <b>justificado</b>, espaçamento <b>simples</b> entre linhas e <b>6 pontos</b> após cada parágrafo; recuo de <b>2,5 cm</b> na primeira linha.</li><li><b>Local e data</b> à direita, com ponto-final; <b>Assunto</b> em negrito; páginas numeradas a partir da segunda.</li></ul><p><b>Na prova manuscrita</b> não há fonte nem margem em centímetros, mas a lógica vale: respeite as margens da folha, marque os parágrafos com recuo, alinhe a data à direita e centralize a identificação do signatário.</p>",
+  "con": [
+   "Calibri",
+   "Carlito",
+   "12 pontos",
+   "A4",
+   "3 cm",
+   "1,5 cm",
+   "2,5 cm",
+   "6 pontos"
+  ],
+  "ex": [
+   [
+    "Texto em Calibri 12, citação em 11",
+    "corpo e citação"
+   ],
+   [
+    "Margem esquerda de 3 cm",
+    "no mínimo"
+   ],
+   [
+    "Data alinhada à direita",
+    "local e data"
+   ]
+  ],
+  "at": "A fonte da 3ª edição é Calibri ou Carlito. Times New Roman era a referência da edição anterior e aparece como pegadinha.",
+  "qs": [
+   {
+    "id": "formatacao",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo a 3ª edição do Manual, o texto dos documentos do padrão ofício deve usar:",
+    "alts": [
+     "Times New Roman, tamanho 12.",
+     "Arial, tamanho 11.",
+     "Calibri ou Carlito, tamanho 12.",
+     "Calibri, tamanho 14.",
+     "qualquer fonte, desde que legível."
+    ],
+    "c": 2,
+    "notas": [
+     "Times New Roman era a referência da edição anterior.",
+     "Não é a fonte do Manual.",
+     "Correta: Calibri ou Carlito, corpo 12.",
+     "O tamanho do texto é 12.",
+     "O Manual define a fonte."
+    ],
+    "com": "Calibri ou Carlito: 12 no texto, 11 nas citações recuadas e 10 nas notas de rodapé."
+   },
+   {
+    "id": "formatacao-2",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as afirmações sobre a formatação do padrão ofício.",
+    "itens": [
+     "A margem lateral esquerda tem, no mínimo, 3 cm.",
+     "A margem lateral direita tem 1,5 cm.",
+     "As margens superior e inferior têm 2 cm.",
+     "O espaçamento entre linhas é simples."
+    ],
+    "fecho": "Está(ão) correta(s):",
+    "alts": [
+     "2, 3 e 4, apenas.",
+     "1, apenas.",
+     "1, 2 e 3, apenas.",
+     "2 e 3, apenas.",
+     "1, 2, 3 e 4."
+    ],
+    "c": 4,
+    "notas": [
+     "Faltou a 1, que também está correta.",
+     "Faltaram a 2, a 3 e a 4, que também estão corretas.",
+     "Faltou a 4, que também está correta.",
+     "Faltaram a 1 e a 4, que também estão corretas.",
+     "Correta: as quatro afirmativas estão corretas."
+    ],
+    "com": "1) Certo: margem esquerda de no mínimo 3 cm. 2) Certo: margem direita de 1,5 cm. 3) Certo: superior e inferior de 2 cm. 4) Certo: espaçamento simples, com 6 pontos após cada parágrafo."
+   },
+   {
+    "id": "formatacao-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "No padrão ofício, o recuo da primeira linha de cada parágrafo é de:",
+    "alts": [
+     "1 cm.",
+     "1,5 cm.",
+     "2 cm.",
+     "2,5 cm.",
+     "3 cm."
+    ],
+    "c": 3,
+    "notas": [
+     "Não corresponde ao Manual.",
+     "1,5 cm é a margem direita.",
+     "2 cm são as margens superior e inferior.",
+     "Correta: 2,5 cm em relação à margem esquerda.",
+     "3 cm é a margem esquerda mínima."
+    ],
+    "com": "Recuo de parágrafo: 2,5 cm. Não confunda com as margens (3 cm à esquerda, 1,5 cm à direita, 2 cm em cima e embaixo)."
+   },
+   {
+    "id": "formatacao-4",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale o campo “Assunto” adequado ao padrão ofício.",
+    "alts": [
+     "Assunto: Pedido.",
+     "Assunto: Solicitação de ampliação do horário da biblioteca setorial.",
+     "ASSUNTO: venho solicitar que o horário da biblioteca seja ampliado, conforme os dados abaixo",
+     "Assunto - biblioteca",
+     "Assunto: Diversos."
+    ],
+    "c": 1,
+    "notas": [
+     "Genérico demais.",
+     "Correta: resumo claro e curto do tema, com ponto-final.",
+     "Longo, com verbo em 1ª pessoa e sem ponto-final.",
+     "Pontuação e conteúdo inadequados.",
+     "Não informa o tema."
+    ],
+    "com": "O assunto resume o tema do documento de forma breve e clara, vem em negrito após “Assunto:” e termina com ponto-final."
+   },
+   {
+    "id": "formatacao-5",
+    "tipo": "Situação",
+    "trecho": "Na folha de resposta da discursiva, escrita à mão, o candidato quer seguir o padrão ofício.",
+    "en": "A conduta mais adequada é:",
+    "alts": [
+     "escrever tudo em letra de forma maiúscula, para imitar o computador.",
+     "marcar os parágrafos com recuo, alinhar a data à direita e centralizar a identificação do signatário.",
+     "deixar várias linhas em branco entre as partes, para destacar o vocativo.",
+     "desenhar o brasão da República no cabeçalho.",
+     "usar duas colunas para economizar linhas."
+    ],
+    "c": 1,
+    "notas": [
+     "Caixa alta em todo o texto prejudica a leitura e não é exigida.",
+     "Correta: adapta à folha a lógica de alinhamento do Manual.",
+     "Linhas em branco não são recomendadas e podem afetar a contagem.",
+     "Desenhos podem levar à nota zero.",
+     "Não é o formato do gênero."
+    ],
+    "com": "Na prova manuscrita, transporte a lógica do padrão ofício: parágrafos com recuo, data à direita, signatário centralizado, sem desenhos."
+   }
+  ]
+ },
+ {
+  "id": "outros",
+  "titulo": "Correio eletrônico e outros expedientes",
+  "exp": "<p>Além do ofício, o Manual trata de outras comunicações:</p><ul><li><b>Correio eletrônico (e-mail):</b> o <b>assunto</b> deve ser o mais <b>claro e específico</b> possível (“Agendamento de reunião sobre a Reforma da Previdência”, e não só “Reunião”). O fecho padrão é <b>Atenciosamente</b>; “Att.”, “Abraços” e “Saudações” não são fechos oficiais. Local e data são desnecessários no corpo da mensagem.</li><li><b>Exposição de motivos:</b> dirigida ao <b>Presidente da República</b> (ou ao Vice) por um <b>Ministro de Estado</b>; se envolver mais de um ministério, é interministerial.</li><li><b>Mensagem:</b> comunicação oficial <b>entre Chefes dos Poderes</b>, como as do Executivo ao Congresso. Não traz identificação do signatário.</li></ul>",
+  "con": [
+   "correio eletrônico",
+   "assunto específico",
+   "Atenciosamente",
+   "exposição de motivos",
+   "mensagem",
+   "Chefes de Poder"
+  ],
+  "ex": [
+   [
+    "Assunto: Prazo para lançamento das notas do semestre 2026.2",
+    "e-mail com assunto específico"
+   ],
+   [
+    "Att.",
+    "não é fecho oficial"
+   ],
+   [
+    "Ministro → Presidente da República",
+    "exposição de motivos"
+   ]
+  ],
+  "at": "No e-mail oficial, o fecho continua sendo “Atenciosamente”, por extenso. Abreviar para “Att.” é erro.",
+  "qs": [
+   {
+    "id": "outros",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale o assunto de correio eletrônico mais adequado, segundo o Manual.",
+    "alts": [
+     "Reunião",
+     "IMPORTANTE!!! Leia com atenção, por favor, assim que receber esta mensagem",
+     "Convocação para reunião sobre o calendário acadêmico de 2027",
+     "Oi, tudo bem?",
+     "Assunto"
+    ],
+    "c": 2,
+    "notas": [
+     "Genérico demais.",
+     "Vago e com pontuação exagerada.",
+     "Correta: claro e específico.",
+     "Informal e sem conteúdo.",
+     "Não informa o tema."
+    ],
+    "com": "O Manual pede assunto claro e específico: o destinatário deve saber do que se trata antes de abrir a mensagem."
+   },
+   {
+    "id": "outros-2",
+    "tipo": "Exceção",
+    "trecho": null,
+    "en": "Sobre o correio eletrônico oficial, estão corretas as afirmações, EXCETO:",
+    "alts": [
+     "“Atenciosamente” é o fecho padrão.",
+     "“Att.” não é fecho oficial.",
+     "Local e data são desnecessários no corpo da mensagem.",
+     "O assunto deve ser claro e específico.",
+     "“Abraços” é adequado quando o destinatário é colega próximo."
+    ],
+    "c": 4,
+    "notas": [
+     "Correto.",
+     "Correto.",
+     "Correto.",
+     "Correto.",
+     "Correta: “Abraços” não é fecho oficial, mesmo entre colegas."
+    ],
+    "com": "No e-mail oficial: assunto específico, linguagem formal e fecho “Atenciosamente”."
+   },
+   {
+    "id": "outros-3",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "A exposição de motivos é o expediente:",
+    "alts": [
+     "trocado entre Chefes dos Poderes para tratar de assuntos institucionais de interesse comum.",
+     "dirigido ao Presidente da República (ou ao Vice) por Ministro de Estado.",
+     "usado por servidores para pedir férias.",
+     "enviado por particulares a órgãos públicos.",
+     "que substituiu o memorando."
+    ],
+    "c": 1,
+    "notas": [
+     "Isso é a mensagem.",
+     "Correta: é do Ministro para o Presidente da República.",
+     "Não é sua finalidade.",
+     "Não é sua finalidade.",
+     "O memorando foi incorporado ao ofício."
+    ],
+    "com": "Exposição de motivos: Ministro de Estado → Presidente (ou Vice). Se envolver mais de um ministério, é interministerial."
+   },
+   {
+    "id": "outros-4",
+    "tipo": "Associação",
+    "trecho": null,
+    "en": "Associe as comunicações aos expedientes adequados.",
+    "itens": [
+     "Comunicação do Presidente da República ao Congresso Nacional.",
+     "Proposta de um Ministro de Estado ao Presidente da República.",
+     "Comunicação de um diretor a outro órgão público."
+    ],
+    "fecho": "A associação correta é:",
+    "alts": [
+     "1 – ofício; 2 – mensagem; 3 – exposição de motivos.",
+     "1 – mensagem; 2 – exposição de motivos; 3 – ofício.",
+     "1 – exposição de motivos; 2 – ofício; 3 – mensagem.",
+     "1 – mensagem; 2 – ofício; 3 – exposição de motivos.",
+     "1 – ofício; 2 – exposição de motivos; 3 – mensagem."
+    ],
+    "c": 1,
+    "notas": [
+     "Entre Chefes de Poder é mensagem.",
+     "Correta: mensagem, exposição de motivos e ofício.",
+     "Presidente para o Congresso é mensagem.",
+     "Ministro para o Presidente é exposição de motivos.",
+     "Presidente para o Congresso é mensagem."
+    ],
+    "com": "Mensagem: entre Chefes dos Poderes. Exposição de motivos: Ministro → Presidente. Ofício: demais comunicações oficiais."
+   },
+   {
+    "id": "outros-5",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Segundo o Manual, a mensagem, comunicação entre Chefes dos Poderes:",
+    "alts": [
+     "traz sempre o nome do signatário em maiúsculas.",
+     "não traz identificação do signatário.",
+     "é assinada pelo chefe de gabinete.",
+     "usa o fecho “Cordialmente”.",
+     "segue o formato do correio eletrônico."
+    ],
+    "c": 1,
+    "notas": [
+     "É justamente o caso em que não há identificação.",
+     "Correta: a mensagem não traz identificação do signatário.",
+     "É do Chefe de Poder.",
+     "Não é fecho do Manual.",
+     "Tem formato próprio."
+    ],
+    "com": "As comunicações assinadas pelo Presidente da República, como a mensagem, não trazem identificação do signatário."
+   }
+  ]
+ },
+ {
+  "id": "estrategia",
+  "titulo": "Estratégia para a prova discursiva",
+  "exp": "<p>Um roteiro para os minutos da discursiva:</p><ol><li><b>Leia a proposta</b> e marque: o <b>gênero</b>, quem <b>envia</b> (cargo), quem <b>recebe</b> (para definir tratamento, vocativo e fecho), o <b>objetivo</b> (solicitar, informar, encaminhar) e a <b>identificação</b> que deve ser usada.</li><li><b>Leia a coletânea</b> e escolha 2 ou 3 dados que sustentem o objetivo.</li><li><b>Planeje a estrutura</b>: identificação, data, endereçamento, assunto, vocativo, introdução com o pedido, desenvolvimento com os dados (com as suas palavras), conclusão, fecho e signatário.</li><li><b>Escreva o rascunho</b> e <b>conte as linhas</b>: o texto definitivo precisa ter de 15 a 20.</li><li><b>Revise</b>: tratamento em 3ª pessoa, crase, concordância, pontuação, fecho com vírgula.</li><li><b>Passe a limpo</b> com letra legível, sem rasuras, sem assinatura própria.</li></ol>",
+  "con": [
+   "planejamento",
+   "rascunho",
+   "contar linhas",
+   "coletânea",
+   "revisão",
+   "identificação"
+  ],
+  "ex": [
+   [
+    "Destinatário: Ministro",
+    "Excelência, “Senhor Ministro,”, Respeitosamente"
+   ],
+   [
+    "Destinatário: diretor de outro setor",
+    "Senhoria, “Ao Senhor”, Atenciosamente"
+   ],
+   [
+    "Texto com 21 linhas",
+    "corte uma frase do desenvolvimento"
+   ]
+  ],
+  "at": "Reserve tempo para passar a limpo. Um bom rascunho que não chegou à folha definitiva não é corrigido.",
+  "qs": [
+   {
+    "id": "estrategia",
+    "tipo": "Situação",
+    "trecho": "A proposta pede um ofício do Reitor da UFPE ao Ministro de Estado da Educação.",
+    "en": "A combinação adequada de endereçamento, vocativo e fecho é:",
+    "alts": [
+     "Ao Senhor / Senhor Ministro, / Atenciosamente,",
+     "A Sua Excelência o Senhor / Senhor Ministro, / Respeitosamente,",
+     "A Sua Senhoria o Senhor / Prezado Ministro, / Cordialmente,",
+     "Excelentíssimo Senhor / Excelentíssimo Senhor Ministro, / Atenciosamente,",
+     "Ilustríssimo Senhor / Senhor Ministro, / Respeitosamente,"
+    ],
+    "c": 1,
+    "notas": [
+     "Ministro recebe Vossa Excelência, e é autoridade superior.",
+     "Correta: Excelência, vocativo “Senhor Ministro,” e fecho para autoridade superior.",
+     "Endereçamento, vocativo e fecho fora do Manual.",
+     "“Excelentíssimo” no vocativo é só para Chefes de Poder.",
+     "“Ilustríssimo” foi abolido."
+    ],
+    "com": "Ministro de Estado: Vossa Excelência; endereçamento “A Sua Excelência o Senhor”; vocativo “Senhor Ministro,”; fecho “Respeitosamente,” por ser autoridade superior ao reitor."
+   },
+   {
+    "id": "estrategia-2",
+    "tipo": "Conceito",
+    "trecho": null,
+    "en": "Ao ler a proposta da discursiva, o candidato deve identificar primeiro:",
+    "alts": [
+     "quantas palavras difíceis pode usar.",
+     "o gênero, o remetente, o destinatário, o objetivo e a identificação a ser usada.",
+     "apenas o tema, pois o formato é livre.",
+     "a quantidade de parágrafos da coletânea, para copiá-los.",
+     "o nome do avaliador."
+    ],
+    "c": 1,
+    "notas": [
+     "Vocabulário rebuscado não é objetivo.",
+     "Correta: são esses elementos que definem estrutura, tratamento, fecho e conteúdo.",
+     "O gênero é pedido e avaliado.",
+     "Cópia leva à nota zero.",
+     "Não se sabe quem corrige."
+    ],
+    "com": "Gênero, remetente, destinatário, objetivo e identificação definem quase todas as escolhas do texto."
+   },
+   {
+    "id": "estrategia-3",
+    "tipo": "Situação",
+    "trecho": "No rascunho, o ofício ficou com 22 linhas.",
+    "en": "A melhor solução é:",
+    "alts": [
+     "passar a limpo assim mesmo, pois o excesso é pequeno e a banca costuma tolerar até 22 linhas.",
+     "escrever letras menores para caber em 20 linhas.",
+     "cortar uma frase do desenvolvimento, mantendo o pedido, os dados essenciais e a estrutura.",
+     "retirar o fecho e a identificação do signatário.",
+     "dividir o texto em duas folhas."
+    ],
+    "c": 2,
+    "notas": [
+     "Acima de 20 linhas, a nota é zero.",
+     "Não resolve: o que conta são as linhas usadas.",
+     "Correta: enxugar o desenvolvimento preserva tema e gênero.",
+     "Fecho e signatário fazem parte do gênero.",
+     "O espaço é o da folha definitiva."
+    ],
+    "com": "Ajuste no rascunho: corte repetições e detalhes acessórios até o texto caber entre 15 e 20 linhas."
+   },
+   {
+    "id": "estrategia-4",
+    "tipo": "Afirmativas",
+    "trecho": null,
+    "en": "Analise as condutas na prova discursiva.",
+    "itens": [
+     "Usar os dados da coletânea reescritos com as próprias palavras.",
+     "Revisar a concordância com o pronome de tratamento.",
+     "Assinar com o próprio nome para dar autenticidade ao ofício.",
+     "Contar as linhas do texto definitivo."
+    ],
+    "fecho": "É(São) adequada(s):",
+    "alts": [
+     "1, 2, 3 e 4.",
+     "2 e 3, apenas.",
+     "1 e 4, apenas.",
+     "1, 2 e 4, apenas.",
+     "3, apenas."
+    ],
+    "c": 3,
+    "notas": [
+     "A 3 é inadequada.",
+     "A 3 é inadequada. Faltaram a 1 e a 4, que também são adequadas.",
+     "Faltou a 2, que também é adequada.",
+     "Correta: só a 3 é inadequada.",
+     "A 3 é inadequada. Faltaram a 1, a 2 e a 4, que são adequadas."
+    ],
+    "com": "1) Adequada: reescrever é o uso correto da coletânea. 2) Adequada: a concordância com o pronome de tratamento é ponto clássico de correção. 3) Inadequada: assinatura própria é marca de identificação e leva à nota zero. 4) Adequada: o limite é de 15 a 20 linhas."
+   },
+   {
+    "id": "estrategia-5",
+    "tipo": "Correção",
+    "trecho": null,
+    "en": "Assinale o trecho final de ofício adequado a um destinatário de mesma hierarquia.",
+    "alts": [
+     "Atenciosamente,<br>[NOME DO SIGNATÁRIO]<br>Diretor de Administração",
+     "Respeitosamente.<br>[nome do signatário]<br>DIRETOR DE ADMINISTRAÇÃO",
+     "Att.,<br>[NOME DO SIGNATÁRIO]",
+     "Cordialmente,<br>[NOME DO SIGNATÁRIO]<br>Diretor de Administração",
+     "Abraços,<br>Diretor"
+    ],
+    "c": 0,
+    "notas": [
+     "Correta: fecho para mesma hierarquia, nome em maiúsculas e cargo com iniciais maiúsculas.",
+     "Fecho de hierarquia superior, com ponto, e caixa trocada.",
+     "“Att.” não é fecho oficial.",
+     "“Cordialmente” não é fecho do Manual.",
+     "Informal e sem identificação adequada."
+    ],
+    "com": "Mesma hierarquia: “Atenciosamente,”. Depois, o nome em maiúsculas, sem negrito, e o cargo só com as iniciais maiúsculas."
+   }
+  ]
+ }
 ];
 
 const CFG = {"id": "discursiva", "name": "Discursiva", "key": "discursiva-fade-v1", "h1": "Discursiva de redação oficial", "chips": "Palavras-chave", "t20": "Treino completo", "note20": "Vinte questões sorteadas do banco", "video": {"src": "discursiva-intro.mp4", "poster": "discursiva-intro.jpg", "label": "Vídeo: como é a discursiva de redação oficial, em 3 minutos", "cap": "Como é a prova discursiva, como a FADE corrige e como escrever um ofício, em 3 minutos. Vídeo com narração."}, "about": "São 55 questões inéditas, feitas para treino, no formato das provas da FADE-UFPE: cinco alternativas (A a E), comandos como “Sobre ..., é correto afirmar que”, situações práticas, afirmativas numeradas com “Estão corretas, apenas” e questões com “EXCETO”. Os tópicos seguem o edital da UFPE de 2026, que prevê prova discursiva para Assistente em Administração, e o Manual de Redação da Presidência da República (3ª edição). No treino da discursiva, você escreve a partir de propostas no estilo da prova e se avalia pelos cinco critérios da FADE.", "redacao": [{"id": "p1", "titulo": "Indicação de servidores para capacitação", "genero": "Ofício", "tipo": "oficio", "situacao": "A Pró-Reitoria de Gestão de Pessoas da UFPE vai oferecer um curso de Redação Oficial e precisa que cada centro acadêmico indique participantes.", "textos": [{"t": "Texto I — Programa de Capacitação 2027", "c": "O curso de Redação Oficial integra o Programa de Capacitação 2027 da universidade. As aulas acontecerão às terças e quintas-feiras, das 14h às 17h, entre 2 e 26 de março de 2027. Cada turma terá 30 vagas, e as indicações das unidades devem chegar à Pró-Reitoria até 12 de fevereiro de 2027."}, {"t": "Texto II — Levantamento interno", "c": "Um levantamento feito pela Pró-Reitoria mostrou que 40% dos documentos devolvidos para correção em 2026 apresentavam problemas de formatação ou de uso dos pronomes de tratamento. A equipe responsável avalia que a capacitação dos servidores que redigem expedientes pode reduzir esse índice."}], "comando": "Na condição de Pró-Reitora de Gestão de Pessoas, redija um ofício ao Diretor do Centro de Ciências Sociais Aplicadas, solicitando a indicação de até três servidores para o curso. Justifique o pedido com informações dos textos e informe o prazo para as indicações.", "instrucoes": ["Escreva de 15 a 20 linhas.", "Use o padrão ofício do Manual de Redação da Presidência da República.", "Não copie trechos dos textos de referência.", "Identifique o signatário apenas como [NOME DO SIGNATÁRIO], Pró-Reitora de Gestão de Pessoas.", "Não escreva o seu nome em nenhuma parte do texto."], "esperado": {"trat": "Senhoria", "end": "Ao Senhor", "voc": ["Senhor Diretor,"], "fecho": "Atenciosamente", "cargo": "Pró-Reitora de Gestão de Pessoas"}, "modelo": ["OFÍCIO Nº 15/2027/PROGEPE/UFPE", "                              Recife, 18 de janeiro de 2027.", "Ao Senhor", "[Nome do Destinatário]", "Diretor do Centro de Ciências Sociais Aplicadas", "Assunto: Indicação de servidores para curso de redação oficial.", "Senhor Diretor,", "1. Solicito a Vossa Senhoria a indicação de até três servidores do", "Centro para o curso de Redação Oficial, que ocorrerá de 2 a 26 de", "março de 2027, nas tardes de terça e quinta-feira, das 14h às 17h.", "2. A capacitação pretende diminuir a devolução de expedientes: em 2026,", "quatro em cada dez documentos devolvidos para correção tinham falhas", "de formatação ou de tratamento. Cada turma contará com 30 vagas.", "3. As indicações deverão ser enviadas a esta Pró-Reitoria até 12 de", "fevereiro de 2027, para que as inscrições sejam confirmadas.", "Atenciosamente,", "[NOME DO SIGNATÁRIO]", "Pró-Reitora de Gestão de Pessoas"], "porque": ["Diretor de centro recebe Vossa Senhoria: endereçamento “Ao Senhor” e vocativo “Senhor Diretor,”.", "O fecho é “Atenciosamente,”, porque o destinatário não é de hierarquia superior.", "O pedido abre o texto; o dado do Texto II (40%) aparece reescrito como “quatro em cada dez”.", "Com três parágrafos, eles são numerados desde o primeiro; vocativo e fecho não se numeram."]}, {"id": "p2", "titulo": "Recursos para ampliar o Restaurante Universitário", "genero": "Ofício", "tipo": "oficio", "situacao": "A procura pelo Restaurante Universitário (RU) cresceu, e a Reitoria quer pedir ao Ministério da Educação recursos para ampliá-lo.", "textos": [{"t": "Texto I — Relatório da assistência estudantil", "c": "Com a expansão das vagas nos cursos de graduação, a demanda pelo Restaurante Universitário cresceu 35% desde 2023. Nos dias letivos, a fila do almoço tem espera média de 50 minutos, o que leva parte dos estudantes a desistir da refeição para não perder as aulas da tarde."}, {"t": "Texto II — Nota técnica da infraestrutura", "c": "O projeto executivo de ampliação do RU está concluído. A obra tem custo estimado de R$ 6,2 milhões, prazo de execução de 14 meses e permitirá oferecer 1.500 refeições diárias a mais."}], "comando": "Na condição de Reitor da UFPE, redija um ofício ao Ministro de Estado da Educação, solicitando recursos para a ampliação do Restaurante Universitário. Fundamente o pedido com dados dos textos.", "instrucoes": ["Escreva de 15 a 20 linhas.", "Use o padrão ofício e a forma de tratamento adequada ao destinatário.", "Não copie trechos dos textos de referência.", "Identifique o signatário apenas como [NOME DO SIGNATÁRIO], Reitor.", "Não escreva o seu nome em nenhuma parte do texto."], "esperado": {"trat": "Excelência", "end": "A Sua Excelência o Senhor", "voc": ["Senhor Ministro,"], "fecho": "Respeitosamente", "cargo": "Reitor"}, "modelo": ["OFÍCIO Nº 8/2027/GR/UFPE", "                              Recife, 20 de janeiro de 2027.", "A Sua Excelência o Senhor", "[Nome do Destinatário]", "Ministro de Estado da Educação", "Assunto: Recursos para ampliação do Restaurante Universitário.", "Senhor Ministro,", "1. Solicito a Vossa Excelência a liberação de recursos para a", "ampliação do Restaurante Universitário da UFPE, obra estimada em", "R$ 6,2 milhões.", "2. Desde 2023, a procura pelo restaurante aumentou 35%, em razão da", "abertura de novas vagas, e a espera no almoço chega a 50 minutos em", "média. Com a ampliação, serão servidas 1.500 refeições a mais por dia.", "3. O projeto executivo já foi concluído, e a obra pode ser executada", "em 14 meses, o que assegura a aplicação imediata dos recursos.", "Respeitosamente,", "[NOME DO SIGNATÁRIO]", "Reitor"], "porque": ["Ministro de Estado recebe Vossa Excelência: endereçamento “A Sua Excelência o Senhor” e vocativo “Senhor Ministro,”.", "“Excelentíssimo Senhor” no vocativo é só para Chefes de Poder; ministro recebe “Senhor Ministro,”.", "O fecho é “Respeitosamente,”, porque o ministro é autoridade de hierarquia superior ao reitor.", "Os números dos dois textos sustentam o pedido, sem cópia de frases."]}, {"id": "p3", "titulo": "Encaminhamento de relatório de acessibilidade", "genero": "Ofício de encaminhamento", "tipo": "oficio", "situacao": "A Superintendência de Infraestrutura pediu ao Núcleo de Acessibilidade um relatório sobre as condições de acessibilidade dos prédios da universidade.", "textos": [{"t": "Texto I — Trecho do Ofício nº 45/2026/SINFRA", "c": "Solicitamos o envio, até 29 de janeiro de 2027, de relatório com as demandas de acessibilidade dos prédios da universidade, a fim de orientar o plano de obras de 2027."}, {"t": "Texto II — Resumo do relatório do Núcleo", "c": "Foram vistoriados 22 prédios. Em 9 deles, nem todas as entradas têm rampa; 6 estão com elevadores à espera de manutenção; e 14 não têm piso tátil nas áreas de circulação. A equipe recomenda começar pela Biblioteca Central e pelo Centro de Educação, onde é maior o fluxo de pessoas com deficiência."}], "comando": "Na condição de Diretora do Núcleo de Acessibilidade, redija um ofício ao Superintendente de Infraestrutura, encaminhando o relatório solicitado e destacando as principais demandas e as prioridades.", "instrucoes": ["Escreva de 15 a 20 linhas.", "Use a estrutura de encaminhamento do padrão ofício: a introdução deve fazer referência ao expediente que solicitou o documento.", "Não copie trechos dos textos de referência.", "Identifique o signatário apenas como [NOME DO SIGNATÁRIO], Diretora do Núcleo de Acessibilidade.", "Não escreva o seu nome em nenhuma parte do texto."], "esperado": {"trat": "Senhoria", "end": "Ao Senhor", "voc": ["Senhor Superintendente,"], "fecho": "Atenciosamente", "cargo": "Diretora do Núcleo de Acessibilidade", "ref": "45/2026"}, "modelo": ["OFÍCIO Nº 3/2027/NACE/UFPE", "                              Recife, 22 de janeiro de 2027.", "Ao Senhor", "[Nome do Destinatário]", "Superintendente de Infraestrutura", "Assunto: Encaminhamento de relatório de acessibilidade.", "Senhor Superintendente,", "1. Em resposta ao Ofício nº 45/2026/SINFRA, encaminho o relatório", "sobre as condições de acessibilidade das edificações da Universidade.", "2. A vistoria abrangeu 22 edificações. Nove não dispõem de rampas", "em todos os acessos, seis aguardam a manutenção de elevadores e", "catorze ainda carecem de piso tátil nas áreas de circulação.", "3. Recomendo que as intervenções comecem pela Biblioteca Central e", "pelo Centro de Educação, locais de maior circulação de pessoas com", "deficiência, conforme detalhado no documento.", "Atenciosamente,", "[NOME DO SIGNATÁRIO]", "Diretora do Núcleo de Acessibilidade"], "porque": ["No encaminhamento, a introdução cita o expediente que fez o pedido: “Em resposta ao Ofício nº 45/2026/SINFRA”.", "Superintendente recebe Vossa Senhoria: “Ao Senhor” e “Senhor Superintendente,”.", "Os números do Texto II aparecem reorganizados, sem copiar as frases.", "Fecho “Atenciosamente,”: o destinatário não é de hierarquia superior à da remetente."]}, {"id": "p4", "titulo": "E-mail sobre o prazo de lançamento de notas", "genero": "Correio eletrônico", "tipo": "email", "situacao": "A Coordenação do Curso de Administração precisa lembrar os professores do prazo para lançar as notas do semestre no sistema acadêmico.", "textos": [{"t": "Texto I — Calendário acadêmico", "c": "As aulas do semestre 2026.2 terminam em 6 de fevereiro de 2027. O prazo final para registro das notas no sistema acadêmico é 13 de fevereiro de 2027."}, {"t": "Texto II — Relatório da Coordenação", "c": "No semestre 2026.1, 18% das turmas tiveram as notas lançadas depois do prazo. O atraso adiou a emissão de cerca de 240 históricos escolares e prejudicou a matrícula de parte dos estudantes no período seguinte."}], "comando": "Na condição de Assistente em Administração da Coordenação do Curso de Administração, redija um e-mail institucional aos professores do curso, lembrando o prazo para o lançamento das notas e mostrando, com base nos textos, por que ele deve ser cumprido.", "instrucoes": ["Escreva de 15 a 20 linhas, incluindo o assunto e a identificação.", "Siga as orientações do Manual para o correio eletrônico.", "Não copie trechos dos textos de referência.", "Identifique o signatário apenas como [NOME DO SIGNATÁRIO], Assistente em Administração, Coordenação do Curso de Administração.", "Não escreva o seu nome em nenhuma parte do texto."], "esperado": {"trat": "", "end": "", "voc": ["Senhores Professores,", "Senhoras e Senhores Professores,", "Senhoras Professoras e Senhores Professores,"], "fecho": "Atenciosamente", "cargo": "Assistente em Administração"}, "modelo": ["Assunto: Prazo para lançamento das notas do semestre 2026.2", "Senhores Professores,", "Informo que o prazo para o registro das notas do semestre 2026.2 no", "sistema acadêmico termina em 13 de fevereiro de 2027, uma semana", "após o encerramento das aulas, previsto para 6 de fevereiro.", "O cumprimento dessa data é fundamental para os estudantes. No", "semestre 2026.1, quase um quinto das turmas teve as notas registradas", "com atraso, o que retardou a emissão de cerca de 240 históricos e a", "matrícula de parte dos alunos no período seguinte.", "Dessa forma, solicito que as notas sejam lançadas até a data", "indicada. A Coordenação permanece à disposição para esclarecer", "dúvidas sobre o uso do sistema.", "Atenciosamente,", "[NOME DO SIGNATÁRIO]", "Assistente em Administração", "Coordenação do Curso de Administração"], "porque": ["O assunto é claro e específico, como pede o Manual para o correio eletrônico.", "No e-mail, local e data são desnecessários no corpo da mensagem.", "O fecho é “Atenciosamente,”, por extenso; “Att.” não é fecho oficial.", "O dado de 18% foi reescrito como “quase um quinto das turmas”."]}, {"id": "p5", "titulo": "Prorrogação de prazo da Lei de Acesso à Informação", "genero": "Ofício", "tipo": "oficio", "situacao": "Um cidadão fez um pedido de acesso à informação à UFPE. O Serviço de Informação ao Cidadão (SIC) precisa de mais tempo para responder.", "textos": [{"t": "Texto I — Lei nº 12.527/2011, art. 11 (adaptado)", "c": "Quando não for possível conceder o acesso imediato à informação, o órgão deve responder em prazo não superior a 20 dias. Esse prazo pode ser prorrogado por mais 10 dias, mediante justificativa expressa, da qual o requerente deve ser cientificado."}, {"t": "Texto II — Pedido nº 2027-0031", "c": "Recebido em 8 de janeiro de 2027, o pedido do Sr. Carlos Mendes solicita o número de vagas de estágio remunerado oferecidas pela universidade em 2026, separado por centro acadêmico. Os dados ainda estão sendo consolidados pela Pró-Reitoria de Gestão de Pessoas."}], "comando": "Na condição de Chefe do Serviço de Informação ao Cidadão, redija um ofício ao Sr. Carlos Mendes comunicando a prorrogação do prazo de resposta, com a justificativa e a nova data.", "instrucoes": ["Escreva de 15 a 20 linhas.", "Use o padrão ofício e o tratamento adequado a um particular.", "Não copie trechos dos textos de referência.", "Identifique o signatário apenas como [NOME DO SIGNATÁRIO], Chefe do Serviço de Informação ao Cidadão.", "Não escreva o seu nome em nenhuma parte do texto."], "esperado": {"trat": "Senhoria", "end": "Ao Senhor", "voc": ["Senhor Carlos Mendes,", "Senhor,"], "fecho": "Atenciosamente", "cargo": "Chefe do Serviço de Informação ao Cidadão"}, "modelo": ["OFÍCIO Nº 21/2027/SIC/UFPE", "                              Recife, 27 de janeiro de 2027.", "Ao Senhor", "Carlos Mendes", "Assunto: Prorrogação do prazo de resposta ao pedido nº 2027-0031.", "Senhor Carlos Mendes,", "1. Comunico a Vossa Senhoria que o prazo de resposta ao pedido de", "informação nº 2027-0031, recebido em 8 de janeiro de 2027, foi", "prorrogado por dez dias, como autoriza a Lei de Acesso à Informação.", "2. A prorrogação é necessária porque a Pró-Reitoria de Gestão de", "Pessoas ainda está reunindo, por centro acadêmico, os dados sobre as", "vagas de estágio remunerado oferecidas em 2026.", "3. Desse modo, a resposta será encaminhada a Vossa Senhoria até 7", "de fevereiro de 2027, pelo mesmo canal utilizado no pedido.", "Atenciosamente,", "[NOME DO SIGNATÁRIO]", "Chefe do Serviço de Informação ao Cidadão"], "porque": ["Particular recebe Vossa Senhoria, com vocativo “Senhor” e fecho “Atenciosamente,”.", "A justificativa da prorrogação vem do Texto II, e a regra dos dez dias, do Texto I, ambas com outras palavras.", "A nova data soma os 20 dias do prazo inicial e os 10 da prorrogação: 8 de janeiro + 30 dias = 7 de fevereiro.", "Com três parágrafos, todos são numerados desde o primeiro."]}, {"id": "p6", "titulo": "Ampliação de vagas de monitoria", "genero": "Ofício", "tipo": "oficio", "situacao": "A Coordenação do Curso de Administração quer mais vagas de monitoria para as disciplinas com maior retenção.", "textos": [{"t": "Texto I — Edital interno de monitoria 2026", "c": "Em 2026, o Curso de Administração contou com quatro vagas de monitoria, destinadas às disciplinas de Matemática Financeira e Contabilidade Geral."}, {"t": "Texto II — Relatório da Coordenação", "c": "Nas duas disciplinas, a aprovação foi de 58% nas turmas sem monitor e de 81% nas turmas com monitoria. Ao longo do ano, 120 estudantes procuraram o atendimento dos monitores, mas só 45 puderam ser acompanhados."}], "comando": "Na condição de Coordenadora do Curso de Administração, redija um ofício ao Pró-Reitor de Graduação, autoridade de hierarquia superior à sua, solicitando a ampliação das vagas de monitoria de quatro para oito, com base nos dados dos textos.", "instrucoes": ["Escreva de 15 a 20 linhas.", "Use o padrão ofício, com tratamento e fecho adequados ao destinatário.", "Não copie trechos dos textos de referência.", "Identifique o signatário apenas como [NOME DO SIGNATÁRIO], Coordenadora do Curso de Administração.", "Não escreva o seu nome em nenhuma parte do texto."], "esperado": {"trat": "Senhoria", "end": "Ao Senhor", "voc": ["Senhor Pró-Reitor,"], "fecho": "Respeitosamente", "cargo": "Coordenadora do Curso de Administração"}, "modelo": ["OFÍCIO Nº 4/2027/CCA/UFPE", "                              Recife, 25 de janeiro de 2027.", "Ao Senhor", "[Nome do Destinatário]", "Pró-Reitor de Graduação", "Assunto: Ampliação de vagas de monitoria no Curso de Administração.", "Senhor Pró-Reitor,", "1. Solicito a Vossa Senhoria a ampliação das vagas de monitoria do", "Curso de Administração, de quatro para oito, a partir de 2027.", "2. Os resultados de 2026 mostram o efeito do programa: em Matemática", "Financeira e em Contabilidade Geral, a aprovação passou de 58%, nas", "turmas sem monitor, para 81% nas turmas atendidas. Ainda assim, dos", "120 estudantes que buscaram apoio, apenas 45 foram acompanhados.", "3. Com o dobro de monitores, será possível atender à demanda e elevar", "a aprovação nas disciplinas com maior retenção.", "Respeitosamente,", "[NOME DO SIGNATÁRIO]", "Coordenadora do Curso de Administração"], "porque": ["O Pró-Reitor é autoridade de hierarquia superior à coordenadora: fecho “Respeitosamente,”.", "Tratamento Vossa Senhoria: “Ao Senhor” e “Senhor Pró-Reitor,”.", "O contraste entre 58% e 81% e a demanda não atendida (45 de 120) sustentam o pedido.", "A conclusão retoma o pedido e o benefício esperado."]}]};
@@ -974,7 +2224,8 @@ Q.forEach(q => {
   q.tipo = q.tipo || (q.itens ? 'Afirmativas' : q.texto ? 'Texto' : en.includes('lacuna') ? 'Lacuna' : (en.includes('exceto') || en.includes('erro de')) ? 'Exceção' : (en.includes('reescrit') || en.includes('reescreve')) ? 'Reescrita' : en.includes('substitu') ? 'Substituição' : 'Classificação');
 });
 
-let st = { ans:{}, prova:null, provas:0, ord:{}, red:{} };
+const MIG = 'afirm-2026-12';
+let st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG };
 const ui = { query:'', topic:'all', status:'all', open:new Set(), view:'', retry:new Set(), ganho:{} };
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
 try { localStorage.setItem('fade-ultima', CFG.id); } catch (e) {}
@@ -992,21 +2243,24 @@ function novaOrdem(q, antiga){
 function ordem(q){ if (!okPerm(st.ord[q.id], q.alts.length)) { st.ord[q.id] = novaOrdem(q); save(); } return st.ord[q.id]; }
 
 function normalize(s){
+  /* em 23/12/2026 as questões de afirmativas ganharam novas alternativas: respostas antigas delas são descartadas uma vez */
+  const velha = s.mig !== MIG;
+  const reset = k => velha && QI[k] && QI[k].tipo === 'Afirmativas';
   const ans = {};
-  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k])) ans[k] = s.ans[k];
+  for (const k in (s.ans || {})) if (QI[k] && Number.isInteger(s.ans[k]) && !reset(k)) ans[k] = s.ans[k];
   let p = s.prova || null;
   if (p && Array.isArray(p.order)) {
     if (typeof p.order[0] === 'number') p.order = p.order.map(i => T[i] && T[i].id);
     p.order = p.order.filter(id => QI[id]);
-    if (!p.order.length) p = null; else { p.resp = p.resp || {}; p.i = Math.min(p.i || 0, p.order.length - 1); }
+    if (!p.order.length) p = null; else { p.resp = p.resp || {}; for (const k in p.resp) if (reset(k)) delete p.resp[k]; p.i = Math.min(p.i || 0, p.order.length - 1); }
   } else p = null;
   const provas = Number.isInteger(s.provas) ? s.provas : (p && p.fim ? 1 : 0);
   const ord = {};
-  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length)) ord[k] = s.ord[k];
-  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length)) po[k] = p.ord[k]; p.ord = po; }
+  for (const k in (s.ord || {})) if (QI[k] && okPerm(s.ord[k], QI[k].alts.length) && !reset(k)) ord[k] = s.ord[k];
+  if (p) { const po = {}; for (const k in (p.ord || {})) if (QI[k] && okPerm(p.ord[k], QI[k].alts.length) && !reset(k)) po[k] = p.ord[k]; p.ord = po; }
   const red = {};
   for (const k in (s.red || {})) { const v = s.red[k]; if (v && typeof v === 'object') red[k] = { txt:String(v.txt || ''), chk:(v.chk && typeof v.chk === 'object') ? v.chk : {}, nota:Number.isInteger(v.nota) ? v.nota : null, em:v.em || null }; }
-  return { ans, prova:p, provas, ord, red };
+  return { ans, prova:p, provas, ord, red, mig:MIG };
 }
 
 const stats = () => {
@@ -1076,7 +2330,7 @@ $('#aside').addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
   if (f) { e.preventDefault(); ui.status = f.dataset.f; ui.topic = 'all'; if (location.hash.length > 1) location.hash = ''; else home(); return; }
   if (e.target.closest('#reset')) { $('#resetbox').innerHTML = '<div class="confirm"><span>Apagar todas as respostas e o modo prova?</span><button type="button" class="pill" id="rsYes">Apagar</button><button type="button" class="opill" id="rsNo">Cancelar</button></div>'; return; }
-  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0 }; ui.open.clear(); save(); route(); return; }
+  if (e.target.closest('#rsYes')) { st = { ans:{}, prova:null, provas:0, ord:{}, red:{}, mig:MIG }; ui.open.clear(); save(); route(); return; }
   if (e.target.closest('#rsNo')) $('#resetbox').innerHTML = '';
 });
 
